@@ -1,0 +1,108 @@
+{
+  "date": "2026-11-27",
+  "slug": "2026-11-27-birthright-citizenship-order-blocked",
+  "tag": "POLITICS",
+  "title": "Judge Blocks New Birthright Order",
+  "subtitle": "A second court halts Trump's narrower citizenship limits",
+  "title_caption": "Daily Political Briefing  |  November 27, 2026",
+  "title_narration": "Welcome to today's political briefing. On Wednesday, a federal judge in Washington blocked President Trump's newest attempt to limit birthright citizenship, the right of children born in the United States to be citizens. It is the second court to halt the order. Here is what the order does, what the judge decided, and what comes next.",
+  "thumb_line1": "BIRTHRIGHT",
+  "thumb_line2": "ORDER BLOCKED",
+  "thumb_icon": "gavel",
+  "slides": [
+    {
+      "title": "What Happened",
+      "bullets": [
+        "Judge Christopher Cooper ruled Wednesday, Nov. 25, in Washington, D.C.",
+        "He granted a preliminary injunction against Trump's August order",
+        "The ruling covers a certified class of children and families",
+        "He is the second federal judge to block the order"
+      ],
+      "caption": "Sources: ABC News, Reuters, Bloomberg Law, Newsweek",
+      "narration": "On Wednesday, November twenty fifth, federal Judge Christopher Cooper in Washington, D.C., granted a preliminary injunction against an executive order President Trump signed in August. The judge also certified the case as a class action, so his ruling protects the group of children and families covered by the lawsuit. Judge Cooper, who was appointed by former President Barack Obama, is the second federal judge to block this order."
+    },
+    {
+      "title": "What the August Order Does",
+      "bullets": [
+        "Denies citizenship to some U.S.-born children of foreign government workers",
+        "Applies when those parents lack diplomatic immunity",
+        "Also targets children born through commercial surrogacy",
+        "And children with a parent tied to designated terrorist groups"
+      ],
+      "caption": "Sources: ABC News, Newsweek, Reuters, Bloomberg Law",
+      "narration": "The August order is narrower than the president's first attempt. It directs federal agencies not to recognize citizenship for certain children born in the United States, including children of parents who work for foreign governments or international organizations but do not have diplomatic immunity, children born through commercial surrogacy, and children with a parent linked to designated terrorist groups. The administration also moved in August against what it calls birth tourism, when people travel to the United States to give birth."
+    },
+    {
+      "title": "The Supreme Court Backdrop",
+      "bullets": [
+        "Trump's first order, in 2025, sought far broader limits",
+        "It targeted many children of non-citizen parents",
+        "In June, the Supreme Court struck that order down",
+        "The Court found it violated the 14th Amendment's Citizenship Clause"
+      ],
+      "caption": "Sources: Reuters, ABC News, Newsweek",
+      "narration": "This fight builds on an earlier one. In twenty twenty five, President Trump signed a much broader order that would have denied automatic citizenship to many children whose parents were not American citizens. In June of this year, the Supreme Court struck that first order down, finding it violated the Citizenship Clause of the Fourteenth Amendment. The administration then issued the narrower August order."
+    },
+    {
+      "title": "The Judge's Reasoning",
+      "bullets": [
+        "\"The President cannot carve out new exceptions to birthright citizenship\"",
+        "Applies to children \"born within the United States and subject to its laws\"",
+        "Cites the Supreme Court's June ruling on the first order",
+        "Called the first order \"EO1\" and the August order \"EO2\""
+      ],
+      "caption": "Sources: ABC News, Reuters, Bloomberg Law, Newsweek",
+      "narration": "In his ruling, Judge Cooper wrote that the president cannot carve out new exceptions to birthright citizenship for children born within the United States and subject to its laws. He wrote that the Citizenship Clause promises citizenship to practically all children born in the United States. Earlier this year, he said, the Supreme Court kept that promise by striking down the first order, and his court does so again by blocking the second order for the certified class."
+    },
+    {
+      "title": "The White House Responds",
+      "bullets": [
+        "A spokesperson called it a ruling from \"an activist judge\"",
+        "Said the judge is \"attempting to thwart\" Trump's agenda",
+        "Says the order is \"consistent with\" the Supreme Court's holdings",
+        "Calls the policy part of a \"commonsense agenda\""
+      ],
+      "caption": "Sources: ABC News, Reuters, Newsweek",
+      "narration": "The White House pushed back. A spokesperson called the decision just another ruling from an activist judge appointed by Obama attempting to thwart President Trump's commonsense agenda. The spokesperson said the birthright citizenship executive order is consistent with the holdings and analysis set forth by the Supreme Court."
+    },
+    {
+      "title": "What Happens Next",
+      "bullets": [
+        "A federal judge in Maryland blocked the order in September",
+        "Both rulings are preliminary; the lawsuits continue",
+        "For now, the order cannot be enforced against covered children",
+        "The class action was filed on behalf of affected children"
+      ],
+      "caption": "Sources: Reuters, Newsweek, ABC News",
+      "narration": "This is not the first setback for the August order. A federal judge in Maryland blocked it in September. Both rulings are preliminary, which means the lawsuits continue. The case in Washington is a class action filed on behalf of children who would be denied citizenship under the order. For now, the order cannot be enforced against the children covered by these rulings."
+    }
+  ],
+  "debate": {
+    "title": "Supporters vs Critics",
+    "left_head": "SUPPORTERS SAY",
+    "left": [
+      "The order is consistent with the Supreme Court's holdings",
+      "It addresses birth tourism and narrow categories",
+      "Judges are blocking a commonsense agenda"
+    ],
+    "right_head": "CRITICS SAY",
+    "right": [
+      "The President cannot create new citizenship exceptions",
+      "The Supreme Court already rejected the first order",
+      "Families say their children's citizenship is at risk"
+    ],
+    "caption": "Sources: ABC News, Reuters, Newsweek",
+    "narration": "Supporters, including the White House, argue the new order is consistent with the Supreme Court's ruling, that it targets narrow categories such as children of foreign government workers and what the administration calls birth tourism, and that judges are standing in the way of a commonsense agenda. Critics, including the families who sued, argue that the Constitution guarantees citizenship to nearly everyone born here, that the Supreme Court already rejected the first order, and that their children's citizenship would be unlawfully denied. Two federal judges have so far sided with the families."
+  },
+  "closing": {
+    "question": "Should a president be able to narrow who counts as a citizen at birth?",
+    "caption": "Next: watch for a possible appeal of both rulings",
+    "narration": "Next, watch for whether the administration appeals these rulings. So what do you think? Should a president be able to narrow who counts as a citizen at birth? Let us know in the comments, and subscribe for a balanced political briefing every day."
+  },
+  "sources": [
+    "ABC News - Judge blocks latest Trump effort to restrict birthright citizenship (Nov. 25, 2026)",
+    "Reuters - Trump's newest order curtailing birthright citizenship is blocked by second judge (Nov. 25, 2026)",
+    "Bloomberg Law - Trump's Latest Birthright Citizenship Limits Halted by Judge (Nov. 25, 2026)",
+    "Newsweek - Federal Judge Blocks Trump's Birthright Citizenship Order (Nov. 25, 2026)"
+  ]
+}
