@@ -1,0 +1,111 @@
+{
+  "date": "2026-11-26",
+  "slug": "2026-11-26-section-301-excess-capacity-tariffs",
+  "tag": "POLITICS",
+  "title": "New Tariffs on 14 Trading Partners",
+  "subtitle": "What the U.S. excess-capacity proposal means",
+  "title_caption": "Daily Political Briefing  |  November 26, 2026",
+  "title_narration": "Welcome to today's political briefing. On Wednesday, the Trump administration proposed a new round of tariffs on fourteen major trading partners, including China, the European Union, Japan and India. Here is what was announced, why it matters, and what happens next.",
+  "thumb_line1": "NEW TARIFFS",
+  "thumb_line2": "ON 14 ECONOMIES",
+  "thumb_icon": "container",
+  "slides": [
+    {
+      "title": "What Happened",
+      "bullets": [
+        "U.S. Trade Representative Jamieson Greer announced the proposal on Nov. 25",
+        "Targets 14 economies, including China, the EU, Japan and India",
+        "Based on a Section 301 unfair-trade investigation",
+        "Focus: \"structural excess capacity\" in manufacturing"
+      ],
+      "caption": "Sources: USTR, Reuters, CNBC",
+      "narration": "On November twenty fifth, U.S. Trade Representative Jamieson Greer announced that the trade practices of fourteen economies are unreasonable and burden American commerce. The finding came from a Section 301 investigation, a trade law that lets the United States respond to unfair practices abroad. The focus is what the administration calls structural excess capacity, meaning factories producing far more than markets demand, often backed by government support."
+    },
+    {
+      "title": "Who Is Covered",
+      "bullets": [
+        "China, EU, Japan, South Korea, Taiwan, India, Switzerland",
+        "Plus Vietnam, Thailand, Malaysia, Indonesia, Singapore",
+        "Also Cambodia and Bangladesh",
+        "Mexico and Norway were investigated but spared for now"
+      ],
+      "caption": "Sources: Reuters, USTR, Kelley Drye",
+      "narration": "The list includes China, the European Union, Japan, South Korea, Taiwan, India and Switzerland, along with Vietnam, Thailand, Malaysia, Indonesia, Singapore, Cambodia and Bangladesh. Sixteen economies were investigated in total. For now, no tariffs were proposed for the other two, Mexico and Norway, though officials say those reviews are not finished."
+    },
+    {
+      "title": "The Proposed Rates",
+      "bullets": [
+        "China: 20%, on top of roughly 25% from Trump's first term",
+        "EU, Japan and Switzerland: 15%",
+        "South Korea: 15%, possibly up to 25%",
+        "India: up to 25%, or about 17% with a trade deal"
+      ],
+      "caption": "Sources: Reuters, Bloomberg via gCaptain, USTR notices",
+      "narration": "China faces the steepest burden. Its proposed twenty percent rate would come on top of tariffs of roughly twenty five percent from President Trump's first term. The European Union, Japan and Switzerland face fifteen percent, in line with earlier trade agreements. South Korea faces fifteen percent, with a possible increase to twenty five. India faces up to twenty five percent, or about seventeen percent if a trade deal is finalized."
+    },
+    {
+      "title": "Why Now: The Supreme Court",
+      "bullets": [
+        "In February, the Supreme Court struck down Trump's emergency-powers tariffs",
+        "In July, 10% to 12.5% \"forced labor\" tariffs hit 60 partners",
+        "The new duties are widely seen as rebuilding the earlier tariffs",
+        "Officials say they will not stack on the forced-labor tariffs"
+      ],
+      "caption": "Sources: Reuters, NPR, Bloomberg via gCaptain",
+      "narration": "Why now? In February, the Supreme Court struck down the sweeping tariffs President Trump had imposed under an emergency powers law. Since then, the administration has turned to slower but more legally durable tools. In July, it placed tariffs of ten to twelve and a half percent on sixty trading partners over forced labor concerns. Many analysts see this new proposal as rebuilding the earlier tariff wall. Officials say the new duties will not stack on top of the forced labor tariffs."
+    },
+    {
+      "title": "Not Final Yet",
+      "bullets": [
+        "Nothing takes effect immediately",
+        "Public comments due January 5, 2027",
+        "Public hearing set for January 25, 2027",
+        "Rates could still change before any final action"
+      ],
+      "caption": "Sources: USTR notices, Reuters, Bloomberg via gCaptain",
+      "narration": "Importantly, none of this takes effect right away. The proposal is open for public comment until January fifth, and a public hearing is scheduled for January twenty fifth. Rates could still change, and officials have suggested final action could come early next year."
+    },
+    {
+      "title": "How Trading Partners Responded",
+      "bullets": [
+        "EU \"strongly rejects\" being called a source of overcapacity",
+        "EU expects any tariff to respect its 15% deal ceiling",
+        "China called the move \"political maneuvering\"",
+        "China urged both sides to keep their trade truce"
+      ],
+      "caption": "Sources: The Hill, Bloomberg via gCaptain, Reuters",
+      "narration": "Reaction abroad was swift. A European Commission spokesman said the bloc strongly rejects the idea that Europe is a source of overcapacity, and expects any new tariff to respect the fifteen percent ceiling in its twenty twenty five deal with Washington. China's foreign ministry called the move political maneuvering and urged both sides to preserve their trade truce, which is due to expire in January."
+    }
+  ],
+  "debate": {
+    "title": "Supporters vs Critics",
+    "left_head": "SUPPORTERS SAY",
+    "left": [
+      "Subsidized overproduction abroad hurts U.S. factories",
+      "Section 301 is a lawful, durable path after the court ruling",
+      "Rates stay within existing trade deals"
+    ],
+    "right_head": "CRITICS SAY",
+    "right": [
+      "Tariffs add to costs paid by U.S. consumers",
+      "Trading partners reject the overcapacity label",
+      "Rebuilds tariffs the Supreme Court struck down"
+    ],
+    "caption": "Sources: USTR, The Hill, Reuters, NPR",
+    "narration": "Supporters, including Trade Representative Greer, argue that foreign industrial policies and subsidized overproduction have undermined American manufacturing jobs for decades, and that Section 301 gives the administration a lawful, durable way to respond while staying within existing trade deals. Critics argue that tariffs ultimately raise costs for American consumers and businesses, note that major trading partners reject the overcapacity label, and say the plan rebuilds tariffs the Supreme Court already struck down by another route."
+  },
+  "closing": {
+    "question": "Do these tariffs protect American workers, or raise costs for American families?",
+    "caption": "Next: Trump and Xi are expected to meet at the G20 in December",
+    "narration": "Next up, President Trump and Chinese President Xi Jinping are expected to meet at the G20 summit in December, with the China trade truce set to expire in January. So what do you think? Do these tariffs protect American workers, or raise costs for American families? Let us know in the comments, and subscribe for a balanced political briefing every day."
+  },
+  "sources": [
+    "USTR press release, Nov. 25, 2026 - ustr.gov",
+    "Reuters - US proposes new tariffs on 14 trading partners to fight excess factory capacity",
+    "CNBC - U.S. proposes new tariffs on 14 trading partners, including China and the EU",
+    "Bloomberg (via gCaptain) - U.S. Targets China, EU With New Tariffs Citing Overcapacity",
+    "The Hill - EU 'strongly rejects' rationale behind Trump's tariffs",
+    "NPR - A defiant Trump imposes replacement tariffs on biggest U.S. trading partners",
+    "Crowell & Moring / Kelley Drye trade law summaries of the USTR notices"
+  ]
+}
