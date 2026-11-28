@@ -143,7 +143,7 @@ def caption_chunks(cues, max_words=6):
 
 # ---------- music bed ----------
 def music_bed(seconds, sr=SR, seed=3):
-    """Calm synthesized pad: Am - F - C - G, 4 s per chord, with a soft pulse."""
+    """Calm synthesized pad: Am - F - C - G, 4 s per chord (no clicks or ticks)."""
     t = np.arange(int(seconds * sr)) / sr
     chords = [[57, 60, 64], [53, 57, 60], [48, 52, 55], [55, 59, 62]]
     out = np.zeros_like(t)
@@ -157,9 +157,7 @@ def music_bed(seconds, sr=SR, seed=3):
         for m in notes + [notes[0] - 12]:
             f = 440 * 2 ** ((m - 69) / 12)
             out[s:e] += env * (np.sin(2 * np.pi * f * tt) * 0.5 + np.sin(2 * np.pi * f * 2.003 * tt) * 0.12)
-    pulse = (np.sin(2 * np.pi * 1.0 * t) > 0.97).astype(float)  # tiny ticks each second
-    tick = np.convolve(pulse, np.exp(-np.arange(int(0.05 * sr)) / (0.01 * sr)), "same") * np.sin(2 * np.pi * 1800 * t) * 0.05
-    out = out / (np.abs(out).max() + 1e-9) * 0.6 + tick
+    out = out / (np.abs(out).max() + 1e-9) * 0.6
     return out.astype(np.float32)
 
 def write_wav(path, a, sr=SR):
