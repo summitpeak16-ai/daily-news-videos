@@ -1,0 +1,188 @@
+{
+  "date": "2026-11-28",
+  "slug": "2026-11-28-trump-dc-projects-dec-31-meeting",
+  "tag": "POLITICS",
+  "title": "A New Year's Eve Vote on Trump's D.C. Projects",
+  "subtitle": "A planning panel moves before Democrats gain seats",
+  "title_caption": "Daily Political Briefing  |  November 28, 2026",
+  "title_narration": "This is your daily political briefing. Here is who controls the panel, which projects are in play, and what each side is saying.",
+  "thumb_line1": "DEC. 31 VOTE",
+  "thumb_line2": "BEFORE CONGRESS FLIPS",
+  "thumb_icon": "gavel",
+  "hook": {
+    "line1": "A NEW YEAR'S EVE",
+    "line2": "RACE THE CLOCK.",
+    "sub": "A federal panel schedules a special meeting on Trump's D.C. projects",
+    "narration": "The federal panel that reviews President Trump's Washington construction projects has called a special meeting for New Year's Eve, just days before Democrats take control of Congress. Here's what you need to know."
+  },
+  "slides": [
+    {
+      "title": "What Happened",
+      "bullets": [
+        "Chair Mark Paoletta called a special meeting for Dec. 31",
+        "He notified commission members on Friday, Nov. 27",
+        "The panel is the National Capital Planning Commission",
+        "A tentative agenda has not yet been released"
+      ],
+      "caption": "Sources: The Washington Post, The New York Times",
+      "narration": "On Friday, Mark Paoletta, the White House official who chairs the National Capital Planning Commission, called a special meeting of the panel for December thirty first. The Washington Post first reported the plan, citing an email sent to commission members, and The New York Times also reported the meeting. The email said a tentative agenda would follow."
+    },
+    {
+      "title": "Who Sits on the Panel",
+      "bullets": [
+        "12 members review federal building projects in the capital",
+        "6 seats: three presidential appointees and three agency heads",
+        "2 seats: the chairs of a House and a Senate committee",
+        "4 seats: officials who represent Washington, D.C."
+      ],
+      "caption": "Sources: NCPC, The Washington Post, The Independent",
+      "narration": "The commission has twelve members. Six seats belong to the administration: three presidential appointees, including the chair, and the heads of three federal agencies with land in the region. Two seats go to the chairs of House and Senate committees that oversee Washington, both Republicans right now. The other four represent the District of Columbia, including the mayor and the D.C. Council chairman."
+    },
+    {
+      "title": "Why the Timing Matters",
+      "bullets": [
+        "Democrats take control of Congress in January",
+        "They would gain the two congressional seats on the panel",
+        "That could split the commission six to six",
+        "Under its rules, projects cannot advance on a tie"
+      ],
+      "caption": "Sources: The Washington Post, The New York Times, The Independent",
+      "narration": "Timing is the key. When the new Congress is sworn in next month, Democrats will chair the two committees that hold seats on the commission. The Washington Post reports that could leave the panel deadlocked six to six, and that under the commission's rules, projects cannot advance on a tie. The New York Times reports the president will lose control of the commission once that happens."
+    },
+    {
+      "title": "Which Projects Are in Play",
+      "bullets": [
+        "Redeveloping the East Potomac Park golf course",
+        "Repainting the Eisenhower Executive Office Building",
+        "Work tied to the National Garden of American Heroes",
+        "A regular meeting is already set for Dec. 3"
+      ],
+      "caption": "Sources: The Washington Post, The Independent",
+      "narration": "According to reports, the panel is expected to use the New Year's Eve meeting to give final approval to the president's plan to remake the East Potomac Park golf course, to repaint the Eisenhower Executive Office Building next to the White House, and to redevelop part of West Potomac Park tied to the planned National Garden of American Heroes. Its regular meeting on December third is expected to give some of these plans preliminary approval."
+    },
+    {
+      "title": "The Court Fights",
+      "bullets": [
+        "Nov. 5: the panel approved Trump's arch in an 8-4 vote",
+        "A federal judge paused arch construction hours later",
+        "Nov. 14: a judge blocked closing the East Potomac course",
+        "That block runs until at least Dec. 12"
+      ],
+      "caption": "Sources: NPR, Reuters, CBS News, Politico, The Hill",
+      "narration": "These projects are also tied up in court. On November fifth, the commission approved the president's planned triumphal arch in an eight to four vote, and Judge Tanya Chutkan paused construction within hours. On November fourteenth, Judge Ana Reyes blocked the administration from closing East Potomac Park, finding the government's safety rationale was likely a pretext. That order now runs until at least December twelfth."
+    }
+  ],
+  "timeline": {
+    "after_slide": 2,
+    "title": "How We Got Here",
+    "caption": "Sources: NCPC, NPR, Reuters, Politico, The Washington Post, The New York Times",
+    "narration": "Here is how we got here. In August, President Trump named Mark Paoletta chair of the commission. In early November, the panel approved the arch, and a judge quickly paused it. Mid-month, another judge blocked the golf course closure. Now a regular meeting is set for December third, and the special meeting for December thirty first, days before the new Congress takes over.",
+    "nodes": [
+      [
+        "AUG 26",
+        "Paoletta named",
+        "Takes the chair"
+      ],
+      [
+        "NOV 5",
+        "Arch approved",
+        "Judge pauses it"
+      ],
+      [
+        "NOV 14",
+        "Golf course",
+        "Closure blocked"
+      ],
+      [
+        "DEC 3",
+        "Regular meeting",
+        "Preliminary reviews"
+      ],
+      [
+        "DEC 31",
+        "Special meeting",
+        "Final approvals expected"
+      ]
+    ]
+  },
+  "debate": {
+    "title": "Supporters vs Critics",
+    "left_head": "SUPPORTERS SAY",
+    "left": [
+      "The chair has authority to call special meetings",
+      "Congress authorized a memorial arch in 1925",
+      "The golf course is run-down and needs rebuilding"
+    ],
+    "right_head": "CRITICS SAY",
+    "right": [
+      "The meeting rushes approvals before Congress changes",
+      "Lawsuits say the projects need congressional approval",
+      "Judges have paused the arch and golf course plans"
+    ],
+    "caption": "Sources: The Washington Post, The Hill, NPR, Politico, NBC News",
+    "narration": "Supporters point out that the commission's bylaws let the chairman call a special meeting. On the arch, Paoletta and the administration cite a nineteen twenty five act of Congress, and the White House praised the panel's approval of what it called the president's historic vision. President Trump has called East Potomac one of the worst and most dangerous golf courses in the country. Critics, including incoming Democratic committee chairs, say the meeting is a rush to lock in approvals before Congress changes hands. Representative Jared Huffman told The Washington Post, quote, we will stop this. Opponents in court argue the projects lack required congressional approval and skipped required reviews."
+  },
+  "closing": {
+    "question": "Should outgoing majorities race to finalize decisions before power changes hands?",
+    "caption": "Next: the Dec. 3 regular meeting and the Dec. 12 court deadline",
+    "narration": "Next, watch the commission's regular meeting on December third and the December twelfth court deadline on the golf course. So what do you think? Should outgoing majorities race to finalize decisions before power changes hands? Let us know in the comments, and subscribe for a balanced political briefing every day."
+  },
+  "short": {
+    "beats": [
+      {
+        "kicker": "BREAKING DOWN",
+        "big": "DEC. 31",
+        "color": "red",
+        "sub": "A federal panel calls a New Year's Eve meeting on Trump's D.C. projects",
+        "narration": "The panel that reviews President Trump's Washington construction projects just called a special meeting for New Year's Eve."
+      },
+      {
+        "kicker": "THE PANEL",
+        "big": "12 SEATS",
+        "color": "white",
+        "sub": "6 administration • 2 congressional chairs • 4 D.C. officials",
+        "narration": "The National Capital Planning Commission has twelve seats. Six belong to the administration, two to congressional committee chairs, and four to D.C. officials."
+      },
+      {
+        "kicker": "THE CATCH",
+        "big": "6-6",
+        "color": "red",
+        "sub": "Democrats gain the two congressional seats in January; a tie stalls projects",
+        "narration": "When Democrats take over Congress in January, they gain the two congressional seats. That could mean a six to six tie, and projects can't advance on a tie."
+      },
+      {
+        "kicker": "ON THE AGENDA",
+        "big": "GOLF + PAINT",
+        "color": "white",
+        "sub": "East Potomac golf course • repainting the Eisenhower building",
+        "narration": "Reports say final approval is expected for remaking the East Potomac golf course and repainting the Eisenhower Executive Office Building."
+      },
+      {
+        "kicker": "BOTH SIDES",
+        "big": "“WE WILL STOP THIS”",
+        "color": "red",
+        "sub": "Democrats vow to block the projects; supporters say the chair can call special meetings",
+        "narration": "Democratic Representative Jared Huffman says, we will stop this. Supporters note the chair has the power to call special meetings."
+      },
+      {
+        "kicker": "YOUR TURN",
+        "big": "?",
+        "color": "cyan",
+        "sub": "Should outgoing majorities race to finalize decisions before power changes hands?",
+        "narration": "So, should outgoing majorities race to finalize decisions before power changes hands? Comment below, and follow for a daily briefing."
+      }
+    ]
+  },
+  "sources": [
+    "The Washington Post - Trump officials to speed president's projects with special meeting before new Congress (Nov. 27, 2026)",
+    "The New York Times - Planning Board to Hold Last-Minute Meeting to Consider Trump's D.C. Construction (Nov. 27, 2026)",
+    "The Independent - Trump allies could speed approval for DC projects before Dems take Congress (Nov. 27, 2026)",
+    "National Capital Planning Commission - About the Commission (ncpc.gov)",
+    "NPR - A judge blocks Trump's arch moments after federal approval (Nov. 6, 2026)",
+    "Reuters - US judge temporarily blocks Trump's Washington arch (Nov. 5, 2026)",
+    "CBS News - Judge blocks construction on Trump's 250-foot arch for now (Nov. 2026)",
+    "Politico - Judge rejects Trump's bid to immediately close East Potomac golf course (Nov. 14, 2026)",
+    "The Hill - Federal judge extends temporary pause on East Potomac Park closure (Nov. 2026)",
+    "NBC News - Judge blocks construction on Trump's DC-area arch after approval (Nov. 2026)"
+  ]
+}
