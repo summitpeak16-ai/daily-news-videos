@@ -5,7 +5,7 @@
   "title": "Schumer Faces a Leadership Challenge",
   "subtitle": "Senate Democrats pick their leader on December 1",
   "title_caption": "Daily Political Briefing  |  November 28, 2026",
-  "title_narration": "Welcome to today's political briefing. On Tuesday, Senate Democrats will vote by secret ballot to choose who leads their new majority. Longtime leader Chuck Schumer of New York faces a challenge from Senator Chris Van Hollen of Maryland. Here is how the race took shape, what each side is arguing, and where the votes stand.",
+  "title_narration": "This is your daily political briefing. Here is how the race took shape, what each side is arguing, and where the votes stand.",
   "thumb_line1": "SCHUMER VS.",
   "thumb_line2": "VAN HOLLEN",
   "thumb_icon": "ballot",
@@ -106,5 +106,85 @@
     "Kansas City Star - Hamilton vowed to be 'independent.' Democratic leadership vote will be first test (Nov. 27, 2026)",
     "Wall Street Journal - Why This Democrat Wants to Defeat Chuck Schumer (Nov. 28, 2026)",
     "Washington Post - These are the Senate Democrats backing Schumer and Van Hollen for majority leader"
-  ]
+  ],
+  "hook": {
+    "line1": "SCHUMER VS.",
+    "line2": "VAN HOLLEN",
+    "sub": "Senate Democrats pick their leader Tuesday",
+    "narration": "Chuck Schumer faces a challenge for the top Democratic job in the Senate. On Tuesday, Senate Democrats decide by secret ballot."
+  },
+  "timeline": {
+    "after_slide": 0,
+    "title": "How We Got Here",
+    "caption": "Sources: AP via PBS, The Hill, Boston Globe",
+    "narration": "Schumer has led Senate Democrats since twenty seventeen. In the November third midterms, Democrats gained nine Senate seats and took control of both chambers. On Tuesday, December first, the caucus votes by secret ballot, and the winner leads the new majority in January.",
+    "nodes": [
+      [
+        "2017",
+        "Schumer",
+        "Becomes Democratic leader"
+      ],
+      [
+        "NOV 3",
+        "Midterms",
+        "Democrats gain 9 seats"
+      ],
+      [
+        "DEC 1",
+        "Caucus vote",
+        "Secret ballot"
+      ],
+      [
+        "JANUARY",
+        "New majority",
+        "Winner takes charge"
+      ]
+    ]
+  },
+  "short": {
+    "beats": [
+      {
+        "kicker": "THIS TUESDAY",
+        "big": "SECRET BALLOT",
+        "color": "red",
+        "sub": "Senate Democrats choose who leads their new majority",
+        "narration": "On Tuesday, Senate Democrats vote by secret ballot on who leads their new majority."
+      },
+      {
+        "kicker": "THE CHALLENGER",
+        "big": "VAN HOLLEN",
+        "color": "red",
+        "sub": "The Maryland senator is challenging Chuck Schumer, leader since 2017",
+        "narration": "Maryland Senator Chris Van Hollen is challenging Chuck Schumer, who has led Senate Democrats since twenty seventeen."
+      },
+      {
+        "kicker": "THE BACKDROP",
+        "big": "+9 SEATS",
+        "color": "white",
+        "sub": "Democrats now control both the House and the Senate",
+        "narration": "Democrats gained nine Senate seats in the midterms and now control both chambers."
+      },
+      {
+        "kicker": "THE PITCHES",
+        "big": "CHANGE?",
+        "color": "cyan",
+        "sub": "Van Hollen promises a tougher approach to Trump; Schumer's allies credit him with the gains",
+        "narration": "Van Hollen pitches himself as the candidate of change, promising a tougher approach to President Trump. Schumer's allies credit him with the nine-seat gain."
+      },
+      {
+        "kicker": "THE COUNT",
+        "big": "16 VS. ~6",
+        "color": "white",
+        "sub": "Public backers so far • most of the caucus hasn't said",
+        "narration": "About sixteen senators publicly back Schumer, and about half a dozen back Van Hollen. Most haven't said, and Schumer is still widely seen as the favorite."
+      },
+      {
+        "kicker": "YOUR TURN",
+        "big": "?",
+        "color": "cyan",
+        "sub": "Should Senate Democrats stick with Schumer, or is it time for new leadership?",
+        "narration": "So, should Senate Democrats stick with Schumer, or is it time for new leadership? Comment below, and follow for a daily briefing."
+      }
+    ]
+  }
 }
