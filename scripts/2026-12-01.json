@@ -1,0 +1,113 @@
+{
+  "date": "2026-12-01",
+  "slug": "2026-12-01-house-vote-baaja-permitting-bill",
+  "tag": "POLITICS",
+  "title": "The Permitting Bill Hits the House",
+  "subtitle": "What BAAJA would change, and who is fighting over it",
+  "title_caption": "Daily Political Briefing  |  December 1, 2026",
+  "title_narration": "Welcome to today's political briefing. A sweeping bill to speed up approvals for energy and infrastructure projects has reached the House floor, and a key vote could come as soon as Tuesday. Here is what the bill would do, who supports it, who opposes it, and why the vote count is uncertain.",
+  "thumb_line1": "PERMIT BILL",
+  "thumb_line2": "HOUSE SHOWDOWN",
+  "thumb_icon": "gavel",
+  "slides": [
+    {
+      "title": "What Is Happening",
+      "bullets": [
+        "The House Rules Committee advanced the bill Monday night",
+        "No amendments were allowed onto the floor",
+        "A procedural \"rule\" vote could come as soon as Tuesday",
+        "If the rule passes, a final passage vote follows"
+      ],
+      "caption": "Sources: Washington Examiner, RTO Insider, The Hill, NPR",
+      "narration": "On Monday night, the House Rules Committee advanced the Bipartisan American Affordability and Jobs Act, known as BAAJA, without allowing any amendments. Next comes a procedural vote on what is called a rule, which sets the terms of debate. That vote could come as soon as Tuesday. If the rule passes, the House would move to a final vote on the bill itself."
+    },
+    {
+      "title": "Where the Bill Came From",
+      "bullets": [
+        "Written by Republican Sens. Capito and Lee",
+        "And Democratic Sens. Heinrich and Whitehouse",
+        "Passed the Senate 62 to 33 on Nov. 19",
+        "Backed by President Trump, energy companies and Big Tech"
+      ],
+      "caption": "Sources: NPR, The Hill, Deseret News, U.S. News",
+      "narration": "The bill was written by four senators, Republicans Shelley Moore Capito and Mike Lee, and Democrats Martin Heinrich and Sheldon Whitehouse. It passed the Senate on November nineteenth by a vote of sixty two to thirty three, with support from most Republicans and some Democrats. The White House supports it, as do major energy companies and large technology firms."
+    },
+    {
+      "title": "What It Would Do",
+      "bullets": [
+        "Narrow the scope and timelines of federal reviews",
+        "Make it easier to approve interstate power lines",
+        "Require large data centers to cover their own power costs",
+        "Bar future presidents from revoking most approved permits"
+      ],
+      "caption": "Sources: NPR, The Hill, Washington Examiner, Deseret News",
+      "narration": "The bill would narrow the scope and shorten the timelines of federally required environmental reviews. It would make it easier for federal regulators to approve interstate power lines. It would require large data centers to pay for the extra electricity costs they create. And, with some exceptions, it would block future administrations from revoking permits that have already been approved, for clean energy and fossil fuel projects alike."
+    },
+    {
+      "title": "Limits on Lawsuits",
+      "bullets": [
+        "Legal challenges must be filed within 150 days",
+        "Courts could not halt construction over certain review violations",
+        "Supporters: ends years of costly court delays",
+        "Critics: leaves the public fewer ways to push back"
+      ],
+      "caption": "Sources: NPR, The Hill, Deseret News",
+      "narration": "One of the most debated parts of the bill limits lawsuits. Challenges to a project's approval would have to be filed within one hundred fifty days. And if a court finds that an agency broke certain review laws, including the National Environmental Policy Act, it could not stop construction. Supporters say this ends years of costly court delays. Critics say it leaves communities with fewer ways to push back."
+    },
+    {
+      "title": "The House Math",
+      "bullets": [
+        "Speaker Mike Johnson has a razor-thin majority",
+        "Republican absences could sink the rule vote",
+        "Leader Hakeem Jeffries urged Democrats to vote no on the rule",
+        "Some Democrats who back the bill are weighing their options"
+      ],
+      "caption": "Sources: The Hill, NPR, The New Republic",
+      "narration": "The vote count is uncertain. Speaker Mike Johnson has a razor thin majority, and absences during this lame duck session could make it hard to pass the rule with Republican votes alone. On Monday, House Democratic Leader Hakeem Jeffries urged Democrats to vote against the rule, even those who support the bill. Jeffries has said the House will not rubber stamp the Senate's version. Some Democrats who back the bill have not said how they will vote on the rule."
+    },
+    {
+      "title": "Pressure From Both Sides",
+      "bullets": [
+        "Rep. Chip Roy objects that no amendments were allowed",
+        "Some Republicans worry about power lines on private land",
+        "Tribes and environmental groups want a rewrite or a rejection",
+        "Congress ends Jan. 3, and funding runs out Dec. 11"
+      ],
+      "caption": "Sources: The Hill, Washington Examiner, NPR, U.S. News",
+      "narration": "Pressure is coming from both directions. Republican Representative Chip Roy objected that no amendments were allowed, and he and some other Republicans worry that the power line provisions could override the rights of farmers and landowners. Meanwhile, tribes, environmental groups and historic preservation advocates want the House to rewrite the bill or reject it. Time is short. This Congress ends on January third, and lawmakers must also fund the government by December eleventh."
+    }
+  ],
+  "debate": {
+    "title": "Supporters vs Critics",
+    "left_head": "SUPPORTERS SAY",
+    "left": [
+      "Faster approvals will lower power bills and create jobs",
+      "Speeds up renewables and other energy projects",
+      "Makes data centers pay their own way"
+    ],
+    "right_head": "CRITICS SAY",
+    "right": [
+      "Weakens environmental and historic preservation laws",
+      "Limits lawsuits, public input and tribal consultation",
+      "Was rushed through with too little debate"
+    ],
+    "caption": "Sources: NPR, The Hill, Deseret News, U.S. News",
+    "narration": "Supporters, including the bill's sponsors, the White House and business groups, argue that faster approvals will lower electricity bills, create jobs, and speed up both renewable and traditional energy projects, while making data centers pay their own way. Critics, including environmental groups, tribes and historic preservation advocates, argue that the bill weakens bedrock environmental and preservation laws, limits lawsuits, public input and tribal consultation, and was rushed through without enough debate."
+  },
+  "closing": {
+    "question": "Should Congress pass this permitting overhaul now, or wait for the new Congress in January?",
+    "caption": "Next: House rule vote expected as soon as Tuesday, Dec. 1",
+    "narration": "Next up, watch for the House rule vote, expected as soon as Tuesday. If the House changes the bill, it would have to go back to the Senate before January third. So what do you think? Should Congress pass this permitting overhaul now, or wait for the new Congress in January? Let us know in the comments, and subscribe for a balanced political briefing every day."
+  },
+  "sources": [
+    "NPR - Unpacking BAAJA, the permitting reform bill that both sides say will reshape the U.S. (Nov. 30, 2026)",
+    "The Hill - Swing votes on procedural rule for permitting reform bill up in the air (Nov. 30, 2026)",
+    "The Hill - Jeffries urges Democrats to oppose procedural vote on permitting reform (Nov. 30, 2026)",
+    "The Hill - Senate approves key permitting reform bill, sends to House (Nov. 19, 2026)",
+    "Washington Examiner - Vote denied for Chip Roy amendments in permitting bill (Nov. 30, 2026)",
+    "Deseret News - Senate passes Sen. Lee's permitting bill in bipartisan win (Nov. 20, 2026)",
+    "U.S. News & World Report - Congress Is Back. Can It Avert a Shutdown Before the Holidays? (Nov. 30, 2026)",
+    "RTO Insider - BAAJA Bill up for Vote on House Floor (Nov. 30, 2026)",
+    "The New Republic - Hakeem Jeffries Urges Democrats to Oppose BAAJA (Nov. 30, 2026)"
+  ]
+}
