@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a narrated 1920x1080 slideshow video + 1280x720 thumbnail from script.json.
+"""Build a narrated 1920x1080 video (stick-figure explainer by default; --style slides for the original slideshow) + 1280x720 thumbnail from script.json.
 
 Usage: python3 build.py script.json --voice voices/en_US-ryan-high.onnx --out out/
 Produces out/<slug>.mp4, out/<slug>_thumb.png, out/<slug>_description.txt
@@ -205,7 +205,12 @@ def tts(text, voice, wav):
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("script"); ap.add_argument("--voice", required=True); ap.add_argument("--out", default="out")
+    ap.add_argument("--style", choices=["stick", "slides"], default="stick",
+                    help="stick = animated stick-figure explainer (default, pipeline/stick.py); slides = original stills")
     a = ap.parse_args()
+    if a.style == "stick":
+        sys.exit(subprocess.run([sys.executable, os.path.join(HERE, "stick.py"), a.script, "--voice", a.voice,
+                                 "--out", a.out]).returncode)
     s = json.load(open(a.script))
     os.makedirs(a.out, exist_ok=True)
     work = os.path.join(a.out, "work"); os.makedirs(work, exist_ok=True)

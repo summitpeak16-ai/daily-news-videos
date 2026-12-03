@@ -6,7 +6,8 @@ Three renderers, all free (Piper TTS + Pillow + ffmpeg):
 |---|---|---|
 | `premium.py` | `<out>/<slug>_premium.mp4` (1920x1080) + `<out>/<slug>_chapters.txt` | Main daily video: kinetic hook, animated bullets synced to narration, optional animated timeline, split-screen debate, burnt-in captions, progress bar, music bed ducked under voice, loudness-normalised. |
 | `shorts.py` | `<out>/<slug>_short.mp4` (1080x1920, ~45 s) | Vertical Short: story-style segment bar, one animated fact card per beat, word-by-word highlighted captions. |
-| `build.py` | `<out>/<slug>.mp4` + `<out>/<slug>_thumb.png` | Original static slideshow; still the thumbnail generator. |
+| `build.py` | `<out>/<slug>.mp4` + `<out>/<slug>_thumb.png` | Daily entry point. **Default `--style stick`** runs `stick.py`; `--style slides` gives the original static slideshow. |
+| `stick.py` | `<out>/<slug>.mp4` + `<out>/<slug>_thumb.png` + `<out>/work/<scene>.png` keyframes | Animated stick-figure explainer from the same daily schema: a narrator walks in and points at bullets as they appear on a whiteboard, cyan/red podium figures for the debate, animated comment/subscribe close. `--suffix _stick` for re-renders of past videos. |
 
 Run each as `python3 pipeline/<script>.py scripts/DATE.json --voice /home/claude/voices/en_US-ryan-high.onnx --out /home/claude/out`.
 `common.py` holds shared helpers. Full reference script: `scripts/2026-11-27.premium.json`.
