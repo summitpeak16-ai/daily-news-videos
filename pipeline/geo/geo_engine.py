@@ -90,6 +90,15 @@ def project(lat, lon, lat0, lon0, R):
 _voice = None
 def tts(text, voice, speed):
     global _voice
+    if voice.startswith("kokoro:"):                  # kokoro:<model_dir>:<voice_name>  (free, natural voice)
+        from kokoro_onnx import Kokoro
+        _, d, name = voice.split(":", 2)
+        if _voice is None: _voice = Kokoro(os.path.join(d, "kokoro-v1.0.onnx"), os.path.join(d, "voices-v1.0.bin"))
+        lang = "en-gb" if name.startswith("b") else "en-us"
+        samples, sr = _voice.create(text, voice=name, speed=speed, lang=lang)
+        samples = np.asarray(samples, np.float32)
+        x = np.linspace(0, len(samples) - 1, int(len(samples) * SR / sr))
+        return np.interp(x, np.arange(len(samples)), samples).astype(np.float32)
     from piper import PiperVoice, SynthesisConfig
     if _voice is None: _voice = PiperVoice.load(voice)
     buf = io.BytesIO()
@@ -190,14 +199,15 @@ def main():
     S = json.load(open(a.script)); os.makedirs(a.out, exist_ok=True)
     stories = S["stories"]
     # ---- narration timeline ----
-    segs = [("intro", S["intro"])] + [("story", s["text"]) for s in stories] + [("outro", S["outro"])]
+    segs = [("intro", S["intro"])] + [("story", s["text"]) for s in stories] + \
+           ([("take", S["take"])] if S.get("take") else []) + [("outro", S["outro"])]
     cache = os.path.join(a.out, S["slug"] + "_narr.npz")
     if os.path.exists(cache):
         z = np.load(cache, allow_pickle=True); clips = list(z["clips"])
     else:
         clips = [tts(clean(t), a.voice, a.speed) for _, t in segs]
         np.savez(cache, clips=np.array(clips, dtype=object))
-    lead = {"intro": 0.3, "story": 0.45, "outro": 0.4}
+    lead = {"intro": 0.3, "story": 0.45, "take": 0.5, "outro": 0.4}
     t, seg_t, words = 0.0, [], []
     for (kind, text), c in zip(segs, clips):
         st = t + lead[kind]; d = len(c) / SR
@@ -222,6 +232,7 @@ def main():
     cam_ll = [START] + [(s["lat"], s["lon"]) for s in stories]
     story_start = [seg_t[i + 1][0] for i in range(len(stories))]
     outro_start = seg_t[-1][0]
+    take_start = seg_t[-2][0] if S.get("take") else outro_start
     FLY = 1.15
     def camera(tt):
         if tt < story_start[0]:                      # intro: zoom from space to first story
@@ -249,8 +260,17 @@ def main():
     # ---- static layers ----
     cards = [card_layer(s) for s in stories]
     labels = [pin_label(s["place"]) for s in stories]
-    t1 = tl("THE LAST ", F("black", 84), WHITE, 6); t2 = tl("24 HOURS", F("black", 84), RED, 6)
-    t3 = tl("IN GEOPOLITICS", F("black", 84), WHITE, 6)
+    hook = S.get("hook")                             # [white line, red line] shown instead of the generic title
+    if hook:
+        def fit(txt, col):
+            for sz in range(84, 40, -4):
+                im = tl(txt, F("black", sz), col, 6)
+                if im.width <= 1000: return im
+            return im
+        t1 = fit(hook[0], WHITE); t2 = Image.new("RGBA", (1, 1), (0, 0, 0, 0)); t3 = fit(hook[1], RED)
+    else:
+        t1 = tl("THE LAST ", F("black", 84), WHITE, 6); t2 = tl("24 HOURS", F("black", 84), RED, 6)
+        t3 = tl("IN GEOPOLITICS", F("black", 84), WHITE, 6)
     datel = tl(f"DAILY GEOPOLITICS  ·  {S['date']}", F("bold", 26), GREY, 3)
     b1 = tl(S["brand"][0], F("black", 120), WHITE, 6); b2 = tl(S["brand"][1], F("black", 120), RED, 6)
     tag = tl("THE LAST 24 HOURS IN 90 SECONDS", F("bold", 34), GREY, 3)
@@ -307,7 +327,7 @@ def main():
                 frame.alpha_composite(lab, (int(lx), int(y - 100)))
             # news card
             cp = eo((tt - story_start[k] - FLY - 0.05) / 0.35)
-            nxt = story_start[k + 1] if k + 1 < len(stories) else outro_start
+            nxt = story_start[k + 1] if k + 1 < len(stories) else take_start
             co = 1 - eo((tt - (nxt - 0.25)) / 0.25)
             if cp > 0:
                 c = cards[k]; sc = 0.9 + 0.1 * cp

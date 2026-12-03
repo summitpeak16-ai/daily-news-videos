@@ -1,0 +1,178 @@
+{
+ "date": "2026-12-03",
+ "slug": "format-v2-test",
+ "brand": [
+  "DONBRER",
+  "GEOPOLITICS"
+ ],
+ "handle": "@DonBrerStudios",
+ "intro": "Western officials say *Russia* is helping *Iran* build missiles that could reach *America*. Here's the last *24 hours*.",
+ "outro": "Follow *DonBrer GeoPolitics* so you never miss a day.",
+ "stories": [
+  {
+   "country": "USA",
+   "place": "WASHINGTON · TREASURY",
+   "lat": 38.9,
+   "lon": -77.04,
+   "zoom": 2400,
+   "hl": [
+    [
+     "USA",
+     "blue"
+    ],
+    [
+     "IRN",
+     "red"
+    ]
+   ],
+   "card": "Bessent: U.S. squeeze has halted Iran's oil trade and sunk its currency",
+   "sources": "U.S. Treasury · Reuters",
+   "text": "In *Washington*, Treasury chief *Scott Bessent* says the U.S. economic campaign has *halted Iran's oil trade* and sent its currency to an *all-time low*."
+  },
+  {
+   "country": "UK",
+   "place": "LONDON",
+   "lat": 51.5,
+   "lon": -0.12,
+   "zoom": 3200,
+   "hl": [
+    [
+     "GBR",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "card": "UK sanctions firms behind Rassvet, Russia's answer to Starlink",
+   "sources": "BBC · The Defense Post",
+   "text": "*Britain* sanctioned the firms behind *Rassvet*, Russia's answer to *Starlink*, the first NATO country to target the satellite network."
+  },
+  {
+   "country": "BELGIUM",
+   "place": "BRUSSELS · NATO HQ",
+   "lat": 50.85,
+   "lon": 4.35,
+   "zoom": 3200,
+   "hl": [
+    [
+     "BEL",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "card": "Rubio at NATO: risk of Ukraine war spilling over brings 'unimaginable' dangers",
+   "sources": "Reuters · Al Jazeera",
+   "text": "At *NATO*, *Marco Rubio* warned the Ukraine war could *spill over*, with *almost unimaginable* dangers, as Russian missiles and drones stray into allied airspace."
+  },
+  {
+   "country": "UKRAINE",
+   "place": "KYIV · KHARKIV",
+   "lat": 50.45,
+   "lon": 30.52,
+   "zoom": 2400,
+   "hl": [
+    [
+     "UKR",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "card": "Russian strikes kill at least 24; German embassy and Kyiv opera house damaged",
+   "sources": "Al Jazeera · AP",
+   "text": "*Russian strikes* killed at least *24* across *Ukraine*, officials say, including six at a *Kharkiv bus station*, and damaged the *German embassy* in Kyiv."
+  },
+  {
+   "country": "ISRAEL",
+   "place": "WEST BANK",
+   "lat": 31.95,
+   "lon": 35.25,
+   "zoom": 3400,
+   "hl": [
+    [
+     "ISR",
+     "blue"
+    ],
+    [
+     "PSX",
+     "red"
+    ]
+   ],
+   "card": "Israeli army razes six settler outposts and arrests 13 settlers in rare crackdown",
+   "sources": "Reuters · Times of Israel",
+   "text": "In a rare move, *Israel's military* demolished *six settler outposts* linked to violence against Palestinians in the *West Bank*, arresting *13 settlers*."
+  },
+  {
+   "country": "IRAN",
+   "place": "TEHRAN",
+   "lat": 35.69,
+   "lon": 51.39,
+   "zoom": 2400,
+   "hl": [
+    [
+     "IRN",
+     "red"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "card": "WSJ: Russian experts helping Iran build parts for intercontinental missiles",
+   "sources": "WSJ · Times of Israel · Iran International",
+   "text": "Western officials say *Russian experts* are helping *Iran* build key parts for *intercontinental ballistic missiles*, which could one day bring the *U.S.* into range."
+  },
+  {
+   "country": "CHINA",
+   "place": "BEIJING",
+   "lat": 39.9,
+   "lon": 116.4,
+   "zoom": 1500,
+   "hl": [
+    [
+     "CHN",
+     "red"
+    ],
+    [
+     "PRK",
+     "red"
+    ]
+   ],
+   "card": "Kim pledges 'most special' ties as Xi hails 'important agreements'",
+   "sources": "BBC · Al Jazeera",
+   "text": "In *Beijing*, *Kim Jong Un* pledged the *most special* ties with China, as *Xi Jinping* hailed *important agreements* from the visit."
+  },
+  {
+   "country": "JAPAN",
+   "place": "EAST CHINA SEA",
+   "lat": 29.5,
+   "lon": 126.5,
+   "zoom": 2400,
+   "hl": [
+    [
+     "JPN",
+     "blue"
+    ],
+    [
+     "CHN",
+     "red"
+    ]
+   ],
+   "card": "China runs combat-readiness patrols over East China Sea; Japan rejects its claims",
+   "sources": "Bloomberg/Japan Times · Reuters",
+   "text": "And *China* held *combat readiness patrols* over the *East China Sea*, blaming Japanese provocations. *Tokyo* says it *cannot accept* the allegations."
+  }
+ ],
+ "hook": [
+  "RUSSIA ARMING",
+  "IRAN'S MISSILES?"
+ ],
+ "take": "The thread tying today together: Russia's war is *spilling outward*, into *NATO airspace*, into *Iran's missile program*, and onto every European agenda."
+}
