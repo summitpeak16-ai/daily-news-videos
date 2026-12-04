@@ -33,6 +33,41 @@ def eio(x): x = min(1, max(0, x)); return x * x * (3 - 2 * x)
 # ---------------- globe ----------------
 TEX = np.load(f"{A}/tex.npy"); IDS = np.load(f"{A}/ids.npy"); CODES = json.load(open(f"{A}/codes.json"))
 TH, TW = IDS.shape
+def _load_borders():
+    """Country outlines (Natural Earth 50m) as (lat, lon) radian arrays, drawn crisply at regional zooms."""
+    try: g = json.load(open(f"{A}/ne_50m_admin_0_countries.geojson"))
+    except Exception: return []
+    rings = []
+    for f in g["features"]:
+        geo = f["geometry"]; polys = geo["coordinates"] if geo["type"] == "MultiPolygon" else [geo["coordinates"]]
+        for poly in polys:
+            for r in poly:
+                a_ = np.radians(np.array(r, np.float64))
+                if len(a_) > 2:
+                    la, lo = a_[:, 1], a_[:, 0]
+                    v = np.stack([np.cos(la) * np.cos(lo), np.cos(la) * np.sin(lo), np.sin(la)], 1)
+                    c = v.mean(0); c /= np.linalg.norm(c)
+                    rad = float(np.arccos(np.clip(v @ c, -1, 1)).max())
+                    rings.append((la, lo, c, rad))
+    return rings
+BORDERS = _load_borders()
+
+def draw_borders(d, lat0, lon0, R, alpha):
+    p0, l0 = math.radians(lat0), math.radians(lon0)
+    sp0, cp0 = math.sin(p0), math.cos(p0)
+    cv = np.array([math.cos(p0) * math.cos(l0), math.cos(p0) * math.sin(l0), math.sin(p0)])
+    view = min(math.pi / 2, math.hypot(W, H) * 0.6 / R)       # angular radius that can reach the screen
+    for la, lo, c, rad in BORDERS:
+        if math.acos(max(-1.0, min(1.0, float(c @ cv)))) - rad > view: continue
+        cl = np.cos(la); dl = lo - l0
+        cosc = sp0 * np.sin(la) + cp0 * cl * np.cos(dl)
+        x = W / 2 + R * cl * np.sin(dl)
+        y = H * 0.47 - R * (cp0 * np.sin(la) - sp0 * cl * np.cos(dl))
+        vis = (cosc > 0) & (x > -200) & (x < W + 200) & (y > -200) & (y < H + 200)
+        if not vis.any(): continue
+        idx = np.flatnonzero(vis); runs = np.split(idx, np.flatnonzero(np.diff(idx) != 1) + 1)
+        for rn in runs:
+            if len(rn) > 1: d.line(list(zip(x[rn].tolist(), y[rn].tolist())), fill=(255, 255, 255, alpha), width=2)
 yy, xx = np.mgrid[0:GH, 0:GW].astype(np.float32)
 
 def vec(lat, lon):
@@ -57,10 +92,14 @@ def render_globe(lat0, lon0, R, hl):
     p0, l0 = math.radians(lat0), math.radians(lon0)
     lat = np.arcsin(np.clip(Z * math.sin(p0) + Y * math.cos(p0), -1, 1))
     lon = l0 + np.arctan2(X, Z * math.cos(p0) - Y * math.sin(p0))
-    tx = ((np.degrees(lon) + 180) % 360 / 360 * TW).astype(np.int32) % TW
-    ty = np.clip(((90 - np.degrees(lat)) / 180 * TH).astype(np.int32), 0, TH - 1)
-    img = TEX[ty, tx].astype(np.float32)
-    ids = IDS[ty, tx]
+    fx = (np.degrees(lon) + 180) % 360 / 360 * TW - 0.5
+    fy = np.clip((90 - np.degrees(lat)) / 180 * TH - 0.5, 0, TH - 1.001)
+    x0 = np.floor(fx).astype(np.int32); y0 = np.floor(fy).astype(np.int32)
+    wx = (fx - x0)[..., None]; wy = (fy - y0)[..., None]
+    x0 %= TW; x1 = (x0 + 1) % TW; y1 = np.minimum(y0 + 1, TH - 1)
+    img = ((TEX[y0, x0] * (1 - wx) + TEX[y0, x1] * wx) * (1 - wy) +
+           (TEX[y1, x0] * (1 - wx) + TEX[y1, x1] * wx) * wy).astype(np.float32)
+    ids = IDS[np.clip(np.rint(fy).astype(np.int32), 0, TH - 1), np.rint(fx).astype(np.int32) % TW]
     for code, col, a in hl:
         if code not in CODES: continue
         m = (ids == CODES.index(code))[..., None]
@@ -258,7 +297,7 @@ def main():
         R = (za ** (1 - p) * zb ** p) * (1 - dip * math.sin(math.pi * p))
         return slerp_ll(a_, b_, p), R
     # ---- static layers ----
-    cards = [card_layer(s) for s in stories]
+    cards = [card_layer(s) if s.get("card") else None for s in stories]
     labels = [pin_label(s["place"]) for s in stories]
     hook = S.get("hook")                             # [white line, red line] shown instead of the generic title
     if hook:
@@ -273,7 +312,18 @@ def main():
         t3 = tl("IN GEOPOLITICS", F("black", 84), WHITE, 6)
     datel = tl(f"DAILY GEOPOLITICS  ·  {S['date']}", F("bold", 26), GREY, 3)
     b1 = tl(S["brand"][0], F("black", 120), WHITE, 6); b2 = tl(S["brand"][1], F("black", 120), RED, 6)
-    tag = tl("THE LAST 24 HOURS IN 90 SECONDS", F("bold", 34), GREY, 3)
+    tag = tl(S.get("tagline", "THE LAST 24 HOURS IN 90 SECONDS"), F("bold", 34), GREY, 3)
+    years = {k_: tl(s_["year"], F("black", 150), (255, 214, 64), 8) for k_, s_ in enumerate(stories) if s_.get("year")}
+    def small_label(txt):
+        f_ = F("black", 26); tw_ = ImageDraw.Draw(Image.new("RGBA", (1, 1))).textlength(txt, font=f_)
+        im_ = Image.new("RGBA", (int(tw_) + 32, 46), (0, 0, 0, 0)); dd_ = ImageDraw.Draw(im_)
+        dd_.rounded_rectangle([0, 0, im_.width - 1, 45], radius=10, fill=(12, 14, 20, 225), outline=(255, 255, 255, 200), width=2)
+        dd_.text((16, 8), txt, font=f_, fill=WHITE); return im_
+    def measure_label(txt):
+        f_ = F("black", 34); tw_ = ImageDraw.Draw(Image.new("RGBA", (1, 1))).textlength(txt, font=f_)
+        im_ = Image.new("RGBA", (int(tw_) + 40, 60), (0, 0, 0, 0)); dd_ = ImageDraw.Draw(im_)
+        dd_.rounded_rectangle([0, 0, im_.width - 1, 59], radius=12, fill=(255, 214, 64, 245))
+        dd_.text((20, 10), txt, font=f_, fill=(15, 15, 20)); return im_
     cf = F("black", 70)
     # ---- render ----
     nf = int(total * FPS)
@@ -302,8 +352,40 @@ def main():
             hl = [(c, COL[col], 0.5 * fade) for c, col in stories[k]["hl"]]
         frame = render_globe(la0, lo0, R, hl)
         d = ImageDraw.Draw(frame)
+        if R >= 1400 and BORDERS: draw_borders(d, la0, lo0, R, int(min(150, (R - 1400) / 6 + 60)))
+        if 0 <= k and not in_outro:
+            s_ = stories[k]; t_in = tt - story_start[k] - FLY
+            for m_ in s_.get("measure", []):
+                mp = eo((t_in - 0.2) / 0.8)
+                if mp <= 0: continue
+                (ya, xa), (yb, xb) = m_["a"], m_["b"]
+                pa = project(ya, xa, la0, lo0, R); pb = project(yb, xb, la0, lo0, R)
+                if not (pa[2] and pb[2]): continue
+                ex, ey = pa[0] + (pb[0] - pa[0]) * mp, pa[1] + (pb[1] - pa[1]) * mp
+                n_ = max(2, int(math.hypot(ex - pa[0], ey - pa[1]) / 22))
+                for i_ in range(n_):
+                    if i_ % 2: continue
+                    u0, u1 = i_ / n_, min(1, (i_ + 1) / n_)
+                    d.line([(pa[0] + (ex - pa[0]) * u0, pa[1] + (ey - pa[1]) * u0), (pa[0] + (ex - pa[0]) * u1, pa[1] + (ey - pa[1]) * u1)], fill=(255, 214, 64, 255), width=8)
+                for (qx, qy) in [(pa[0], pa[1])] + ([(pb[0], pb[1])] if mp >= 1 else []):
+                    d.ellipse([qx - 11, qy - 11, qx + 11, qy + 11], fill=(255, 214, 64, 255), outline=(15, 15, 20, 255), width=3)
+                if mp >= 1 and m_.get("label"):
+                    lb = measure_label(m_["label"]); lp = eo((t_in - 1.0) / 0.3)
+                    mx_ = min(max(20, (pa[0] + pb[0]) / 2 - lb.width / 2), W - 20 - lb.width)
+                    frame.alpha_composite(opac(lb, lp), (int(mx_), int(max(pa[1], pb[1]) + 34)))
+            for i_, pn in enumerate(s_.get("pins", [])):
+                pp_ = eo((t_in - 0.4 - 0.5 * i_) / 0.3)
+                px_, py_, pv = project(pn[0], pn[1], la0, lo0, R)
+                if pp_ <= 0 or not pv: continue
+                d.ellipse([px_ - 12, py_ - 12, px_ + 12, py_ + 12], fill=WHITE, outline=(15, 15, 20, 255), width=4)
+                if len(pn) > 2 and pn[2]:
+                    lb = small_label(pn[2]); lx_ = min(max(20, px_ - lb.width / 2), W - 20 - lb.width)
+                    frame.alpha_composite(opac(lb, pp_), (int(lx_), int(py_ + 22)))
+            if k in years:
+                yp = eo((t_in + 0.6) / 0.3) * (1 - eo((tt - ((story_start[k + 1] if k + 1 < len(stories) else take_start) - 0.3)) / 0.3))
+                yl = years[k]; frame.alpha_composite(opac(yl, yp), (int((W - yl.width) / 2), 420))
         # route arcs: completed (faint) + current (drawn during flight)
-        for j in range(1, len(stories)):
+        for j in range(1, len(stories) if S.get("arcs", True) else 1):
             if story_start[j] > tt or in_outro: break
             prog = 1 if j < k else eo((tt - story_start[j]) / FLY)
             pts = []
@@ -329,7 +411,7 @@ def main():
             cp = eo((tt - story_start[k] - FLY - 0.05) / 0.35)
             nxt = story_start[k + 1] if k + 1 < len(stories) else take_start
             co = 1 - eo((tt - (nxt - 0.25)) / 0.25)
-            if cp > 0:
+            if cp > 0 and cards[k] is not None:
                 c = cards[k]; sc = 0.9 + 0.1 * cp
                 cl = c.resize((int(c.width * sc), int(c.height * sc)), Image.BILINEAR) if sc < 0.999 else c
                 frame.alpha_composite(opac(cl, cp * co), (int((W - cl.width) / 2), int(1190 + (1 - cp) * 40)))

@@ -1,61 +1,69 @@
-# DonBrer GeoPolitics — daily "last 24 hours" world-news Short (FORMAT v2, from 2026-12-04)
+# DonBrer GeoPolitics — daily ONE-MAP explainer Short (FORMAT v3, from 2026-12-04)
 
-Daily 9:16 YouTube Short (~80–90 s) on a flying 3D globe. Free tools only (Kokoro TTS, numpy/Pillow, ffmpeg).
-Channel: Don Brer Politics — handle **@DonBrerStudios** (never write @DonBrerGeoPolitics; that handle does not exist).
+Daily 9:16 YouTube Short (~90–120 s) on our 3D globe: ONE news-pegged story explained through geography.
+Free tools only (Kokoro TTS, numpy/Pillow, ffmpeg). Channel: Don Brer Politics, handle **@DonBrerStudios**.
 
-## Why v2 exists (read this)
-From Dec 2, 2026 new Shorts got ZERO feed distribution (0 views, never tested) while Nov 28–Dec 1 got 1.2–1.7k each.
-The format was a fixed template with a robotic TTS voice and the generic title "The Last 24 Hours in Geopolitics",
-which 20–25 other (mostly automated) channels post every day. YouTube's inauthentic / mass-produced content signals
-target exactly that. v2 therefore: natural voice, a unique hook every day, fewer stories, an original closing "take",
-a specific headline title, and never re-uploading or posting late. Do not drift back to v1.
+## Why v3 exists (read this)
+- Nov 28–Dec 1 the old "last 24 hours" roundups each got one ~1.2–1.7k-view test batch and never spread
+  (≈38% swiped away instantly, ~0.1% shares); from Dec 2 YouTube stopped testing them. 20+ automated channels post the same roundup daily.
+- The benchmark is Great Circle (@GreatCircleYT): started Sep 24, 2026, 5.8M views / 13.4k subs in 10 weeks with ONE map-explainer Short a day.
+  Their winners (50k–120k): "Could NATO Shut Russia's Baltic Door in Hours?", "Why Russia's Navy Can't Leave Home Without Passing Japan",
+  "Why NATO Can't Send Its Navy Into the Black Sea", "Why Russia Has a Town Inside NATO", "Why Israel Won't Give Back the Golan".
+  Their losers (1–5k): plain news recaps without a geographic puzzle ("How the US Navy Is Blockading Iran", "Iran Just Deleted Its Missile Limit").
+- We copy the FORMULA, never their topics, scripts, maps or wording. Check their recent titles and pick a different angle.
+
+## What makes it work (apply every day)
+1. **One story, one map.** A current news event (last ~1–7 days) that has a GEOGRAPHIC PUZZLE: a chokepoint, strait, gap, enclave, island,
+   border river, buffer zone, distance, pipeline, base, "why can't X just…". Russia/NATO, Iran/Gulf, Israel, China/Taiwan/Japan, Arctic do best.
+2. **Title = curiosity question or surprising claim**, 40–70 chars, 1–2 flag emojis, no "#shorts", no date:
+   "Why…", "How…", "Could…", "What happens if…", "The ___ that ___". Never "The Last 24 Hours…".
+3. **Script (~250–300 words, 90–120 s), this exact arc:**
+   - 0–5 s cold open: the news peg + the paradox in 1–2 sentences ("Last month, drones sank a ship off a NATO country, and NATO's navies can't sail in to stop them.").
+   - "Look at the map. This is ___, and this is ___." Orient the viewer; every beat points at something on screen.
+   - The geography with hard numbers: widths, distances, percentages ("just 22 miles wide", "two of every five barrels").
+   - 1–2 history flashbacks with a year stamp and a vivid detail (a battle, a treaty, a steel net, a lost fleet).
+   - "But here's the strangest part…" twist.
+   - Back to today: what each side says, attributed, with the latest development.
+   - Close with the binary question that echoes the title ("So, is this gulf Russia's lifeline, or its trap?"), then
+     "Tell me in the comments, and follow for more maps like this."
+4. **Description:** 2–3 factual sentences with the key numbers, blank line, the binary question + "Tell me in the comments 👇",
+   blank line, 6–9 hashtags ending with #Geopolitics #Maps #Shorts.
+5. **Post once a day, 3:00 PM Pacific** (their slot is 22:00–23:00 UTC), category 22 (People & Blogs), on time, never re-uploaded.
+
+## Visual grammar (geo_engine.py)
+- Hook card = the title question in 2 lines (`hook`, each ≤ 18 chars). `arcs: false` (no route lines between beats).
+- 6–9 beats (`stories`), each a camera position: lat, lon, zoom (2400 region · 4000–6000 country · 8000–12000 strait/city; borders are drawn as crisp vectors),
+  `hl` highlighted countries (red = threat/aggressor, blue = target/ally), `place` (red pin label at lat/lon — put the pin ON the thing named).
+- Optional per beat: `pins` [[lat, lon, "LABEL"], ...] extra white pins; `measure` [{"a":[lat,lon],"b":[lat,lon],"label":"22 MILES"}] dashed yellow
+  distance line (compute the number with haversine, round, say "about"); `year` "1943" big gold stamp for history beats;
+  `card` + `sources` lower-third fact card (use for the attributed claims and news facts; skip on pure-geography beats).
+- `tagline` "ONE MAP. ONE STORY. EVERY DAY.", outro VO = the binary question + comments/follow line.
+- Captions top third, ≤3 words, `*keywords*` red. Voice Kokoro `am_michael` `--speed 1.15`.
 
 ## Build
 ```
-sh pipeline/geo/fetch_assets.sh                      # NASA Blue Marble + Natural Earth borders -> assets/ (≈5 s)
+sh pipeline/geo/fetch_assets.sh
 pip install --break-system-packages kokoro-onnx soundfile numpy
 mkdir -p /home/claude/voices/kokoro && cd /home/claude/voices/kokoro
 curl -sSL -O https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/kokoro-v1.0.onnx
 curl -sSL -O https://github.com/thewh1teagle/kokoro-onnx/releases/download/model-files-v1.0/voices-v1.0.bin
-python3 pipeline/geo/geo_engine.py scripts/geo/DATE.json --voice kokoro:/home/claude/voices/kokoro:am_michael --speed 1.25 --out /home/claude/geo_out
-# preview stills first: add --preview 1,4,<story starts+2.5>,<take start+1>,<last second>  (writes prev_*.jpg, no video)
+python3 pipeline/geo/geo_engine.py scripts/geo/DATE.json --voice kokoro:/home/claude/voices/kokoro:am_michael --speed 1.15 --out /home/claude/geo_out
 ```
-Output: `<out>/<slug>.mp4` (1080x1920, -14 LUFS). Render ≈5–6 min. Delete `<out>/<slug>_narr.npz` after editing the script text.
-Fallback only if Kokoro cannot be installed: Piper en_GB-alan-medium, `--speed 0.8` (say so in the report).
+Full render ≈ 8 min — run it with nohup in the background and poll (a single Bash call times out at 10 min).
+Preview first with `--preview t1,t2,...` (writes prev_*.jpg). Delete `<out>/<slug>_narr.npz` after editing text.
+Reference script: pipeline/geo/reference_v3.json. (v1/v2 roundup scripts in scripts/geo/ up to 2026-12-04 are history, not templates.)
 
-## Style
-- **0–3 s hook (new every day):** globe zooms in; the title card shows TODAY'S biggest story as a 2-line hook (`hook`: [white line, red line],
-  each ≤ 18 characters, e.g. ["RUSSIA ARMING", "IRAN'S MISSILES?"]). VO `intro` = ONE punchy sentence (≤ 20 words) stating that story,
-  then "Here's the last 24 hours." Never open with "Here's what happened in the last twenty four hours in geopolitics."
-- **8 stories, 8 different countries**, ~9 s each, geographic route. The hook story is one of them, told with a NEW detail.
-  Priority regions: Middle East / Iran war, USA, Europe vs Russia (Baltics, NATO), Israel, China/Taiwan, Japan.
-- Each story: camera flies along a red great-circle route; country highlighted (red = aggressor/source of threat, blue = target/ally);
-  red pin + label pill (PLACE · DETAIL); news card lower-centre (COUNTRY · SOURCE A · SOURCE B + our own one-line headline).
-- **Take (new):** after the last story, `take` = one original sentence (18–28 words) connecting today's stories — analysis, not opinion on
-  parties or people; must follow from the sourced facts (e.g. "The thread tying today together: Russia's war is spilling outward…").
-- **Captions** top third, ≤3 words, keywords red (`*asterisks*`).
-- **Voice** Kokoro `am_michael`, `--speed 1.25`. Music: dark drone + low kick; whooshes on flights; soft pop when cards land.
-- **Outro:** DONBRER / GEOPOLITICS logo; follow card with handle `@DonBrerStudios`; VO "Follow *DonBrer GeoPolitics* so you never miss a day."
-- Vary wording every day: never reuse yesterday's hook, take or story phrasing.
-
-## Script JSON (scripts/geo/DATE.json) — see pipeline/geo/reference_v2.json
-Top level: date, slug (`DATE-geo-24h`), brand ["DONBRER","GEOPOLITICS"], handle "@DonBrerStudios", hook [2 lines], intro, take, outro, stories[8].
-Story: country (caps), place (caps label), lat, lon, zoom (1500 continent, 2400–2600 region, 3200–3400 small country),
-hl [[ADM0_A3, "red"|"blue"], ...], card (≤90 chars, our words), sources ("Outlet · Outlet"), text (1–2 sentences, 18–24 words, `*keywords*`).
-Total narration ≈190–210 words → ~80–90 s. If over 95 s, cut words (do not exceed --speed 1.3).
+## Script JSON (scripts/geo/DATE.json)
+date, slug (`DATE-geo`), format "explainer", brand ["DONBRER","GEOPOLITICS"], handle "@DonBrerStudios", tagline, arcs false, hook [2 lines],
+title, question, intro (cold open), stories [6–9 beats: country, place, lat, lon, zoom, hl, text (+ optional pins, measure, year, card, sources)], outro.
 
 ## Editorial rules
-- Stories from the last ~24–36 hours. Every fact confirmed by **two reputable outlets**; claims by governments/militaries/armed groups are attributed.
-- Urgent tone is fine; never state escalation that didn't happen. Hooks/titles may be questions only if the underlying report is real.
-- No outlet footage/screenshots, logos, official seals, or photos of real politicians.
+- Every fact confirmed by two reputable outlets (history facts: two reputable sources such as Britannica, BBC, AP, official records).
+  Claims by governments, militaries and armed groups are attributed ("Warsaw says", "Russia denies").
+- Present both sides' cases on contested questions; the closing question is genuinely open. No invented escalation.
+- No outlet footage/screenshots, logos, official seals, photos of real politicians, or other channels' maps/graphics.
 
-## Publish (YouTube via Zapier) — ON TIME ONLY
-- Post at 12:30 AM PT. If the run fails or is late, post it as soon as it is ready THE SAME NIGHT; if it would go out after 6:00 AM PT,
-  do not post it at all (stale news on a crowded topic gets no distribution). NEVER delete and re-upload a Short.
-- title: the specific hook headline, ≤ 70 chars, 1 emoji, ending " #shorts" (e.g. "Is Russia Helping Iran Build ICBMs? 🚀 Rubio Warns War Could Spread #shorts").
-  Do NOT start with "The Last 24 Hours in Geopolitics".
-- privacy public, category 25, made_for_kids false, notify_subscribers true, default_language/default_audio_language "en",
-  15 tags (specific story keywords first, then geopolitics, world news, news today).
-- description: line 1 = the hook story in one sentence + "Plus 7 more stories from the last 24 hours:", blank line, one flag-emoji line per story,
-  blank line, a comment question, blank line, "Every story is confirmed by at least two reputable outlets.", SOURCES line,
-  blank line, "Subscribe to @DonBrerStudios for the world in 90 seconds, every day.", blank line, 4–5 specific hashtags (#geopolitics #worldnews + topics).
+## Publish (YouTube via Zapier, connection 02e459c1-e152-8432-b55a-660eeedf01c2 = Don Brer Politics)
+title (as above), privacy public, category_id 22, made_for_kids false, notify_subscribers true, default_language/default_audio_language "en",
+12–15 tags (places and actors first, then geopolitics, maps, world news), description (as above). Post at 3:00 PM PT; if not ready by 6:00 PM PT,
+post as soon as ready the same day; never post a script older than 36 h, never delete and re-upload.
