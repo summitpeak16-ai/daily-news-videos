@@ -1,0 +1,171 @@
+{
+ "date": "2026-12-04",
+ "slug": "format-v3-test",
+ "format": "explainer",
+ "brand": [
+  "DONBRER",
+  "GEOPOLITICS"
+ ],
+ "handle": "@DonBrerStudios",
+ "tagline": "ONE MAP. ONE STORY. EVERY DAY.",
+ "arcs": false,
+ "hook": [
+  "SHOOT THEM DOWN",
+  "OVER UKRAINE?"
+ ],
+ "title": "Why Poland Wants NATO to Shoot Down Missiles Over Ukraine 🇵🇱🇺🇦",
+ "question": "Is a shoot-down zone over Ukraine protection, or escalation?",
+ "intro": "Russian missiles have already landed in *Poland*. Now Poland wants NATO to shoot them down *before* they ever reach its border.",
+ "stories": [
+  {
+   "country": "POLAND · UKRAINE",
+   "place": "LVIV",
+   "lat": 49.84,
+   "lon": 24.03,
+   "zoom": 11000,
+   "hl": [
+    [
+     "POL",
+     "blue"
+    ],
+    [
+     "UKR",
+     "blue"
+    ]
+   ],
+   "pins": [
+    [
+     50.0413,
+     21.999,
+     "RZESZÓW"
+    ]
+   ],
+   "measure": [
+    {
+     "a": [
+      49.8397,
+      24.0297
+     ],
+     "b": [
+      49.796,
+      23.0
+     ],
+     "label": "≈45 MILES TO POLAND"
+    }
+   ],
+   "text": "Look at the map. This is *Poland*, and this is *Ukraine*. Russian missiles aimed at western Ukraine fly toward cities like *Lviv*, about *forty five miles* from the Polish border."
+  },
+  {
+   "country": "POLAND",
+   "place": "PRZEWODÓW",
+   "lat": 50.47,
+   "lon": 23.93,
+   "zoom": 9000,
+   "year": "2022",
+   "hl": [
+    [
+     "POL",
+     "blue"
+    ]
+   ],
+   "card": "Two farmworkers killed; NATO said it was most likely a Ukrainian air-defence missile",
+   "sources": "AP · BBC",
+   "text": "In *2022*, a missile killed *two farmworkers* in the Polish village of *Przewodów*, a few miles from that border. NATO said it was most likely a *Ukrainian air-defence missile*, fired during a Russian barrage."
+  },
+  {
+   "country": "POLAND",
+   "place": "EASTERN POLAND",
+   "lat": 51.2,
+   "lon": 22.6,
+   "zoom": 5200,
+   "year": "2025",
+   "hl": [
+    [
+     "POL",
+     "blue"
+    ],
+    [
+     "BLR",
+     "red"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "card": "First time NATO jets fired on Russian drones over allied territory; Poland invoked Article 4",
+   "sources": "AP · Reuters",
+   "text": "In *September 2025*, Polish and allied jets shot down *Russian drones* over Poland for the first time, and Warsaw called emergency *NATO talks*."
+  },
+  {
+   "country": "POLAND",
+   "place": "POLISH TERRITORY",
+   "lat": 51.0,
+   "lon": 22.0,
+   "zoom": 4200,
+   "hl": [
+    [
+     "POL",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "card": "Three Russian missiles struck Polish territory, Warsaw says",
+   "sources": "AP · Al Jazeera",
+   "text": "And last month, Warsaw says, *three Russian missiles* came down inside *Poland* itself."
+  },
+  {
+   "country": "NATO",
+   "place": "BRUSSELS · NATO HQ",
+   "lat": 50.85,
+   "lon": 4.35,
+   "zoom": 2400,
+   "hl": [
+    [
+     "BEL",
+     "blue"
+    ],
+    [
+     "POL",
+     "blue"
+    ]
+   ],
+   "card": "Sikorski: allies need 'a persuasive answer'; ministers discuss shoot-downs over western Ukraine",
+   "sources": "AP · Al Jazeera",
+   "text": "So this week in *Brussels*, Poland's foreign minister urged allies to destroy Russian missiles and drones *before they land in Europe*, and NATO ministers discussed doing it over *western Ukraine*."
+  },
+  {
+   "country": "POLAND · UKRAINE",
+   "place": "WESTERN UKRAINE",
+   "lat": 49.9,
+   "lon": 24.5,
+   "zoom": 6500,
+   "hl": [
+    [
+     "UKR",
+     "blue"
+    ],
+    [
+     "POL",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "pins": [
+    [
+     49.8397,
+     24.0297,
+     "LVIV"
+    ]
+   ],
+   "text": "Supporters say it would protect *NATO soil*. Opponents warn it could put NATO jets in *direct combat* with Russia, over a country that isn't a member."
+  }
+ ],
+ "outro": "So, is a shoot-down zone over Ukraine *protection*, or *escalation*? Tell me in the comments, and follow for more maps like this."
+}
