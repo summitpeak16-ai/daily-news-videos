@@ -432,11 +432,12 @@ def paperwork_shot(ctx, S):
 
 
 def courthouse_shot(ctx, S):
-    """Courthouse; a lawyer walks up; a day counter runs to p['days'] from p['count_at']; a gate closes at p['close_at']."""
+    """Courthouse; a lawyer walks up; a day counter runs to p['days'] from p['count_at'] (days 0 = no counter);
+    a gate closes at p['close_at'] (only if given). p['calendar'] ["HEADER","BIG"] at p['calendar_at'] replaces the counter."""
     sky(ctx, P["sky"], P["sky2"])
     layer(ctx, S, 0.2, lambda: drift_clouds(ctx, S, 150, 3, 8))
     days = S.p.get("days", 150)
-    ca = S.bt(S.p.get("count_at", 0.3)); cl = S.bt(S.p["close_at"]) if "close_at" in S.p else ca + 3.4
+    ca = S.bt(S.p.get("count_at", 0.3)); cl = S.bt(S.p["close_at"]) if "close_at" in S.p else (ca + 3.4 if days and "calendar" not in S.p else 1e9)
     def m():
         ground(ctx, 900, P["sage"])
         top = columns_facade(ctx, W / 2 - 140, 900, 900, 430, 1.0, 7)
@@ -457,9 +458,15 @@ def courthouse_shot(ctx, S):
             frect(ctx, W / 2 - 600, gy - 520, 900 + 10, 12, P["ink"]); frect(ctx, W / 2 - 600, gy - 20, 900 + 10, 14, P["ink"])
         frect(ctx, -300, 1000, W + 600, 200, shade(P["sage2"], 0.9))
     layer(ctx, S, 1.0, m)
+    if "calendar" in S.p:  # optional calendar card instead of / besides the counter
+        k = back(prog(S.lt, S.bt(S.p.get("calendar_at", 0.5)), 0.5))
+        if k > 0:
+            ctx.save(); ctx.translate(1600, 330); ctx.scale(k, k)
+            calendar(ctx, 0, 0, 1.3, S.p["calendar"][0], S.p["calendar"][1], c=P["navy2"]); ctx.restore()
+        return
     # day counter (screen space)
     f = clamp((S.lt - ca) / 3.0)
-    if S.lt > ca:
+    if days and S.lt > ca:
         k = back(prog(S.lt, ca, 0.5))
         ctx.save(); ctx.translate(1600, 330); ctx.scale(k, k)
         calendar(ctx, 0, 0, 1.3, "DAYS TO SUE", str(max(1, int(days * ss(f)))), c=P["brick"])
@@ -507,7 +514,7 @@ def law_building_shot(ctx, S):
             ctx.save(); ctx.translate(1480, 520); ctx.scale(k, k)
             for r in range(6, 0, -1): circle(ctx, 0, 0, 160 + r * 26, P["gold"], 0.06)
             paper_sheet(ctx, 0, 0, 300, 390, 0.04, 7)
-            text(ctx, "THE LAW", 0, -120, 44, P["ink"], family="Gelasio", align="center")
+            text(ctx, S.p.get("doc_title", "THE LAW"), 0, -120, 44 if len(S.p.get("doc_title", "THE LAW")) <= 9 else 34, P["ink"], family="Gelasio", align="center")
             kc = back(prog(S.lt, S.bt(S.p.get("check_at", 0.5)), 0.5))
             if kc > 0: circle(ctx, 110, 150, 60 * kc, P["teal"]); check_mark(ctx, 110, 150, 1.6 * kc, P["white"])
             ctx.restore()
@@ -852,6 +859,198 @@ def document_shot(ctx, S):
     layer(ctx, S, 1.0, m)
 
 
+# =============================== COURTS & SECRETS ===============================
+def bubble(ctx, x, y, txt, k, c=None, tail=1, size=46):
+    """Speech bubble centred at (x, y) scaled by k; tail points down-left (tail=-1) or down-right (tail=1)."""
+    if k <= 0: return
+    c = c or P["white"]
+    ctx.save(); ctx.translate(x, y); ctx.scale(k, k)
+    w = text_w(ctx, txt, size) + 70; h = size + 50
+    frect(ctx, -w / 2 + 6, -h / 2 + 8, w, h, P["shadow"], 0.18, r=h / 2)
+    poly(ctx, [(tail * 10, h / 2 - 6), (tail * 60, h / 2 + 50), (tail * 50, h / 2 - 6)], c)
+    frect(ctx, -w / 2, -h / 2, w, h, c, r=h / 2)
+    text(ctx, txt, 0, size * 0.36, size, P["ink"], align="center")
+    ctx.restore()
+
+
+def courtroom_bg(ctx, S):
+    frect(ctx, -300, -300, W + 600, H + 600, P["cream"])
+    for k in range(-1, 9):  # tall windows with light shafts
+        x = 120 + k * 240
+        frect(ctx, x, 70, 120, 330, shade(P["sky"], 1.02), r=60)
+        frect(ctx, x + 57, 70, 6, 330, P["cream"]); frect(ctx, x, 230, 120, 6, P["cream"])
+    poly(ctx, [(240, 400), (360, 400), (560, 900), (300, 900)], P["white"], 0.10)
+    poly(ctx, [(1440, 400), (1560, 400), (1700, 900), (1460, 900)], P["white"], 0.10)
+    frect(ctx, -300, 430, W + 600, 470, P["wood"])  # wainscot
+    for k in range(-2, 16): frect(ctx, k * 150 + 20, 460, 110, 400, shade(P["wood"], 1.08), r=6)
+    frect(ctx, -300, 900, W + 600, 400, P["wood2"])  # floor
+    for k in range(-6, 30): line(ctx, k * 90, 900, k * 90 - 160, H + 40, shade(P["wood2"], 0.9), 3)
+
+
+def courtroom_shot(ctx, S):
+    """Courtroom interior: a robed judge at a raised bench (generic scales emblem, flags), defense table left,
+    prosecution table right. p: gavel_at (judge strikes the gavel), asks ["LEFT TEXT","RIGHT TEXT"] + asks_at
+    (speech bubbles from the defense / prosecution tables), verdict "6 MONTHS" + verdict_at (card drops in over the bench),
+    podium_at (a defendant walks to the lectern and speaks), zoom (e.g. 1.3) + focus [x, y] to frame part of the room."""
+    z = S.p.get("zoom", 1.0); fx, fy = S.p.get("focus", (W / 2, H / 2))
+    ctx.translate(fx, fy); ctx.scale(z, z); ctx.translate(-fx, -fy)
+    layer(ctx, S, 0.3, lambda: courtroom_bg(ctx, S))
+    ga = S.bt(S.p["gavel_at"]) if "gavel_at" in S.p else 1e9
+    pa = S.bt(S.p["podium_at"]) if "podium_at" in S.p else 1e9
+    def bench():
+        flag(ctx, 540, 250, 0.9, S.t, 560); flag(ctx, 1260, 250, 0.9, S.t + 1.1, 560)
+        # emblem: generic scales on a round plaque (no seal)
+        circle(ctx, 960, 250, 92, P["ochre2"]); circle(ctx, 960, 250, 80, P["paper"])
+        line(ctx, 905, 235, 1015, 235, P["ochre2"], 6); line(ctx, 960, 200, 960, 295, P["ochre2"], 6)
+        for sx in (-50, 50): ctx.arc(960 + sx, 250, 20, 0, math.pi); col(ctx, P["ochre2"]); ctx.fill()
+        frect(ctx, 925, 292, 70, 10, P["ochre2"], r=4)
+        # judge (behind the bench) with gavel
+        dt = S.lt - ga
+        if dt < -0.5: ang = 1.7
+        elif dt < 0: ang = lerp(1.7, 2.8, ss((dt + 0.5) / 0.5))
+        elif dt < 0.12: ang = lerp(2.8, 1.7, dt / 0.12)
+        else: ang = 1.7 + 0.12 * math.exp(-dt * 6) * math.sin(dt * 30)
+        _, hand = person(ctx, 960, 910, 1.5, suit=P["ink"], t=S.t, seed=3, la=(0.2, 0.9), ra=(ang, 0.35), hair=HAIR[2], hairstyle=0)
+        line(ctx, hand[0], hand[1], hand[0] + 30, hand[1] - 34, P["wood2"], 9)
+        ctx.save(); ctx.translate(hand[0] + 34, hand[1] - 40); ctx.rotate(-0.85)
+        frect(ctx, -30, -16, 60, 32, P["wood2"], r=6); frect(ctx, -34, -16, 8, 32, P["ochre2"]); frect(ctx, 26, -16, 8, 32, P["ochre2"])
+        ctx.restore()
+        frect(ctx, 600, 680, 720, 240, P["wood2"], r=8); frect(ctx, 580, 662, 760, 30, shade(P["wood"], 1.2), r=6)
+        for k in range(4): frect(ctx, 630 + k * 170, 715, 140, 180, shade(P["wood2"], 1.15), r=6)
+        frect(ctx, 1080, 646, 80, 18, P["wood"], r=4)  # sound block
+        if 0 <= dt < 0.5:
+            a = 1 - dt / 0.5
+            for k in range(5):
+                ang2 = -math.pi / 2 + (k - 2) * 0.45
+                line(ctx, 1120 + math.cos(ang2) * 50, 630 + math.sin(ang2) * 50, 1120 + math.cos(ang2) * (80 + dt * 120), 630 + math.sin(ang2) * (80 + dt * 120), P["ochre"], 6, a)
+    layer(ctx, S, 0.6, bench)
+    def tables():
+        # defense (left) and prosecution (right) seated at tables
+        for j, (x, su, sd, fc) in enumerate([(330, P["navy2"], 21, 1), (500, P["grey2"], 22, 1), (1420, P["teal"], 23, -1), (1590, P["navy"], 24, -1)]):
+            person(ctx, x, 1010, 0.95, suit=su, t=S.t, seed=sd, facing=fc, la=(0.6, 0.9), ra=(0.6, 0.9), tie=P["white"] if j != 3 else P["brick"], skirt=(j == 2), hairstyle=1 if j == 2 else (2 if j == 1 else 0), hair=HAIR[2] if j == 1 else None)
+        for x0 in (200, 1320):
+            frect(ctx, x0, 868, 400, 26, shade(P["wood"], 1.3), r=5); frect(ctx, x0 + 20, 894, 360, 190, shade(P["wood2"], 0.8))
+            frect(ctx, x0 + 50, 920, 140, 130, shade(P["wood2"], 0.95), r=6); frect(ctx, x0 + 210, 920, 140, 130, shade(P["wood2"], 0.95), r=6)
+            paper_sheet(ctx, x0 + 120, 862, 120, 18, 0.05, 0); paper_sheet(ctx, x0 + 270, 862, 110, 18, -0.04, 0)
+        # defendant walks to the lectern
+        if S.lt > pa - 2.0:
+            k = ss(prog(S.lt, pa - 1.6, 1.4))
+            x = lerp(500, 820, k)
+            speak = S.lt > pa
+            person(ctx, x, 1060, 1.0, suit=P["grey2"], t=S.t, seed=22, facing=1, walk=S.t * 7 if 0 < k < 1 else None, hair=HAIR[2], hairstyle=2,
+                   la=(0.15, 0.2), ra=((0.9 + 0.15 * math.sin(S.t * 4)) if speak else 0.15, 0.6 if speak else 0.2), tie=P["white"])
+            frect(ctx, 880, 880, 90, 200, P["wood"], r=6); frect(ctx, 860, 865, 130, 26, P["wood2"], r=6)
+    layer(ctx, S, 1.0, tables)
+    if "asks" in S.p:
+        t0 = S.bt(S.p.get("asks_at", 0.3))
+        bubble(ctx, 430, 640, S.p["asks"][0], back(prog(S.lt, t0, 0.5)), tail=-1)
+        if len(S.p["asks"]) > 1: bubble(ctx, 1490, 640, S.p["asks"][1], back(prog(S.lt, t0 + 1.0, 0.5)), tail=1)
+    if "verdict" in S.p:
+        k = back(prog(S.lt, S.bt(S.p.get("verdict_at", 0.5)), 0.6))
+        if k > 0:
+            ctx.save(); ctx.translate(S.p.get("verdict_x", 1440), 200 - 120 * (1 - k)); ctx.rotate(-0.02)
+            w = text_w(ctx, S.p["verdict"], 84, family="Gelasio") + 110
+            frect(ctx, -w / 2 + 8, -80, w, 170, P["shadow"], 0.2 * k, r=10)
+            frect(ctx, -w / 2, -90, w, 170, P["paper"], k, r=10); frect(ctx, -w / 2, -90, w, 16, P["brick"], k, r=6)
+            text(ctx, S.p.get("verdict_head", "SENTENCE"), 0, -30, 30, P["brick2"], align="center", a=k)
+            text(ctx, S.p["verdict"], 0, 55, 84, P["ink"], family="Gelasio", align="center", a=k)
+            ctx.restore()
+
+
+def envelope(ctx, x, y, s, c=None, a=1.0, rot=0.0):
+    c = c or P["white"]
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot)
+    frect(ctx, -40 * s + 3, -26 * s + 4, 80 * s, 52 * s, P["shadow"], 0.15 * a, r=4 * s)
+    frect(ctx, -40 * s, -26 * s, 80 * s, 52 * s, c, a, r=4 * s)
+    ctx.move_to(-40 * s, -24 * s); ctx.line_to(0, 6 * s); ctx.line_to(40 * s, -24 * s)
+    ctx.set_line_width(3 * s); col(ctx, P["grey2"], a); ctx.stroke()
+    ctx.restore()
+
+
+def diary_email_shot(ctx, S):
+    """Home office at night: a diary fills with handwritten notes beside a laptop; envelopes fly along an arc to a house
+    (family) from p['send_at']. p: stamp_at ('CLASSIFIED' stamp on the diary), hack_at (a hooded hacker at a red-glowing
+    laptop intercepts copies of the envelopes), book_at (a hardcover book labelled p['book'] rises from the notes),
+    house_label (default 'FAMILY')."""
+    sky(ctx, hx("2c3b55"), hx("4c5d78"))
+    layer(ctx, S, 0.15, lambda: [circle(ctx, (k * 397) % W, 60 + (k * 131) % 360, 2.5 + (k % 3), P["white"], 0.5 + 0.4 * math.sin(S.t * 2 + k)) for k in range(26)])
+    sa = S.bt(S.p.get("send_at", 0.5)); st = S.bt(S.p["stamp_at"]) if "stamp_at" in S.p else 1e9
+    ha = S.bt(S.p["hack_at"]) if "hack_at" in S.p else 1e9; bk = S.bt(S.p["book_at"]) if "book_at" in S.p else 1e9
+    P0, P1 = (700, 640), (1500, 640)
+    def arcpt(u, bend=-260):
+        return (lerp(P0[0], P1[0], u), lerp(P0[1], P1[1], u) + bend * 4 * u * (1 - u))
+    def far():
+        hills(ctx, 860, 30, hx("3d4d63"), 3, 0.7)
+        house(ctx, 1560, 870, 2.2, lit=1)
+        lab = S.p.get("house_label", "FAMILY")
+        frect(ctx, 1560 - text_w(ctx, lab, 34) / 2 - 24, 540, text_w(ctx, lab, 34) + 48, 56, P["paper"], r=28)
+        text(ctx, lab, 1560, 580, 34, P["ink"], align="center")
+    layer(ctx, S, 0.4, far)
+    def near():
+        # desk with lamp, diary, laptop
+        frect(ctx, 120, 760, 820, 26, P["wood"], r=6); frect(ctx, 150, 786, 760, 300, P["wood2"])
+        line(ctx, 230, 760, 280, 560, P["grey2"], 10); poly(ctx, [(240, 560), (330, 520), (360, 600)], P["ochre2"])
+        poly(ctx, [(300, 580), (360, 600), (520, 760), (220, 760)], P["gold"], 0.12)
+        # diary (open book)
+        frect(ctx, 300, 700, 300, 66, P["brick2"], r=6)
+        poly(ctx, [(310, 700), (450, 712), (450, 760), (310, 752)], P["white"]); poly(ctx, [(450, 712), (590, 700), (590, 752), (450, 760)], P["white"])
+        n = int(clamp(S.lt / 4.0) * 10)
+        for i in range(n):
+            bx = 322 if i < 5 else 462; yy = 716 + (i % 5) * 8
+            line(ctx, bx, yy, bx + 110 - (i * 13) % 40, yy, P["navy"], 2)
+        if S.lt > st:
+            k = prog(S.lt, st, 0.25)
+            stamp_mark(ctx, 450, 660, 1.0 * (1.5 - 0.5 * eo(k)), "CLASSIFIED", c=P["brick"], a=k)
+        # laptop
+        poly(ctx, [(640, 600), (800, 600), (790, 720), (650, 720)], P["grey2"]); poly(ctx, [(650, 610), (790, 610), (782, 710), (658, 710)], hx("9fc3c6"))
+        frect(ctx, 610, 720, 220, 16, P["grey"], r=5)
+        # book
+        kb = back(prog(S.lt, bk, 0.8))
+        if kb > 0:
+            ctx.save(); ctx.translate(1040, 520 + 60 * (1 - kb)); ctx.scale(kb, kb); ctx.rotate(-0.04)
+            frect(ctx, -110 + 8, -150 + 10, 220, 300, P["shadow"], 0.25, r=8)
+            frect(ctx, -110, -150, 220, 300, P["teal"], r=8); frect(ctx, -110, -150, 26, 300, shade(P["teal"], 0.8), r=6)
+            frect(ctx, -70, -60, 160, 4, P["gold"]); frect(ctx, -70, 50, 160, 4, P["gold"])
+            text(ctx, S.p.get("book", "MEMOIR"), 10, 10, 34, P["gold"], family="Gelasio", align="center")
+            ctx.restore()
+        # hacker
+        kh = ss(prog(S.lt, ha, 0.8))
+        if kh > 0:
+            hxp, hyp = 1130, 950 + 200 * (1 - kh)
+            circle(ctx, hxp, hyp - 210, 260, P["brick"], 0.10 + 0.05 * math.sin(S.t * 6))
+            person(ctx, hxp, hyp + 40, 1.05, suit=hx("26262c"), t=S.t, seed=31, facing=-1, la=(0.9, 0.6), ra=(1.0, 0.5), hair=hx("26262c"), skin=hx("4a3f3a"))
+            hy_ = hyp + 40 - (182 + 38) * 1.05
+            ctx.arc(hxp, hy_ - 2, 36, math.pi * 0.8, math.pi * 2.2); col(ctx, hx("26262c")); ctx.fill()
+            poly(ctx, [(hxp - 150, hyp - 90), (hxp - 10, hyp - 90), (hxp - 30, hyp - 20), (hxp - 130, hyp - 20)], P["grey2"])
+            poly(ctx, [(hxp - 140, hyp - 84), (hxp - 20, hyp - 84), (hxp - 36, hyp - 28), (hxp - 124, hyp - 28)], hx("e0614a"))
+            # dashed red intercept line from the arc
+            ax, ay = arcpt(0.55)
+            f = ss(prog(S.lt, ha + 0.4, 0.8))
+            ex, ey = lerp(ax, hxp - 80, f), lerp(ay, hyp - 120, f)
+            ctx.set_dash([18, 12], -S.t * 60); line(ctx, ax, ay, ex, ey, hx("e0614a"), 6); ctx.set_dash([])
+            if f > 0.9:
+                ka = back(prog(S.lt, ha + 1.2, 0.5))
+                circle(ctx, ax, ay - 70, 38 * ka, hx("e0614a")); text(ctx, "!", ax, ay - 52, 54 * ka, P["white"], align="center")
+    layer(ctx, S, 1.0, near)
+    # envelopes along the arc (screen space over the scene)
+    if S.lt > sa:
+        dashf = ss(prog(S.lt, sa, 0.8))
+        ctx.set_dash([10, 14]); ctx.move_to(*P0)
+        for i in range(1, 41):
+            if i / 40 > dashf: break
+            ctx.line_to(*arcpt(i / 40))
+        ctx.set_line_width(3); col(ctx, P["white"], 0.5); ctx.stroke(); ctx.set_dash([])
+        for j in range(4):
+            u = ((S.lt - sa) / 2.4 - j * 0.25)
+            if u < 0: continue
+            u = u % 1.0
+            x, y = arcpt(u)
+            envelope(ctx, x, y, 0.9, a=min(1, u * 8, (1 - u) * 8), rot=-0.3 + 0.6 * u)
+            if S.lt > ha + 1.0 and 0.5 < u < 0.95:  # a copy peels off toward the hacker
+                v = (u - 0.5) / 0.45
+                envelope(ctx, lerp(arcpt(0.5)[0], 1050, v), lerp(arcpt(0.5)[1], 930, v), 0.75, c=hx("f2b8a8"), a=1 - v * 0.6, rot=0.4)
+
+
 SHOTS = {
     "capitol": capitol_shot, "us_map": us_map_shot, "wind_farm": wind_farm_shot, "river_gate": river_gate_shot,
     "datacenter": datacenter_shot, "both_ways": both_ways_shot, "signing": signing_shot, "chamber": chamber_shot,
@@ -859,4 +1058,5 @@ SHOTS = {
     "law_building": law_building_shot, "debate": debate_shot, "closing": closing_shot,
     "world_map": world_map_shot, "timeline": timeline_shot, "assembly": assembly_shot, "army": army_shot, "ships": ships_shot,
     "throne": throne_shot, "crowd": crowd_shot, "document": document_shot,
+    "courtroom": courtroom_shot, "diary_email": diary_email_shot,
 }

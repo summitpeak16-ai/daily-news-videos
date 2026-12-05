@@ -48,12 +48,12 @@ Change shots every 1–2 sentences (roughly every 8–15 s). Preview the busiest
 | `coalition` | bipartisan handshake, supporters/opponents walk in with signs | `support_at`, `oppose_at`, `label_l`, `label_r` |
 | `paperwork` | towering paperwork, flipping calendar, clock | `target_at`, `shrink_at`, `calendar` ["TARGET","2 YRS"] |
 | `river_gate` | pipeline, barrier gate lifts over a river | `open_at` |
-| `courthouse` | courthouse, lawyer, day counter, gate closes | `count_at`, `days`, `close_at` |
+| `courthouse` | courthouse, lawyer, day counter, gate closes | `count_at`, `days` (0 = no counter), `close_at`, `calendar` ["HEADER","BIG"] + `calendar_at` |
 | `permit` | permit stamped APPROVED, then padlocked | `stamp_at`, `lock_at` |
 | `both_ways` | split screen pipeline / wind farm, both padlocked | `lock_at` |
 | `datacenter` | grid feeding a data center; coins flow back; residents with signs | `pay_at`, `people_at` |
 | `wind_farm` | spinning turbines; some stop behind barrier tape | `block_at`, `people_at` |
-| `law_building` | agency building, glowing law document, check mark | `doc_at`, `check_at` |
+| `law_building` | agency building, glowing law document, check mark | `doc_at`, `check_at`, `doc_title` (default "THE LAW") |
 | `world_map` | world map; camera glides `view` → `view_to` ([lon, lat, px per degree], e.g. [-40, 44, 9] for the Atlantic) | `highlight` [{iso:[ISO3...], color, at}], `arrows` [{from:[lon,lat], to, at, color, bend}], `pins` [{text, lonlat, at}] |
 | `timeline` | year line with nodes popping in (2–6) | `nodes` [{year, label, at}] |
 | `assembly` | 1700s–1800s hall, delegates at a table; one speaks, one signs with a quill | `speak_at`, `sign_at`, `hats` wig/tricorn/top/none |
@@ -62,6 +62,8 @@ Change shots every 1–2 sentences (roughly every 8–15 s). Preview the busiest
 | `throne` | throne room, generic crowned ruler, bowing courtiers, decree | `bow_at`, `decree_at` |
 | `crowd` | town-square crowd raising fists/signs | `raise_at`, `period` old/modern, `signs`, `mood` |
 | `document` | parchment titled e.g. "THE STAMP ACT", quill writing, wax seal | `title`, `seal_at`, `seal_text`, `x` |
+| `courtroom` | courtroom interior: robed judge at a raised bench (generic scales emblem, flags), defense table left, prosecution right | `gavel_at`, `asks` ["LEFT","RIGHT"] + `asks_at` (speech bubbles), `verdict` "6 MONTHS" + `verdict_at` (+ `verdict_head`, `verdict_x`), `podium_at` (defendant walks to the lectern), `zoom` + `focus` [x,y] |
+| `diary_email` | night home office: diary fills with notes beside a laptop; envelopes fly to a house; hooded hacker intercepts | `send_at`, `stamp_at` (CLASSIFIED), `hack_at`, `book_at` + `book` (title), `house_label` |
 | `debate` | balance scale, supporter/critic figures, point cards (auto from `debate`) | — |
 | `closing` | sunrise hilltop, question, comment/subscribe buttons (auto from `closing`) | — |
 

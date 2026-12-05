@@ -1,0 +1,407 @@
+{
+  "date": "2026-12-05",
+  "slug": "2026-12-05-john-bolton-sentenced-classified-information",
+  "tag": "NATIONAL SECURITY",
+  "title": "John Bolton Sentenced to Six Months in Prison",
+  "subtitle": "Why Trump's former national security adviser is going to prison, and why the case is watched so closely",
+  "title_caption": "Daily Political Briefing  |  December 5, 2026",
+  "title_narration": "Welcome to today's political briefing. On Friday, a federal judge sentenced John Bolton, President Trump's national security adviser during his first term and later one of his sharpest critics, to six months in prison for mishandling classified information. Here is what he did, how the judge decided, and why the case is being watched far beyond the courtroom.",
+  "title_shots": [
+    {
+      "type": "courthouse",
+      "at": 0,
+      "days": 0,
+      "title_until": 1.4
+    },
+    {
+      "type": "courtroom",
+      "at": 1.5,
+      "gavel_at": 1.9
+    }
+  ],
+  "thumb_line1": "6 MONTHS",
+  "thumb_line2": "BOLTON SENTENCED",
+  "thumb": {
+    "unit": 1,
+    "t": 9.0
+  },
+  "slides": [
+    {
+      "title": "The Sentence",
+      "bullets": [
+        "Sentenced Friday, Dec. 4, to six months in federal prison",
+        "Judge Theodore Chuang, federal court in Greenbelt, Maryland",
+        "Prosecutors sought five years; the defense asked for probation",
+        "Agreed to a $2.25 million fine; must report to prison by Feb. 8"
+      ],
+      "caption": "Sources: AP, Reuters, NPR, ABC News, The Hill",
+      "narration": "On Friday, in a federal courtroom in Greenbelt, Maryland, Judge Theodore Chuang sentenced Bolton to six months in federal prison. Prosecutors had asked for five years. Bolton's lawyers had asked for probation, with no prison time at all. Under his plea deal, Bolton also agreed to pay a fine of two point two five million dollars. He must report to prison by February eighth.",
+      "shots": [
+        {
+          "type": "courtroom",
+          "at": 0,
+          "gavel_at": 0.55,
+          "verdict": "6 MONTHS",
+          "verdict_at": 0.7
+        },
+        {
+          "type": "courtroom",
+          "at": 1,
+          "asks": [
+            "PROBATION",
+            "5 YEARS"
+          ],
+          "asks_at": 1.0,
+          "zoom": 1.12,
+          "focus": [
+            960,
+            760
+          ]
+        },
+        {
+          "type": "courthouse",
+          "at": 3,
+          "days": 0,
+          "calendar": [
+            "REPORT BY",
+            "FEB 8"
+          ],
+          "calendar_at": 4
+        }
+      ],
+      "facts": [
+        {
+          "text": "Sentenced to 6 months in prison",
+          "sub": "Friday, Dec. 4, federal court in Maryland",
+          "at": 0,
+          "delay": 1.0
+        },
+        {
+          "text": "Prosecutors sought 5 years",
+          "sub": "His lawyers asked for probation",
+          "at": 1.5
+        }
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "What He Did",
+      "bullets": [
+        "Kept diary-style notes as national security adviser in 2018 and 2019",
+        "Notes contained highly sensitive classified information",
+        "Sent them to his wife and daughter using personal email",
+        "Used the notes to prepare his 2020 memoir"
+      ],
+      "caption": "Sources: AP, Reuters, ABC News, NPR",
+      "narration": "The case centers on diary style notes Bolton kept while serving as national security adviser in two thousand eighteen and two thousand nineteen. Prosecutors say the notes contained highly sensitive classified information. Bolton sent them to his wife and daughter using personal email. He used the notes to prepare his twenty twenty memoir, The Room Where It Happened, which painted an unflattering portrait of the president.",
+      "shots": [
+        {
+          "type": "diary_email",
+          "at": 0,
+          "send_at": 99,
+          "stamp_at": 1.3
+        },
+        {
+          "type": "diary_email",
+          "at": 2,
+          "send_at": 2.1,
+          "stamp_at": 0
+        },
+        {
+          "type": "diary_email",
+          "at": 3,
+          "send_at": 99,
+          "stamp_at": 0,
+          "book_at": 3.2,
+          "book": "MEMOIR"
+        }
+      ],
+      "facts": [
+        {
+          "text": "Diary-style notes from 2018-2019",
+          "sub": "Kept while he was national security adviser",
+          "at": 0,
+          "delay": 1.5
+        },
+        {
+          "text": "Shared with his wife and daughter",
+          "sub": "Sent through personal email",
+          "at": 2.2
+        }
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "The Iran Hack",
+      "bullets": [
+        "A hacker linked to Iran breached Bolton's personal email",
+        "Prosecutors: secrets ended up in an adversary's hands",
+        "Defense: careless, perhaps reckless, but not intentional",
+        "Bolton pleaded guilty in June to one count"
+      ],
+      "caption": "Sources: AP, Reuters, ABC News",
+      "narration": "What made the case more serious, according to prosecutors, is what happened next. A hacker linked to Iran broke into Bolton's personal email account. Prosecutors argued that put some of the nation's most sensitive secrets in the hands of an adversary. Bolton's lawyer, Abbe Lowell, called his conduct careless, and perhaps even reckless, but said it was not an intentional disclosure. Bolton was originally charged with eighteen counts in two thousand twenty five. In June, he pleaded guilty to one.",
+      "shots": [
+        {
+          "type": "diary_email",
+          "at": 0,
+          "send_at": 0,
+          "stamp_at": 0,
+          "hack_at": 1.0
+        },
+        {
+          "type": "courtroom",
+          "at": 3,
+          "asks": [
+            "NOT INTENTIONAL"
+          ],
+          "asks_at": 3.3,
+          "zoom": 1.25,
+          "focus": [
+            600,
+            800
+          ]
+        },
+        {
+          "type": "timeline",
+          "at": 4,
+          "nodes": [
+            {
+              "year": "2025",
+              "label": "Charged with 18 counts",
+              "at": 4
+            },
+            {
+              "year": "JUNE 2026",
+              "label": "Pleads guilty to one count",
+              "at": 5
+            },
+            {
+              "year": "DEC. 4",
+              "label": "Sentenced",
+              "at": 5.6
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "text": "Iran-linked hacker breached his email",
+          "at": 1,
+          "delay": 1.0
+        }
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "Inside the Courtroom",
+      "bullets": [
+        "Judge: Bolton \"should have known better\"",
+        "Bolton, 78, apologized and said he broke the law",
+        "\"I would never intentionally hurt the country\"",
+        "Many former officials, including Mike Pence, sought leniency"
+      ],
+      "caption": "Sources: AP, Reuters, ABC News, France 24",
+      "narration": "Judge Chuang said that as national security adviser, Bolton should have known better. Bolton, who is seventy eight, stood and apologized. He told the court that he broke the law, and that he would never intentionally hurt the country he loves. Many former officials, including former Vice President Mike Pence, wrote letters asking the judge for leniency. Afterward, his lawyer said the sentence was far below what the government had sought.",
+      "shots": [
+        {
+          "type": "courtroom",
+          "at": 0,
+          "zoom": 1.3,
+          "focus": [
+            960,
+            520
+          ],
+          "gavel_at": 0.85
+        },
+        {
+          "type": "courtroom",
+          "at": 1,
+          "podium_at": 1.25,
+          "zoom": 1.2,
+          "focus": [
+            900,
+            1000
+          ]
+        },
+        {
+          "type": "document",
+          "at": 3,
+          "title": "LETTERS TO THE COURT",
+          "seal_at": 3.7,
+          "seal_text": "LENIENCY"
+        },
+        {
+          "type": "courthouse",
+          "at": 4,
+          "days": 0
+        }
+      ],
+      "facts": [
+        {
+          "text": "Judge: he “should have known better”",
+          "at": 0,
+          "delay": 1.2
+        },
+        {
+          "text": "Bolton: “I broke the law”",
+          "sub": "He apologized in court",
+          "at": 1.6
+        }
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "From Insider to Critic",
+      "bullets": [
+        "Served in several Republican administrations, including as U.N. ambassador",
+        "Spent 17 months as Trump's national security adviser",
+        "Trump: \"this is what should happen!\"",
+        "Lawyers call it retribution; the probe began before Trump's second term"
+      ],
+      "caption": "Sources: AP, Reuters, NPR, ABC News",
+      "narration": "Bolton served in several Republican administrations, including as ambassador to the United Nations, and spent seventeen months as President Trump's national security adviser before a bitter split. After the sentencing, the president wrote that Bolton did not serve our country well, and, quote, when you don't, this is what should happen. Bolton's lawyers have called the case retribution for his criticism of the president. But the investigation began before the president returned to office, and Bolton admitted wrongdoing by pleading guilty.",
+      "shots": [
+        {
+          "type": "timeline",
+          "at": 0,
+          "nodes": [
+            {
+              "year": "1980s",
+              "label": "Reagan administration",
+              "at": 0.2
+            },
+            {
+              "year": "2005",
+              "label": "U.N. ambassador",
+              "at": 0.45
+            },
+            {
+              "year": "2018",
+              "label": "National security adviser",
+              "at": 0.7
+            },
+            {
+              "year": "2020",
+              "label": "Memoir published",
+              "at": 0.95
+            }
+          ]
+        },
+        {
+          "type": "courthouse",
+          "at": 1,
+          "days": 0
+        },
+        {
+          "type": "law_building",
+          "at": 2,
+          "doc_at": 2,
+          "doc_title": "THE CASE",
+          "check_at": 99
+        }
+      ],
+      "facts": [
+        {
+          "text": "Trump: “this is what should happen!”",
+          "at": 1,
+          "delay": 1.5,
+          "color": "34476a"
+        },
+        {
+          "text": "Defense: case is retribution",
+          "at": 2
+        },
+        {
+          "text": "Probe began before Trump's 2nd term",
+          "at": 3
+        }
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "A Wider Fight",
+      "bullets": [
+        "Justice Department has pursued cases against other Trump critics",
+        "Including James Comey and Letitia James",
+        "Bolton's case began earlier and ended with a guilty plea",
+        "Judge sought assurances Bolton won't be treated vindictively in custody"
+      ],
+      "caption": "Sources: Reuters, Euronews, ABC News, AP",
+      "narration": "The case lands amid a wider fight over the Justice Department. Since President Trump returned to office, the department has pursued criminal cases against other prominent critics of the president, including former F B I Director James Comey and New York Attorney General Letitia James. Bolton's case stands apart, because it began earlier and ended with an admission of guilt. Still, Judge Chuang pressed prosecutors for assurances that Bolton would not be treated more harshly in prison because of who he is.",
+      "shots": [
+        {
+          "type": "law_building",
+          "at": 0,
+          "doc_at": 0.6,
+          "doc_title": "CASES",
+          "check_at": 99
+        },
+        {
+          "type": "courthouse",
+          "at": 1,
+          "days": 0
+        },
+        {
+          "type": "courtroom",
+          "at": 3,
+          "zoom": 1.2,
+          "focus": [
+            1200,
+            640
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "text": "Cases against other Trump critics",
+          "sub": "Including James Comey and Letitia James",
+          "at": 1,
+          "delay": 1.5
+        },
+        {
+          "text": "Bolton's case: a guilty plea",
+          "sub": "And the investigation began before 2025",
+          "at": 2
+        }
+      ],
+      "facts_pos": "tl"
+    }
+  ],
+  "debate": {
+    "title": "Bigger Questions",
+    "left_head": "PROSECUTORS ARGUED",
+    "left": [
+      "He held highly sensitive secrets",
+      "Iran-linked hackers got access",
+      "He knew the rules better than most"
+    ],
+    "right_head": "THE DEFENSE ARGUED",
+    "right": [
+      "Careless, but not intentional",
+      "Decades of public service",
+      "The case is political retribution"
+    ],
+    "caption": "Sources: AP, Reuters, ABC News, NPR",
+    "narration": "Prosecutors argued that Bolton put some of the country's most sensitive secrets at risk, that the material reached hackers linked to Iran, and that a former national security adviser knew the rules better than almost anyone. Bolton's lawyers argued that his conduct was careless but not intentional, that his decades of public service deserved weight, and that the case was retribution for his criticism of the president.",
+    "left_at": 0,
+    "right_at": 1
+  },
+  "closing": {
+    "question": "Was six months the right sentence, too harsh, or too light?",
+    "caption": "Next: Bolton must report to prison by February 8",
+    "narration": "Bolton must report to prison by February eighth. So what do you think? Was six months the right sentence, too harsh, or too light? Let us know in the comments, and subscribe for a balanced political briefing every day.",
+    "question_at": 1,
+    "style": "history"
+  },
+  "sources": [
+    "AP News - Ex-Trump national security adviser Bolton gets 6 months in prison for mishandling classified info (Dec. 4, 2026) - https://apnews.com/article/bolton-trump-classified-information-sentence-3651cef49f0a7c6d6ea4a0cec0a59842",
+    "Reuters - Former Trump adviser John Bolton sentenced to six months in prison in classified documents case (Dec. 4, 2026) - https://www.reuters.com/legal/government/trump-adviser-turned-critic-john-bolton-faces-possible-prison-sentence-2026-12-04/",
+    "NPR - John Bolton sentenced to 6 months in prison over sharing classified materials (Dec. 4, 2026) - https://www.npr.org/2026/12/04/nx-s1-6065515/john-bolton-sentenced-prison-classified-material",
+    "ABC News - Ex-Trump adviser John Bolton sentenced to 6 months over classified docs, tells judge 'I am sorry' (Dec. 4, 2026) - https://abcnews.com/US/former-trump-adviser-john-bolton-sentenced-handling-classified/story?id=138644253",
+    "The Hill - John Bolton sentenced to 6 months in prison in classified documents case (Dec. 4, 2026) - https://thehill.com/regulation/court-battles/6259064-john-bolton-sentenced-prison-sensitive-documents/",
+    "NBC News - Ex-Trump national security adviser John Bolton sentenced to 6 months in prison (Dec. 4, 2026) - https://www.nbcnews.com/politics/justice-department/former-white-house-national-security-adviser-john-bolton-sentenced-rcna612723",
+    "France 24 - Ex-Trump adviser John Bolton sentenced to six months in prison over classified diaries (Dec. 4, 2026) - https://www.france24.com/en/americas/20261204-ex-trump-adviser-john-bolton-sentenced-to-six-months-in-prison-over-classified-diaries",
+    "Euronews - Former US security adviser Bolton sentenced to six months in prison (Dec. 5, 2026) - https://www.euronews.com/2026/12/05/former-us-security-adviser-bolton-sentenced-to-six-months-in-prison"
+  ]
+}
