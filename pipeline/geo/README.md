@@ -28,7 +28,7 @@ Free tools only (Kokoro TTS, numpy/Pillow, ffmpeg). Channel: Don Brer Politics, 
      "Tell me in the comments, and follow for more maps like this."
 4. **Description:** 2–3 factual sentences with the key numbers, blank line, the binary question + "Tell me in the comments 👇",
    blank line, 6–9 hashtags ending with #Geopolitics #Maps #Shorts.
-5. **Post once a day, 3:00 PM Pacific** (their slot is 22:00–23:00 UTC), category 22 (People & Blogs), on time, never re-uploaded.
+5. **Post once a day, 12:30 AM Pacific** (user schedule since 2026-12-05), category 22 (People & Blogs), on time, never re-uploaded.
 
 ## Visual grammar (geo_engine.py)
 - Hook card = the title question in 2 lines (`hook`, each ≤ 18 chars). `arcs: false` (no route lines between beats).
@@ -65,5 +65,5 @@ title, question, intro (cold open), stories [6–9 beats: country, place, lat, l
 
 ## Publish (YouTube via Zapier, connection 02e459c1-e152-8432-b55a-660eeedf01c2 = Don Brer Politics)
 title (as above), privacy public, category_id 22, made_for_kids false, notify_subscribers true, default_language/default_audio_language "en",
-12–15 tags (places and actors first, then geopolitics, maps, world news), description (as above). Post at 3:00 PM PT; if not ready by 6:00 PM PT,
+12–15 tags (places and actors first, then geopolitics, maps, world news), description (as above). Post at 12:30 AM PT; if not ready by then,
 post as soon as ready the same day; never post a script older than 36 h, never delete and re-upload.
