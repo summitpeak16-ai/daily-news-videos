@@ -162,7 +162,7 @@ def ground(ctx, y, c):
 # ---------------- people ----------------
 def person(ctx, x, y, s=1.0, suit=None, skin=None, hair=None, t=0.0, walk=None, facing=1,
            la=(0.15, 0.25), ra=(0.15, 0.25), hat=None, tie=None, skirt=False, seed=0, sign=None, head_tilt=0.0,
-           legs=True, pants=None, hairstyle=0):
+           legs=True, pants=None, hairstyle=0, cape=None, coat=False):
     """Flat, friendly figure. (x, y) = point between the feet. la/ra = (shoulder, elbow) angles in radians
     measured from hanging straight down, positive = towards `facing`. walk = phase (radians) or None."""
     suit = suit or P["navy"]; skin = skin or SKIN[seed % len(SKIN)]; hair = hair or HAIR[seed % len(HAIR)]
@@ -200,6 +200,11 @@ def person(ctx, x, y, s=1.0, suit=None, skin=None, hair=None, t=0.0, walk=None, 
         poly(ctx, [(x - 26 * s, sh_y), (x + 26 * s, sh_y), (x + 40 * s, hip_y + 34 * s), (x - 40 * s, hip_y + 34 * s)], suit)
     else:
         rrect(ctx, x - 30 * s, sh_y - 6 * s, 60 * s, hip_y - sh_y + 14 * s, 18 * s); col(ctx, suit); ctx.fill()
+    if coat:
+        poly(ctx, [(x - 30 * s, hip_y - 6 * s), (x - 38 * s, hip_y + 44 * s), (x - 8 * s, hip_y + 8 * s)], shade(suit, 0.85))
+        poly(ctx, [(x + 30 * s, hip_y - 6 * s), (x + 38 * s, hip_y + 44 * s), (x + 8 * s, hip_y + 8 * s)], shade(suit, 0.85))
+        poly(ctx, [(x - 12 * s, sh_y - 4 * s), (x + 12 * s, sh_y - 4 * s), (x + 4 * s, sh_y + 40 * s), (x - 4 * s, sh_y + 40 * s)], P["white"])
+        for k in range(3): circle(ctx, x + 14 * s, sh_y + 14 * s + k * 18 * s, 3 * s, P["gold"])
     if tie:
         poly(ctx, [(x - 9 * s, sh_y - 4 * s), (x + 9 * s, sh_y - 4 * s), (x, sh_y + 6 * s)], P["white"])
         poly(ctx, [(x - 4 * s, sh_y + 2 * s), (x + 4 * s, sh_y + 2 * s), (x + 6 * s, sh_y + 52 * s), (x, sh_y + 60 * s), (x - 6 * s, sh_y + 52 * s)], tie)
@@ -230,10 +235,35 @@ def person(ctx, x, y, s=1.0, suit=None, skin=None, hair=None, t=0.0, walk=None, 
     elif hat == "cap":
         ctx.arc(hx_, hy - 6 * s, 29 * s, math.pi, 2 * math.pi); col(ctx, P["teal"]); ctx.fill()
         frect(ctx, hx_ + (0 if facing > 0 else -38 * s), hy - 9 * s, 38 * s, 6 * s, P["teal"], r=3 * s)
+    elif hat == "tricorn":
+        poly(ctx, [(hx_ - 40 * s, hy - 14 * s), (hx_, hy - 50 * s), (hx_ + 40 * s, hy - 14 * s), (hx_, hy - 24 * s)], P["ink"])
+        line(ctx, hx_ - 40 * s, hy - 14 * s, hx_ + 40 * s, hy - 14 * s, P["gold"], 3 * s)
+    elif hat == "wig":
+        for dx in (-26, 26): circle(ctx, hx_ + dx * s, hy + 2 * s, 11 * s, P["white"])
+        ctx.arc(hx_, hy - 4 * s, 29 * s, math.pi, 2 * math.pi); col(ctx, P["white"]); ctx.fill()
+    elif hat == "crown":
+        pts = [(hx_ - 28 * s, hy - 16 * s)]
+        for k in range(5):
+            pts += [(hx_ - 28 * s + (k + 0.5) * 11.2 * s, hy - (52 if k % 2 == 0 else 38) * s), (hx_ - 28 * s + (k + 1) * 11.2 * s, hy - 26 * s)]
+        pts += [(hx_ + 28 * s, hy - 16 * s)]
+        poly(ctx, pts, P["gold"])
+        circle(ctx, hx_, hy - 22 * s, 4 * s, P["brick"])
+    elif hat == "top":
+        frect(ctx, hx_ - 22 * s, hy - 72 * s, 44 * s, 52 * s, P["ink"], r=3 * s)
+        frect(ctx, hx_ - 36 * s, hy - 24 * s, 72 * s, 8 * s, P["ink"], r=3 * s)
+    elif hat == "helmet":
+        ctx.arc(hx_, hy - 6 * s, 31 * s, math.pi, 2 * math.pi); col(ctx, P["grey2"]); ctx.fill()
+        frect(ctx, hx_ - 34 * s, hy - 8 * s, 68 * s, 7 * s, shade(P["grey2"], 0.8), r=3 * s)
+    elif hat == "shako":
+        frect(ctx, hx_ - 22 * s, hy - 64 * s, 44 * s, 50 * s, P["ink"], r=4 * s)
+        frect(ctx, hx_ - 26 * s, hy - 18 * s, 52 * s, 7 * s, P["ink"], r=3 * s)
+        circle(ctx, hx_, hy - 50 * s, 6 * s, P["gold"])
     # front arm
     hf = arm(ra, True)
     if sign:
         sign_board(ctx, hf[0], hf[1], s, sign, t, seed)
+    if cape:
+        pass
     return hb, hf
 
 
@@ -625,6 +655,98 @@ def us_map(ctx, cx, cy, w, land=None, border=None):
         for p in pts[1:]: ctx.line_to(*p)
         ctx.close_path()
     col(ctx, land); ctx.fill_preserve(); ctx.set_line_width(2.5); col(ctx, border); ctx.stroke()
+
+
+# ---------------- world map ----------------
+_WORLD = None
+def world_polys():
+    global _WORLD
+    if _WORLD is None:
+        import json, os
+        d = json.load(open(os.path.join(os.path.dirname(__file__), "assets", "countries.geojson")))
+        out = []
+        for f in d["features"]:
+            pr = f["properties"]; iso = pr.get("ADM0_A3") or pr.get("ISO_A3")
+            g = f["geometry"]
+            rings = [g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"]
+            for poly_ in rings: out.append((iso, pr.get("NAME", ""), poly_[0]))
+        _WORLD = out
+    return _WORLD
+
+
+def world_xy(lon, lat, view):
+    """equirectangular-ish (lat stretched slightly) projection into a view = (lon0, lat0, px_per_degree)"""
+    lon0, lat0, k = view
+    return W / 2 + (lon - lon0) * k, H / 2 - (lat - lat0) * k * 1.15
+
+
+def world_map(ctx, view, land=None, border=None, highlight=None):
+    """highlight: {ISO3: (colour, alpha)}"""
+    land = land or P["hill"]; border = border or P["paper"]; highlight = highlight or {}
+    lon0, lat0, k = view
+    for iso, name, ring in world_polys():
+        lons = [p[0] for p in ring]
+        if max(lons) - min(lons) > 300: continue  # skip antimeridian-wrapping slivers
+        pts = [world_xy(lo, la, view) for lo, la in ring]
+        xs = [p[0] for p in pts]; ys = [p[1] for p in pts]
+        if max(xs) < -200 or min(xs) > W + 200 or max(ys) < -200 or min(ys) > H + 200: continue
+        ctx.move_to(*pts[0])
+        for p_ in pts[1:]: ctx.line_to(*p_)
+        ctx.close_path()
+        c = land
+        if iso in highlight:
+            hc, ha = highlight[iso]
+            col(ctx, land); ctx.fill_preserve()
+            col(ctx, hc, ha); ctx.fill_preserve()
+        else:
+            col(ctx, c); ctx.fill_preserve()
+        ctx.set_line_width(1.6); col(ctx, border); ctx.stroke()
+
+
+def arrow_curve(ctx, p1, p2, frac, c, w=8, bend=0.25):
+    """curved arrow p1->p2 drawn up to frac"""
+    mx, my = (p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2
+    dx, dy = p2[0] - p1[0], p2[1] - p1[1]
+    cx, cy = mx - dy * bend, my + dx * bend
+    n = 40; m = max(2, int(n * frac))
+    pts = []
+    for i in range(m + 1):
+        u = i / n
+        pts.append(((1 - u) ** 2 * p1[0] + 2 * u * (1 - u) * cx + u * u * p2[0], (1 - u) ** 2 * p1[1] + 2 * u * (1 - u) * cy + u * u * p2[1]))
+    ctx.move_to(*pts[0])
+    for p_ in pts[1:]: ctx.line_to(*p_)
+    ctx.set_line_width(w); ctx.set_line_cap(cairo.LINE_CAP_ROUND); ctx.set_dash([w * 1.6, w * 1.3]); col(ctx, c); ctx.stroke(); ctx.set_dash([])
+    (ax, ay), (bx, by) = pts[-2], pts[-1]
+    a = math.atan2(by - ay, bx - ax)
+    poly(ctx, [(bx + math.cos(a) * w * 2.2, by + math.sin(a) * w * 2.2), (bx + math.cos(a + 2.4) * w * 2.2, by + math.sin(a + 2.4) * w * 2.2),
+               (bx + math.cos(a - 2.4) * w * 2.2, by + math.sin(a - 2.4) * w * 2.2)], c)
+
+
+def ship(ctx, x, y, s, t, sail=None, hull=None, flagc=None):
+    sail = sail or P["white"]; hull = hull or P["wood2"]
+    bob = math.sin(t * 1.6 + x * 0.01) * 6 * s; rock = math.sin(t * 1.3 + x * 0.02) * 0.04
+    ctx.save(); ctx.translate(x, y + bob); ctx.rotate(rock)
+    poly(ctx, [(-150 * s, -40 * s), (150 * s, -40 * s), (110 * s, 10 * s), (-120 * s, 10 * s)], hull)
+    frect(ctx, -150 * s, -48 * s, 300 * s, 10 * s, shade(hull, 1.25))
+    for k in range(5): circle(ctx, -90 * s + k * 45 * s, -22 * s, 6 * s, P["ink"])
+    for mx, hh in ((-60, 230), (40, 270), (120, 180)):
+        line(ctx, mx * s, -40 * s, mx * s, -(40 + hh) * s, P["wood2"], 6 * s)
+        for j in range(2 if hh > 200 else 1):
+            top = -(40 + hh) * s + 20 * s + j * 110 * s
+            ctx.move_to((mx - 50) * s, top); ctx.curve_to((mx - 30) * s, top + 50 * s, (mx + 30) * s, top + 50 * s, (mx + 50) * s, top)
+            ctx.line_to((mx + 50) * s, top + 90 * s); ctx.curve_to((mx + 25) * s, top + 105 * s, (mx - 25) * s, top + 105 * s, (mx - 50) * s, top + 90 * s)
+            ctx.close_path(); col(ctx, sail); ctx.fill()
+        if flagc and mx == 40:
+            poly(ctx, [(mx * s, -(40 + hh) * s), (mx * s + 50 * s, -(40 + hh) * s + 10 * s + math.sin(t * 4) * 4 * s), (mx * s, -(40 + hh) * s + 26 * s)], flagc)
+    ctx.restore()
+
+
+def waves(ctx, y, t, c=None, amp=10, k=0):
+    c = c or P["water"]
+    ctx.move_to(-300, H + 300)
+    for x in range(-300, W + 320, 20):
+        ctx.line_to(x, y + math.sin(x / 70 + t * 1.5 + k) * amp + math.sin(x / 31 - t * 2.1) * amp * 0.4)
+    ctx.line_to(W + 300, H + 300); ctx.close_path(); col(ctx, c); ctx.fill()
 
 
 # ---------------- finishing layers ----------------

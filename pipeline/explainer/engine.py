@@ -81,16 +81,17 @@ def build_units(s):
                           "right_head": d.get("right_head", "CRITICS SAY"), "left_at": d.get("left_at", 0), "right_at": d.get("right_at", 1)}]))
     c = s["closing"]
     U.append(dict(name="closing", narration=c["narration"], caption=c.get("caption", ""), facts=[],
-                  shots=c.get("shots") or [{"type": "closing", "at": 0, "question": c["question"], "question_at": c.get("question_at", 1)}]))
+                  shots=c.get("shots") or [{"type": "closing", "at": 0, "question": c["question"], "question_at": c.get("question_at", 1), "style": c.get("style", "modern")}]))
     return U
 
 
 class Shot:
     def __init__(self, spec, unit):
-        self.spec = spec; self.fn = SHOTS[spec["type"]]; self.unit = unit
+        self.spec = spec; self.fn = SHOTS[spec["type"]]; self.unit = unit; self.overlay = False
         self.p = {k: v for k, v in spec.items() if k not in ("type", "at")}
-        if spec["type"] == "capitol" and unit["name"] == "title" and spec.get("title", True) and spec is unit["shots"][0]:
+        if unit["name"] == "title" and spec.get("title", True) and spec is unit["shots"][0]:
             self.p.setdefault("title", unit["title"]); self.p.setdefault("subtitle", unit["subtitle"])
+            self.overlay = spec["type"] != "capitol"  # capitol draws its own title; others get a paper band
 
 
 def beat_time(unit, x):
@@ -112,7 +113,17 @@ def draw_shot(ctx, unit, k, t):
     end = beat_time(unit, unit["shots"][k + 1]["at"]) if k + 1 < len(unit["shots"]) else unit["dur"]
     S = Ctx(); S.t = t; S.lt = t - start; S.sd = max(1.0, end - start + XFADE); S.p = unit["_shots"][k].p
     S.bt = lambda x, st=start: beat_time(unit, x) - st
-    ctx.save(); unit["_shots"][k].fn(ctx, S); ctx.restore()
+    sh = unit["_shots"][k]
+    ctx.save(); sh.fn(ctx, S); ctx.restore()
+    if sh.overlay:
+        import shots as _sh
+        a = ss(prog(S.lt, 0.3, 0.8))
+        off = 1 - ss(prog(S.lt, S.bt(sh.p.get("title_until", 1)) - 0.4, 0.7))  # title clears before the shot's action
+        if off > 0:
+            ctx.push_group()
+            frect(ctx, 0, 40, W, 380, P["paper"], 0.82 * a)
+            _sh.title_overlay(ctx, S)
+            ctx.pop_group_to_source(); ctx.paint_with_alpha(off)
 
 
 def shot_index(unit, t):

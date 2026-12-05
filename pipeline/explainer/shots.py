@@ -560,14 +560,18 @@ def closing_shot(ctx, S):
     the closing question and comment/subscribe buttons appear."""
     sky(ctx, P["dusk2"], P["dusk"])
     layer(ctx, S, 0.15, lambda: (sun(ctx, 1450, 640, 110, glow=0.5), drift_clouds(ctx, S, 200, 3, 17, 0.6)))
+    hist = S.p.get("style") == "history"
     def far():
         hills(ctx, 760, 50, shade(P["hill"], 0.95), 40, 0.8)
-        for k, x in enumerate([1150, 1300, 1450, 1650, 1800]): turbine(ctx, x, hill_y(x, 760, 50, 40, 0.8) + 8, 0.45, S.t, ang0=k)
+        if not hist:
+            for k, x in enumerate([1150, 1300, 1450, 1650, 1800]): turbine(ctx, x, hill_y(x, 760, 50, 40, 0.8) + 8, 0.45, S.t, ang0=k)
+        else:
+            for k, x in enumerate([1150, 1320, 1500, 1700, 1850]): tree(ctx, x, hill_y(x, 760, 50, 40, 0.8) + 8, 0.8, kind=k % 2)
         for k, x in enumerate([700, 820, 940, 1060]): house(ctx, x, hill_y(x, 760, 50, 40, 0.8) + 10, 0.5, lit=1)
     layer(ctx, S, 0.45, far)
     def near():
         hills(ctx, 880, 40, P["hill2"], 41, 0.6)
-        pipeline(ctx, -100, 900, 900, 0.8, 1.0)
+        if not hist: pipeline(ctx, -100, 900, 900, 0.8, 1.0)
         hills(ctx, 980, 90, shade(P["sage2"], 0.8), 43, 0.4, -300, 900)
         person(ctx, 640, hill_y(640, 980, 90, 43, 0.4) + 6, 1.0, suit=P["teal"], t=S.t, seed=60, facing=1, la=(0.1, 0.2), ra=(0.1, 0.2), hairstyle=1, skirt=True)
     layer(ctx, S, 0.9, near)
@@ -588,9 +592,271 @@ def closing_shot(ctx, S):
                 frect(ctx, -w / 2, -40, w, 76, c, r=38); text(ctx, lab, 0, 13, 38, P["white"], align="center"); ctx.restore()
 
 
+# =============================== HISTORY ===============================
+def C(name, default="brick"):
+    v = name or default
+    return P[v] if v in P else hx(v)
+
+
+def world_map_shot(ctx, S):
+    """World map. p: view [lon, lat, px_per_deg] (start) and view_to (end, camera glides between them);
+    highlight [{"iso": ["GBR"], "color": "brick", "at": 0}], arrows [{"from": [lon,lat], "to": [lon,lat], "at": 1, "color": "brick"}],
+    pins [{"text": "LONDON", "lonlat": [lon,lat], "at": 0}]."""
+    frect(ctx, -300, -300, W + 600, H + 600, P["water"])
+    for k in range(-30, 70): line(ctx, k * 48, 0, k * 48 - 700, H, shade(P["water"], 1.12), 1.4, a=0.35)
+    v0 = S.p.get("view", [-30, 40, 9]); v1 = S.p.get("view_to", v0)
+    u = ss(S.lt / max(S.sd, 0.1))
+    view = (lerp(v0[0], v1[0], u), lerp(v0[1], v1[1], u), lerp(v0[2], v1[2], u))
+    hl = {}
+    for h in S.p.get("highlight", []):
+        a = ss(prog(S.lt, S.bt(h.get("at", 0)), 0.8))
+        if a > 0:
+            for iso in h["iso"]: hl[iso] = (C(h.get("color")), 0.85 * a)
+    world_map(ctx, view, land=P["cream"], border=shade(P["cream"], 0.82), highlight=hl)
+    for ar in S.p.get("arrows", []):
+        f = ss(prog(S.lt, S.bt(ar.get("at", 0)), 1.6))
+        if f > 0:
+            arrow_curve(ctx, world_xy(*ar["from"], view), world_xy(*ar["to"], view), f, C(ar.get("color")), 9, ar.get("bend", 0.25))
+    for pn in S.p.get("pins", []):
+        k = back(prog(S.lt, S.bt(pn.get("at", 0)), 0.5))
+        if k <= 0: continue
+        x, y = world_xy(*pn["lonlat"], view)
+        circle(ctx, x, y, 12 * k, P["ink"]); circle(ctx, x, y, 5 * k, P["white"])
+        w = text_w(ctx, pn["text"], 30) + 30
+        ctx.save(); ctx.translate(x, y - 30); ctx.scale(k, k)
+        frect(ctx, -w / 2, -44, w, 46, P["ink"], 0.85, r=6); text(ctx, pn["text"], 0, -11, 30, P["white"], align="center"); ctx.restore()
+
+
+def timeline_shot(ctx, S):
+    """Timeline. p: nodes [{"year": "1765", "label": "Stamp Act", "at": 0}] (2-6 nodes); the line draws and nodes pop at their beats."""
+    frect(ctx, -300, -300, W + 600, H + 600, P["paper"])
+    nodes = S.p.get("nodes", [])
+    n = max(1, len(nodes)); x0, x1 = 200, W - 200
+    xs = [x0 + (x1 - x0) * (i / (n - 1) if n > 1 else 0.5) for i in range(n)]
+    def m():
+        for k in range(0, H, 54): line(ctx, -300, k, W + 300, k, P["cream"], 2)
+        y = 470
+        f = ss(prog(S.lt, 0.2, 1.2))
+        line(ctx, 120, y, lerp(120, W - 120, f), y, P["ink"], 8)
+        for i, (nd, x) in enumerate(zip(nodes, xs)):
+            k = back(prog(S.lt, S.bt(nd.get("at", i)), 0.6))
+            if k <= 0: continue
+            up = i % 2 == 0
+            circle(ctx, x, y, 22 * k, P["brick"]); circle(ctx, x, y, 10 * k, P["paper"])
+            ctx.save(); ctx.translate(x, y); ctx.scale(k, k)
+            line(ctx, 0, -30 if up else 30, 0, -110 if up else 110, P["ink"], 3)
+            text(ctx, nd["year"], 0, -130 if up else 190, 64, P["brick2"], family="Gelasio", align="center")
+            ls = wrap(ctx, nd.get("label", ""), 32, 300)
+            for j, ln in enumerate(ls):
+                text(ctx, ln, 0, (-210 - (len(ls) - 1 - j) * 40) if up else (245 + j * 40), 32, P["ink"], align="center")
+            ctx.restore()
+    layer(ctx, S, 1.0, m)
+
+
+def assembly_shot(ctx, S):
+    """18th/19th-century assembly hall: delegates in coats around a table; one stands to speak at p['speak_at'];
+    a delegate signs with a quill at p['sign_at']. p['hats']: 'wig' (default) or 'top' or 'tricorn'."""
+    frect(ctx, -300, -300, W + 600, H + 600, hx("e7d6b5"))
+    def bg():
+        for k in range(4):
+            x = 240 + k * 440
+            frect(ctx, x, 120, 200, 420, P["sky"], r=0)
+            ctx.arc(x + 100, 120, 100, math.pi, 2 * math.pi); col(ctx, P["sky"]); ctx.fill()
+            line(ctx, x + 100, 20, x + 100, 540, P["white"], 8); line(ctx, x, 330, x + 200, 330, P["white"], 8)
+            frect(ctx, x - 20, 540, 240, 20, P["white"])
+            ctx.save(); ctx.translate(x + 100, 560); g = cairo.LinearGradient(0, 0, 60, 380)
+            g.add_color_stop_rgba(0, 1, 0.97, 0.85, 0.25); g.add_color_stop_rgba(1, 1, 0.97, 0.85, 0)
+            ctx.move_to(-100, 0); ctx.line_to(100, 0); ctx.line_to(220, 380); ctx.line_to(20, 380); ctx.close_path(); ctx.set_source(g); ctx.fill(); ctx.restore()
+        frect(ctx, -300, 740, W + 600, 600, P["wood"])
+        for k in range(-6, 30): line(ctx, k * 90, 740, k * 90 - 160, H, P["wood2"], 3)
+    layer(ctx, S, 0.3, bg)
+    hat = S.p.get("hats", "wig")
+    sp = S.bt(S.p["speak_at"]) if "speak_at" in S.p else 1e9
+    sg = S.bt(S.p["sign_at"]) if "sign_at" in S.p else 1e9
+    def m():
+        coats = [P["navy"], P["brick2"], P["teal"], P["ochre2"], P["grey2"], P["navy2"], P["sage2"]]
+        xs = [380, 560, 740, 1180, 1360, 1540]
+        for j, x in enumerate(xs):
+            speaking = j == 4 and S.lt > sp
+            gest = (2.0 + 0.25 * math.sin(S.t * 3), 0.4) if speaking else (0.25, 0.3)
+            person(ctx, x, 880 - (40 if speaking else 0), 0.95, suit=coats[j], t=S.t, seed=70 + j, facing=1 if x < 960 else -1,
+                   ra=gest, la=(0.2, 0.3), hat=hat if hat != "none" else None, coat=True, hairstyle=2 if hat == "wig" else 0)
+        # table
+        frect(ctx, 260, 820, 1400, 30, hx("2f5a3f"), r=6)
+        frect(ctx, 280, 850, 1360, 120, hx("244832"))
+        for x in (300, 1600): frect(ctx, x, 850, 24, 200, P["wood2"])
+        paper_sheet(ctx, 960, 815, 300, 46, 0.0, 0)
+        circle(ctx, 1120, 808, 14, P["ink"])
+        if S.lt > sg:
+            k = ss(prog(S.lt, sg, 0.6))
+            person(ctx, 960, 900, 1.0, suit=P["navy"], t=S.t, seed=77, ra=(0.9 + math.sin(S.t * 9) * 0.1, 0.9), la=(0.3, 0.4), hat=hat if hat != "none" else None, coat=True, hairstyle=2)
+            line(ctx, 1010, 800, 1040, 740, P["white"], 5)
+            n = int(clamp((S.lt - sg - 0.5) / 2.5) * 30)
+            ctx.move_to(880, 822)
+            for i in range(n): ctx.line_to(880 + i * 5, 822 + math.sin(i * 1.4) * 4)
+            ctx.set_line_width(2.4); col(ctx, P["ink"]); ctx.stroke()
+        else:
+            line(ctx, 1110, 800, 1135, 760, P["white"], 5)
+    layer(ctx, S, 1.0, m)
+
+
+def army_shot(ctx, S):
+    """Soldiers march across a field. p: left {"color","hat","flag"} marches right; optional right {...} marches left;
+    smoke (cannon/musket) at p['clash_at']."""
+    landscape_base(ctx, S, seed=31)
+    L = S.p.get("left", {"color": "brick", "hat": "shako"}); R = S.p.get("right")
+    ca = S.bt(S.p["clash_at"]) if "clash_at" in S.p else 1e9
+    def m():
+        ground(ctx, 860, P["hill2"])
+        arrive = ss(clamp(S.lt / max(2.5, min(ca, 8.0))))
+        for side, cfg in ((1, L), (-1, R)):
+            if not cfg: continue
+            c = C(cfg.get("color"))
+            moving = arrive < 1
+            for row in range(2):
+                for i in range(6):
+                    start = -760 + i * 110 + row * 55; end = 90 + i * 100 + row * 50
+                    if side < 0: start, end = W - start, W - end
+                    x = lerp(start, end, arrive)
+                    y = 960 + row * 70
+                    person(ctx, x, y, 0.75, suit=c, t=S.t, seed=80 + i + row * 7, facing=side, walk=S.t * 6 + i if moving else None,
+                           hat=cfg.get("hat", "shako"), ra=(0.5, -0.4), la=(0.15, 0.2), coat=True)
+                    line(ctx, x + side * 30, y - 150 * 0.75, x + side * 40, y - 300 * 0.75, P["wood2"], 4)
+            fx = lerp(-760 + 5 * 110 + 55, 90 + 5 * 100 + 50, arrive) + 120
+            if side < 0: fx = W - fx
+            line(ctx, fx, 1010, fx, 700, P["wood2"], 6)
+            fc = C(cfg.get("flag", cfg.get("color")))
+            ctx.move_to(fx, 700)
+            for j in range(9):
+                u = j / 8; ctx.line_to(fx + side * u * 140, 700 + math.sin(u * 5 - S.t * 4) * 8 * u)
+            for j in range(8, -1, -1):
+                u = j / 8; ctx.line_to(fx + side * u * 140, 790 + math.sin(u * 5 - S.t * 4) * 8 * u)
+            ctx.close_path(); col(ctx, fc); ctx.fill()
+        if S.lt > ca:
+            for i in range(14):
+                ph = ((S.lt - ca) * 0.25 + i / 14) % 1
+                circle(ctx, 620 + i * 50 + math.sin(i) * 40, 900 - ph * 260, 30 + ph * 60, P["white"], 0.6 * (1 - ph))
+    layer(ctx, S, 1.0, m)
+
+
+def ships_shot(ctx, S):
+    """Sailing ships cross the sea. p: count (1-4), sail colour, flag colour, direction 1 (left->right) or -1, coast (bool)."""
+    sky(ctx, P["sky"], P["sky2"])
+    layer(ctx, S, 0.15, lambda: (sun(ctx, 1550, 230, 60), drift_clouds(ctx, S, 170, 4, 41)))
+    n = S.p.get("count", 3); d = S.p.get("direction", 1)
+    def m():
+        if S.p.get("coast"):
+            hills(ctx, 640, 60, P["hill2"], 44, 1.0, 1200 if d > 0 else -300, W + 300 if d > 0 else 700)
+        waves(ctx, 640, S.t, shade(P["water"], 0.85), 8, 1)
+        for i in range(n):
+            x = (-300 + i * 520 + S.lt * 55) if d > 0 else (W + 300 - i * 520 - S.lt * 55)
+            ship(ctx, x, 700 + (i % 2) * 60, 0.8 + 0.15 * (i % 2), S.t + i, sail=C(S.p.get("sail", "white")), flagc=C(S.p.get("flag", "brick")))
+        waves(ctx, 760, S.t, P["water"], 10, 2)
+        waves(ctx, 900, S.t, shade(P["water"], 1.1), 12, 3)
+    layer(ctx, S, 1.0, m)
+
+
+def throne_shot(ctx, S):
+    """Throne room: a crowned ruler (generic) stands before a throne; courtiers bow at p['bow_at']; the ruler holds out a decree at p['decree_at']."""
+    frect(ctx, -300, -300, W + 600, H + 600, hx("6b3b2e"))
+    def bg():
+        for k in range(8): frect(ctx, k * 280 - 60, 0, 90, 820, hx("7d4636")); frect(ctx, k * 280 - 60, 0, 14, 820, hx("8f5442"))
+        frect(ctx, -300, 800, W + 600, 600, hx("c9a46a"))
+        poly(ctx, [(820, 1080), (900, 800), (1020, 800), (1100, 1080)], P["brick"])
+        for side in (-1, 1):
+            for j in range(5): frect(ctx, (W / 2 + side * 260) - 30 + j * 0, 160 + j * 0, 60, 520, P["brick2"] if j % 2 else P["brick"])
+    layer(ctx, S, 0.3, bg)
+    bw = S.bt(S.p["bow_at"]) if "bow_at" in S.p else 1e9
+    dc = S.bt(S.p["decree_at"]) if "decree_at" in S.p else 1e9
+    def m():
+        # throne
+        frect(ctx, 860, 380, 200, 420, P["gold"], r=30); frect(ctx, 890, 410, 140, 300, P["brick"], r=20)
+        frect(ctx, 840, 700, 240, 60, P["ochre2"], r=10)
+        dec = S.lt > dc
+        person(ctx, 960, 860, 1.25, suit=hx("5a2d6b"), t=S.t, seed=90, hat="crown", ra=(1.4, 0.2) if dec else (0.2, 0.2), la=(0.2, 0.2), coat=True, hair=HAIR[2])
+        if dec:
+            k = back(prog(S.lt, dc, 0.5))
+            ctx.save(); ctx.translate(1075, 700); ctx.scale(k, k); paper_sheet(ctx, 40, 0, 90, 120, 0.1, 4, c=hx("f1e3bf")); ctx.restore()
+        b = ss(prog(S.lt, bw, 0.8))
+        for j, x in enumerate([360, 540, 1380, 1560]):
+            f = 1 if x < 960 else -1
+            ctx.save(); ctx.translate(x, 1000); ctx.rotate(f * 0.35 * b); ctx.translate(-x, -1000)
+            person(ctx, x, 1000, 0.95, suit=[P["navy"], P["teal"], P["ochre2"], P["sage2"]][j], t=S.t, seed=91 + j, facing=f, coat=True, hat="wig" if j % 2 else None)
+            ctx.restore()
+    layer(ctx, S, 1.0, m)
+
+
+def crowd_shot(ctx, S):
+    """Town square crowd raising fists and signs at p['raise_at']. p: period 'old' (tricorns, top hats) or 'modern', signs list of icons."""
+    sky(ctx, P["dusk2"], P["dusk"]) if S.p.get("mood") == "dusk" else sky(ctx, P["sky"], P["sky2"])
+    def bg():
+        for k, x in enumerate([60, 360, 640, 1240, 1540, 1820]):
+            h = 300 + (k * 53) % 120
+            frect(ctx, x - 130, 780 - h, 260, h, [P["brick"], P["stone"], P["ochre"], P["cream"]][k % 4])
+            poly(ctx, [(x - 145, 780 - h), (x, 700 - h), (x + 145, 780 - h)], P["wood2"])
+            for r in range(2):
+                for q in range(3): frect(ctx, x - 100 + q * 75, 800 - h + r * 100, 40, 60, P["navy2"])
+        columns_facade(ctx, 960, 790, 360, 260, 0.7, 5)
+    layer(ctx, S, 0.35, bg)
+    ra_ = S.bt(S.p.get("raise_at", 0.5)); old = S.p.get("period", "old") == "old"
+    signs = S.p.get("signs", ["?", "no", None])
+    def m():
+        ground(ctx, 780, P["stone"])
+        rng = random.Random(7)
+        for row in range(3):
+            for i in range(9):
+                x = 120 + i * 210 + (row % 2) * 100 + rng.uniform(-30, 30); y = 880 + row * 90
+                up = S.lt > ra_ + (i * 0.07)
+                pump = math.sin(S.t * 5 + i) * 0.15
+                sg = signs[(i + row) % len(signs)] if up and row == 2 and i % 3 == 0 else None
+                hat = (["tricorn", "top", None][(i + row) % 3] if old else [None, "cap", None][(i + row) % 3])
+                person(ctx, x, y, 0.7 + row * 0.08, suit=[P["navy"], P["brick2"], P["teal"], P["ochre2"], P["grey2"]][(i + row) % 5], t=S.t,
+                       seed=100 + i + row * 10, facing=1 if i % 2 else -1, hat=hat, coat=old,
+                       ra=(2.8 + pump, 0.1) if up else (0.2, 0.2), sign=sg, hairstyle=(i % 2))
+    layer(ctx, S, 1.0, m)
+
+
+def document_shot(ctx, S):
+    """A parchment document: title p['title'] (e.g. 'TREATY OF PARIS'), lines write in with a quill, wax seal at p['seal_at']."""
+    frect(ctx, -300, -300, W + 600, H + 600, P["wood"])
+    layer(ctx, S, 0.3, lambda: [line(ctx, -300, y, W + 300, y + 40, P["wood2"], 3) for y in range(-100, H + 100, 70)])
+    def m():
+        DX = S.p.get("x", 1220)
+        ctx.save(); ctx.translate(DX, 560); ctx.rotate(-0.02)
+        frect(ctx, -350 + 10, -470 + 12, 700, 940, P["shadow"], 0.2, r=10)
+        frect(ctx, -350, -470, 700, 940, hx("f1e3bf"), r=10)
+        ttl = S.p.get("title", "")
+        ls = wrap(ctx, ttl, 54, 600, family="Gelasio")
+        for j, ln in enumerate(ls): text(ctx, ln, 0, -370 + j * 62, 54, P["ink"], family="Gelasio", align="center")
+        n = 14; f = clamp(S.lt / max(1.0, S.sd * 0.6))
+        y0 = -370 + len(ls) * 62 + 30
+        for i in range(n):
+            u = clamp(f * n - i)
+            if u <= 0: break
+            ww = (520 if i % 4 != 3 else 280) * u
+            ctx.move_to(-270, y0 + i * 44)
+            for q in range(int(ww / 8)): ctx.line_to(-270 + q * 8, y0 + i * 44 + math.sin(q * 1.7 + i) * 3)
+            ctx.set_line_width(3); col(ctx, shade(P["ink"], 1.4)); ctx.stroke()
+        if "seal_at" in S.p:
+            k = back(prog(S.lt, S.bt(S.p["seal_at"]), 0.4))
+            if k > 0:
+                circle(ctx, 220, 360, 70 * k, P["brick2"]); circle(ctx, 220, 360, 48 * k, P["brick"])
+                text(ctx, S.p.get("seal_text", "★"), 220, 378, 46 * k, P["brick2"], align="center")
+        ctx.restore()
+        # quill
+        qx = -270 + DX + 520 * ((f * 14) % 1); qy = 560 + y0 + int(f * 14) * 44 - 20
+        if f < 1:
+            ctx.save(); ctx.translate(qx, qy); ctx.rotate(-0.6)
+            ctx.move_to(0, 0); ctx.curve_to(30, -120, 60, -200, 40, -280); ctx.curve_to(10, -200, -10, -100, 0, 0); col(ctx, P["white"]); ctx.fill()
+            line(ctx, 0, 0, 30, -200, P["grey"], 2); ctx.restore()
+    layer(ctx, S, 1.0, m)
+
+
 SHOTS = {
     "capitol": capitol_shot, "us_map": us_map_shot, "wind_farm": wind_farm_shot, "river_gate": river_gate_shot,
     "datacenter": datacenter_shot, "both_ways": both_ways_shot, "signing": signing_shot, "chamber": chamber_shot,
     "coalition": coalition_shot, "paperwork": paperwork_shot, "courthouse": courthouse_shot, "permit": permit_shot,
     "law_building": law_building_shot, "debate": debate_shot, "closing": closing_shot,
+    "world_map": world_map_shot, "timeline": timeline_shot, "assembly": assembly_shot, "army": army_shot, "ships": ships_shot,
+    "throne": throne_shot, "crowd": crowd_shot, "document": document_shot,
 }

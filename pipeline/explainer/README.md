@@ -54,9 +54,32 @@ Change shots every 1–2 sentences (roughly every 8–15 s). Preview the busiest
 | `datacenter` | grid feeding a data center; coins flow back; residents with signs | `pay_at`, `people_at` |
 | `wind_farm` | spinning turbines; some stop behind barrier tape | `block_at`, `people_at` |
 | `law_building` | agency building, glowing law document, check mark | `doc_at`, `check_at` |
+| `world_map` | world map; camera glides `view` → `view_to` ([lon, lat, px per degree], e.g. [-40, 44, 9] for the Atlantic) | `highlight` [{iso:[ISO3...], color, at}], `arrows` [{from:[lon,lat], to, at, color, bend}], `pins` [{text, lonlat, at}] |
+| `timeline` | year line with nodes popping in (2–6) | `nodes` [{year, label, at}] |
+| `assembly` | 1700s–1800s hall, delegates at a table; one speaks, one signs with a quill | `speak_at`, `sign_at`, `hats` wig/tricorn/top/none |
+| `army` | two armies march in with banners; smoke at the clash | `left`/`right` {color, hat (tricorn/shako/helmet), flag}, `clash_at` |
+| `ships` | sailing ships cross the sea | `count`, `sail`, `flag`, `direction` 1/-1, `coast` |
+| `throne` | throne room, generic crowned ruler, bowing courtiers, decree | `bow_at`, `decree_at` |
+| `crowd` | town-square crowd raising fists/signs | `raise_at`, `period` old/modern, `signs`, `mood` |
+| `document` | parchment titled e.g. "THE STAMP ACT", quill writing, wax seal | `title`, `seal_at`, `seal_text`, `x` |
 | `debate` | balance scale, supporter/critic figures, point cards (auto from `debate`) | — |
 | `closing` | sunrise hilltop, question, comment/subscribe buttons (auto from `closing`) | — |
 
 New stories will need new shots (courts, elections, budgets, borders, military, trade...). Add them to `shots.py` using the
 helpers in `art.py` (person, capitol, columns_facade, us_map, calendar, clock, coin, padlock, flag, house, turbine, pylon...)
 and register them in `SHOTS`. Keep figures generic and never draw a real politician's likeness.
+
+## History mode (the daily long video since Dec 5, 2026)
+The daily long video is a **history explainer** (the Shorts are separate and unchanged). Reference script:
+`scripts/history/example-american-independence.json` (rendered: `videos/history/history-why-colonies-declared-independence.mp4`).
+- One historical question per video, phrased the way people search ("Why did…", "How did…", "What caused…"). US history and world
+  history that explains today's politics work best (revolutions, wars, empires, presidents, the Constitution, landmark laws and
+  court cases, the Cold War). Check `scripts/history/LOG.md` and never repeat a topic.
+- `tag` "HISTORY", `title_caption` "History Explained  |  <short topic>", `slug` "history-<topic>", closing `"style": "history"`.
+- Facts: every date, number and claim confirmed by two reputable sources (Britannica, National Archives, Library of Congress,
+  National Park Service, Smithsonian, U.S. Office of the Historian, BBC History, History.com, university/museum sites).
+- Contested history: present the main interpretations historians hold, attributed, in the debate unit (`"title": "Bigger Questions"`,
+  heads like "IDEAS AND RIGHTS" / "MONEY AND POWER"). Treat atrocities, slavery and colonialism factually and soberly.
+- Historical people appear only as generic figures (crown, wig, coat), never as portraits or likenesses.
+- 480–620 words; open with a cold question and a surprising fact; end on a two-sided question for the comments.
+- Log every video in `scripts/history/LOG.md`.

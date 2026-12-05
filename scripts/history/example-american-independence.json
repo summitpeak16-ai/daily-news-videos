@@ -1,0 +1,442 @@
+{
+  "date": "2026-12-05",
+  "slug": "history-why-colonies-declared-independence",
+  "tag": "HISTORY",
+  "title": "Why Did the American Colonies Declare Independence?",
+  "subtitle": "From loyal subjects to a new nation in thirteen years",
+  "title_caption": "History Explained  |  The American Revolution",
+  "title_narration": "Welcome to History Explained. In July of seventeen seventy six, thirteen British colonies in North America declared that they were no longer part of the British Empire. Just over a decade earlier, most colonists still saw themselves as loyal British subjects. So what changed?",
+  "title_shots": [
+    {
+      "type": "world_map",
+      "at": 0,
+      "view": [
+        -45,
+        44,
+        8
+      ],
+      "view_to": [
+        -38,
+        44,
+        9.5
+      ],
+      "pins": [
+        {
+          "text": "LONDON",
+          "lonlat": [
+            -0.1,
+            51.5
+          ],
+          "at": 1
+        },
+        {
+          "text": "BOSTON",
+          "lonlat": [
+            -71.1,
+            42.4
+          ],
+          "at": 1.3
+        }
+      ],
+      "arrows": [
+        {
+          "from": [
+            -4,
+            50
+          ],
+          "to": [
+            -68,
+            42
+          ],
+          "at": 1.4,
+          "color": "brick",
+          "bend": -0.2
+        }
+      ]
+    },
+    {
+      "type": "ships",
+      "at": 2,
+      "count": 3,
+      "flag": "brick",
+      "direction": -1
+    }
+  ],
+  "thumb_line1": "WHY 1776?",
+  "thumb_line2": "THE BREAKING POINT",
+  "thumb": {
+    "unit": 2,
+    "t": 22
+  },
+  "slides": [
+    {
+      "title": "An Expensive Victory",
+      "bullets": [
+        "Britain won the Seven Years' War in 1763",
+        "In America it was called the French and Indian War",
+        "Britain gained vast territory",
+        "The empire was left deeply in debt"
+      ],
+      "caption": "Sources: Britannica, U.S. Office of the Historian",
+      "narration": "The story begins with a war. In seventeen sixty three, Britain won the Seven Years' War against France, a conflict known in North America as the French and Indian War. The victory gave Britain vast new territory, but it also left the empire deeply in debt. Many in the British Parliament believed the colonies should help pay for their own defense.",
+      "shots": [
+        {
+          "type": "army",
+          "at": 0,
+          "left": {
+            "color": "brick",
+            "hat": "tricorn"
+          },
+          "right": {
+            "color": "navy2",
+            "hat": "tricorn",
+            "flag": "white"
+          },
+          "clash_at": 1
+        },
+        {
+          "type": "throne",
+          "at": 2,
+          "decree_at": 3,
+          "bow_at": 2.3
+        }
+      ],
+      "facts": [
+        {
+          "text": "1763: Seven Years' War ends",
+          "at": 1
+        },
+        {
+          "text": "Britain is left deeply in debt",
+          "at": 2.2
+        }
+      ]
+    },
+    {
+      "title": "Taxation Without Representation",
+      "bullets": [
+        "1765: the Stamp Act taxed printed paper",
+        "Colonists had no members in Parliament",
+        "\"No taxation without representation\"",
+        "Repealed in 1766, but new taxes followed"
+      ],
+      "caption": "Sources: U.S. Office of the Historian, National Park Service, Britannica",
+      "narration": "In seventeen sixty five, Parliament passed the Stamp Act, a tax on printed paper in the colonies, from newspapers to legal documents. The colonists had no elected members in Parliament, and many argued that only their own assemblies had the right to tax them. Their rallying cry became, no taxation without representation. Protests spread, and Parliament repealed the Stamp Act the following year, but new taxes soon followed.",
+      "shots": [
+        {
+          "type": "document",
+          "at": 0,
+          "title": "THE STAMP ACT",
+          "seal_at": 0.6,
+          "seal_text": "1765"
+        },
+        {
+          "type": "crowd",
+          "at": 1,
+          "raise_at": 2,
+          "period": "old",
+          "signs": [
+            "no",
+            "?",
+            "no"
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "text": "1765: The Stamp Act",
+          "at": 0.2
+        },
+        {
+          "text": "No colonists sat in Parliament",
+          "at": 1.2
+        },
+        {
+          "text": "Repealed in 1766",
+          "at": 3.4
+        }
+      ]
+    },
+    {
+      "title": "Tea in the Harbor",
+      "bullets": [
+        "Dec. 1773: the Boston Tea Party",
+        "Britain closed the port of Boston",
+        "Colonists called them the Intolerable Acts",
+        "1774: First Continental Congress"
+      ],
+      "caption": "Sources: National Park Service, Britannica, History.com",
+      "narration": "Tensions kept rising. In December seventeen seventy three, colonists in Boston, protesting a British law on tea, dumped hundreds of chests of tea into Boston Harbor. Parliament answered with harsh measures that closed the port of Boston, laws the colonists called the Intolerable Acts. In response, delegates from twelve colonies met in Philadelphia in seventeen seventy four, as the First Continental Congress.",
+      "shots": [
+        {
+          "type": "ships",
+          "at": 0,
+          "count": 2,
+          "flag": "brick",
+          "coast": true,
+          "direction": 1
+        },
+        {
+          "type": "assembly",
+          "at": 3,
+          "speak_at": 3.3,
+          "hats": "wig"
+        }
+      ],
+      "facts": [
+        {
+          "text": "Dec. 1773: Boston Tea Party",
+          "at": 1
+        },
+        {
+          "text": "1774: First Continental Congress",
+          "sub": "Delegates from 12 colonies meet in Philadelphia",
+          "at": 3.2
+        }
+      ]
+    },
+    {
+      "title": "From Protest to War",
+      "bullets": [
+        "April 1775: Lexington and Concord",
+        "The war had begun",
+        "Many still hoped to reconcile",
+        "1776: Common Sense argued for a break"
+      ],
+      "caption": "Sources: National Park Service, Britannica, Library of Congress",
+      "narration": "In April seventeen seventy five, British troops marched to seize colonial weapons near Boston, and fighting broke out at Lexington and Concord. The war had begun, but independence was still not certain. Many colonists hoped to repair the relationship with Britain. Then, in early seventeen seventy six, Thomas Paine's pamphlet Common Sense made the case for a clean break, and it reached a huge audience.",
+      "shots": [
+        {
+          "type": "army",
+          "at": 0,
+          "left": {
+            "color": "brick",
+            "hat": "tricorn"
+          },
+          "right": {
+            "color": "ochre2",
+            "hat": "tricorn",
+            "flag": "navy"
+          },
+          "clash_at": 0.7
+        },
+        {
+          "type": "document",
+          "at": 3,
+          "title": "COMMON SENSE"
+        }
+      ],
+      "facts": [
+        {
+          "text": "April 1775: Lexington and Concord",
+          "at": 0.5
+        },
+        {
+          "text": "1776: Paine's Common Sense",
+          "at": 3.3
+        }
+      ]
+    },
+    {
+      "title": "The Declaration",
+      "bullets": [
+        "July 2, 1776: Congress votes for independence",
+        "July 4: the Declaration is adopted",
+        "Written mainly by Thomas Jefferson",
+        "Government by the consent of the governed"
+      ],
+      "caption": "Sources: National Archives, History.com, Britannica",
+      "narration": "On July second, seventeen seventy six, the Second Continental Congress voted for independence. Two days later, on July fourth, it adopted the Declaration of Independence, written mainly by Thomas Jefferson. It listed grievances against King George the Third, and argued that governments get their power from the consent of the governed.",
+      "shots": [
+        {
+          "type": "assembly",
+          "at": 0,
+          "speak_at": 0.2,
+          "sign_at": 1.2,
+          "hats": "wig"
+        },
+        {
+          "type": "document",
+          "at": 2,
+          "title": "THE DECLARATION OF INDEPENDENCE"
+        }
+      ],
+      "facts": [
+        {
+          "text": "July 2, 1776: vote for independence",
+          "at": 0.3
+        },
+        {
+          "text": "July 4, 1776: Declaration adopted",
+          "sub": "Written mainly by Thomas Jefferson",
+          "at": 1.2
+        }
+      ]
+    },
+    {
+      "title": "How It Ended",
+      "bullets": [
+        "Seven more years of war",
+        "France joined in 1778, Spain later",
+        "1781: victory at Yorktown",
+        "1783: Treaty of Paris"
+      ],
+      "caption": "Sources: Britannica, National Park Service, U.S. Office of the Historian",
+      "narration": "Declaring independence was one thing. Winning it took seven more years of war. France joined the American side in seventeen seventy eight, and Spain later joined the war against Britain as well. After a decisive American and French victory at Yorktown in seventeen eighty one, peace talks began. The Treaty of Paris in seventeen eighty three recognized the United States as an independent nation.",
+      "shots": [
+        {
+          "type": "world_map",
+          "at": 0,
+          "view": [
+            -35,
+            42,
+            9
+          ],
+          "view_to": [
+            -40,
+            40,
+            10
+          ],
+          "pins": [
+            {
+              "text": "FRANCE",
+              "lonlat": [
+                2.3,
+                47
+              ],
+              "at": 1.2
+            },
+            {
+              "text": "SPAIN",
+              "lonlat": [
+                -3.7,
+                40.4
+              ],
+              "at": 1.6
+            },
+            {
+              "text": "YORKTOWN",
+              "lonlat": [
+                -76.5,
+                37.2
+              ],
+              "at": 2.2
+            }
+          ],
+          "arrows": [
+            {
+              "from": [
+                -2,
+                46
+              ],
+              "to": [
+                -74,
+                38
+              ],
+              "at": 1.3,
+              "color": "navy2",
+              "bend": -0.15
+            }
+          ],
+          "highlight": [
+            {
+              "iso": [
+                "FRA"
+              ],
+              "color": "navy2",
+              "at": 1.1
+            },
+            {
+              "iso": [
+                "ESP"
+              ],
+              "color": "ochre",
+              "at": 1.5
+            }
+          ]
+        },
+        {
+          "type": "timeline",
+          "at": 3,
+          "nodes": [
+            {
+              "year": "1765",
+              "label": "Stamp Act",
+              "at": 3
+            },
+            {
+              "year": "1773",
+              "label": "Boston Tea Party",
+              "at": 3.15
+            },
+            {
+              "year": "1775",
+              "label": "Lexington and Concord",
+              "at": 3.3
+            },
+            {
+              "year": "1776",
+              "label": "Declaration",
+              "at": 3.45
+            },
+            {
+              "year": "1781",
+              "label": "Yorktown",
+              "at": 3.6
+            },
+            {
+              "year": "1783",
+              "label": "Treaty of Paris",
+              "at": 3.75
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "text": "1778: France joins the war",
+          "at": 1.1
+        },
+        {
+          "text": "1783: Treaty of Paris",
+          "at": 3.1
+        }
+      ],
+      "facts_pos": "bl"
+    }
+  ],
+  "debate": {
+    "title": "Bigger Questions",
+    "left_head": "IDEAS AND RIGHTS",
+    "right_head": "MONEY AND POWER",
+    "left": [
+      "Rights of British subjects",
+      "Representation and consent",
+      "Enlightenment ideas of self-rule"
+    ],
+    "right": [
+      "Taxes and trade rules",
+      "Limits on settling western lands",
+      "Colonial leaders seeking power"
+    ],
+    "caption": "Sources: Britannica, U.S. Office of the Historian",
+    "narration": "Historians have long debated what mattered most. Some emphasize ideas: the rights of British subjects, representation and consent, and Enlightenment arguments for self government. Others emphasize interests: taxes, trade rules, British limits on settling western lands, and colonial leaders who stood to gain power of their own. Most historians see both at work.",
+    "left_at": 1,
+    "right_at": 2
+  },
+  "closing": {
+    "question": "Was the American Revolution mainly about ideas, or about money and power?",
+    "caption": "Next: how the new nation wrote its Constitution",
+    "narration": "Next time, we will look at how the new nation wrote its Constitution. So what do you think? Was the American Revolution mainly about ideas, or about money and power? Let us know in the comments, and subscribe for a new history explainer every day.",
+    "question_at": 1,
+    "style": "history"
+  },
+  "sources": [
+    "National Park Service - Timeline of the Revolution - nps.gov/subjects/americanrevolution/timeline.htm",
+    "Britannica - Timeline of the American Revolution - britannica.com/event/Timeline-of-the-American-Revolution",
+    "U.S. Office of the Historian - Parliamentary Taxation of Colonies, 1763-1775 - history.state.gov/milestones/1750-1775/parliamentary-taxation",
+    "History.com - Continental Congress adopts the Declaration of Independence",
+    "History.com - First Continental Congress convenes",
+    "Library of Congress - American Revolution research guide"
+  ]
+}
