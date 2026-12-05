@@ -1,0 +1,209 @@
+{
+ "date": "2026-12-05",
+ "slug": "2026-12-05-geo",
+ "format": "explainer",
+ "brand": [
+  "DONBRER",
+  "GEOPOLITICS"
+ ],
+ "handle": "@DonBrerStudios",
+ "tagline": "ONE MAP. ONE STORY. EVERY DAY.",
+ "arcs": false,
+ "hook": [
+  "IT'S OMAN'S WATER.",
+  "SO WHY IRAN?"
+ ],
+ "title": "Why Iran Can Choke Hormuz Without Owning the Shipping Lanes 🇮🇷🇴🇲",
+ "question": "Who really controls Hormuz: Oman's water, or Iran's islands and mines?",
+ "intro": "Yesterday a US *F-16* went down over the *Strait of Hormuz*. And here's the paradox: the shipping lanes there run through *Oman's* water, yet *Iran* can still choke them.",
+ "stories": [
+  {
+   "country": "IRAN · OMAN",
+   "place": "LARAK (IRAN)",
+   "lat": 26.857,
+   "lon": 56.355,
+   "zoom": 28000,
+   "hl": [
+    [
+     "IRN",
+     "red"
+    ],
+    [
+     "OMN",
+     "blue"
+    ]
+   ],
+   "pins": [],
+   "measure": [
+    {
+     "a": [
+      26.8,
+      56.36
+     ],
+     "b": [
+      26.4,
+      56.39
+     ],
+     "label": "≈33 MILES TO OMAN"
+    }
+   ],
+   "text": "Look at the map. This is *Iran*, and this little tip is *Oman*. Between Iran's island of *Larak* and Oman's *Musandam* peninsula, the gap is only about *thirty three miles*."
+  },
+  {
+   "country": "OMAN",
+   "place": "SHIPPING LANES",
+   "lat": 26.5,
+   "lon": 56.62,
+   "zoom": 26000,
+   "hl": [
+    [
+     "OMN",
+     "blue"
+    ],
+    [
+     "IRN",
+     "red"
+    ]
+   ],
+   "card": "About one fifth of the world's oil normally passes through; each lane is only about two miles wide",
+   "sources": "US EIA · Maritime Executive",
+   "text": "About *one fifth* of the world's oil normally sails through here, in two lanes only about *two miles wide* each. And the normal lanes run through *Oman's* territorial waters, not Iran's."
+  },
+  {
+   "country": "IRAN",
+   "place": "QESHM",
+   "lat": 26.75,
+   "lon": 55.75,
+   "zoom": 24000,
+   "hl": [
+    [
+     "IRN",
+     "red"
+    ]
+   ],
+   "pins": [
+    [
+     27.18,
+     56.27,
+     "BANDAR ABBAS"
+    ],
+    [
+     26.857,
+     56.355,
+     "LARAK"
+    ]
+   ],
+   "text": "So how does Iran choke it? With *islands*. Qeshm, Hormuz and Larak sit right on top of the bend, with the naval port of *Bandar Abbas* behind them."
+  },
+  {
+   "country": "IRAN · UAE",
+   "place": "TUNB ISLANDS",
+   "lat": 26.25,
+   "lon": 55.23,
+   "zoom": 16000,
+   "year": "1971",
+   "hl": [
+    [
+     "IRN",
+     "red"
+    ],
+    [
+     "ARE",
+     "blue"
+    ]
+   ],
+   "pins": [
+    [
+     25.87,
+     55.03,
+     "ABU MUSA"
+    ]
+   ],
+   "card": "Iran took the islands as Britain withdrew from the Gulf; the UAE still claims them",
+   "sources": "AP · Al Jazeera",
+   "text": "In *1971*, as Britain pulled out of the Gulf, Iran took *Abu Musa* and the two *Tunb* islands, right before the UAE was born. The Emirates still claim them today."
+  },
+  {
+   "country": "PERSIAN GULF",
+   "place": "CENTRAL GULF",
+   "lat": 26.8,
+   "lon": 51.4,
+   "zoom": 6000,
+   "year": "1988",
+   "hl": [
+    [
+     "IRN",
+     "red"
+    ]
+   ],
+   "card": "USS Samuel B. Roberts nearly sank after hitting an Iranian mine; the US struck back days later",
+   "sources": "US Naval History and Heritage Command · USNI",
+   "text": "And in *1988*, the US frigate *Samuel B. Roberts* hit an Iranian *mine* here and nearly sank. Four days later, America struck back in *Operation Praying Mantis*."
+  },
+  {
+   "country": "IRAN · OMAN",
+   "place": "STRAIT OF HORMUZ",
+   "lat": 26.5,
+   "lon": 56.5,
+   "zoom": 26000,
+   "hl": [
+    [
+     "IRN",
+     "red"
+    ],
+    [
+     "OMN",
+     "blue"
+    ]
+   ],
+   "card": "Iran's Revolutionary Guard says three tankers struck mines; claim not independently verified. US says it destroyed another mine-laying sea drone",
+   "sources": "AP · ABC News",
+   "text": "But here's the strangest part. You don't need to own a lane to *mine* it. This week Iran's Revolutionary Guard claimed *three tankers* hit mines, a claim nobody has verified, and the US says it destroyed another Iranian *mine-laying sea drone*."
+  },
+  {
+   "country": "OMAN",
+   "place": "OFF OMAN'S COAST",
+   "lat": 26.3,
+   "lon": 56.6,
+   "zoom": 14000,
+   "hl": [
+    [
+     "OMN",
+     "blue"
+    ],
+    [
+     "IRN",
+     "red"
+    ]
+   ],
+   "card": "F-16 pilot ejected near Oman and was rescued by a US drone boat; cause under investigation",
+   "sources": "CENTCOM · NBC News · CBS News",
+   "text": "Then on Friday, an *F-16* on patrol went down. The pilot ejected near *Oman* and was picked up by a *drone boat*. The Pentagon says the cause is under investigation. President Trump said it *could have been hit*."
+  },
+  {
+   "country": "UAE",
+   "place": "FUJAIRAH",
+   "lat": 25.12,
+   "lon": 56.33,
+   "zoom": 9000,
+   "hl": [
+    [
+     "ARE",
+     "blue"
+    ],
+    [
+     "IRN",
+     "red"
+    ],
+    [
+     "OMN",
+     "blue"
+    ]
+   ],
+   "card": "US enforces a blockade of Iran's ports; some oil still flows under US escort and via pipelines that bypass the strait",
+   "sources": "AP · ABC News",
+   "text": "Iran says it *controls* the strait. Washington says it is *blockading* Iran's ports, and some oil still moves under US escort or through pipelines that skip Hormuz, to ports like *Fujairah*."
+  }
+ ],
+ "outro": "So, who really controls Hormuz: *Oman's water*, or *Iran's islands*? Tell me in the comments, and follow for more maps like this."
+}
