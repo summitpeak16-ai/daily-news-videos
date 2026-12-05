@@ -19,7 +19,34 @@
         "Senate passed it 62-33 on Nov. 19"
       ],
       "caption": "Sources: Reuters, The Hill, CBS News, NPR, Washington Times",
-      "narration": "On Thursday, at a ceremony at the Interior Department, President Trump signed the Bipartisan American Affordability and Jobs Act, known by its initials as B A A J A. The House passed it on Tuesday by a vote of two hundred forty nine to one hundred seventy six, after the Senate approved it sixty two to thirty three on November nineteenth. At the signing, the president predicted the law would unleash, in his words, trillions and trillions of dollars of economic growth."
+      "narration": "On Thursday, at a ceremony at the Interior Department, President Trump signed the Bipartisan American Affordability and Jobs Act, known by its initials as B A A J A. The House passed it on Tuesday by a vote of two hundred forty nine to one hundred seventy six, after the Senate approved it sixty two to thirty three on November nineteenth. At the signing, the president predicted the law would unleash, in his words, trillions and trillions of dollars of economic growth.",
+      "shots": [
+        {
+          "type": "signing",
+          "at": 0,
+          "clap_at": 0.75
+        },
+        {
+          "type": "chamber",
+          "at": 1,
+          "house_at": 1,
+          "senate_at": 1.5
+        },
+        {
+          "type": "signing",
+          "at": 2,
+          "clap_at": 2,
+          "bubble_at": 2.2
+        }
+      ],
+      "facts": [
+        {
+          "text": "Signed Thursday, Dec. 3",
+          "sub": "Bipartisan American Affordability and Jobs Act",
+          "at": 0,
+          "delay": 1.2
+        }
+      ]
     },
     {
       "title": "An Unusual Coalition",
@@ -30,7 +57,28 @@
         "Opposed by many environmental groups and Native American tribes"
       ],
       "caption": "Sources: CBS News, Reuters, The Hill, CNBC, Washington Times",
-      "narration": "The law was negotiated by Republican Senators Mike Lee and Shelley Moore Capito, and Democratic Senators Martin Heinrich and Sheldon Whitehouse. In the House, forty six Democrats voted yes, while the party's leaders voted no. The bill scrambled the usual alliances. Labor unions, the oil and gas industry and the renewable energy industry all backed it, while many environmental groups and Native American tribes opposed it."
+      "narration": "The law was negotiated by Republican Senators Mike Lee and Shelley Moore Capito, and Democratic Senators Martin Heinrich and Sheldon Whitehouse. In the House, forty six Democrats voted yes, while the party's leaders voted no. The bill scrambled the usual alliances. Labor unions, the oil and gas industry and the renewable energy industry all backed it, while many environmental groups and Native American tribes opposed it.",
+      "shots": [
+        {
+          "type": "coalition",
+          "at": 0,
+          "support_at": 3,
+          "oppose_at": 3.45,
+          "label_l": "BACKED IT",
+          "label_r": "OPPOSED IT"
+        }
+      ],
+      "facts": [
+        {
+          "text": "Senate deal: 2 Republicans + 2 Democrats",
+          "at": 0
+        },
+        {
+          "text": "46 House Democrats voted yes",
+          "sub": "Their party's leaders voted no",
+          "at": 1
+        }
+      ]
     },
     {
       "title": "Faster Environmental Reviews",
@@ -41,7 +89,40 @@
         "Limits states' and tribes' power to block projects under the Clean Water Act"
       ],
       "caption": "Sources: Reuters, CNBC, The Hill, Al Jazeera",
-      "narration": "At its core, the law speeds up federal reviews. It sets a two year target for major environmental reviews, and puts new deadlines on reviews under the National Environmental Policy Act and the National Historic Preservation Act, while also narrowing what those reviews must cover. It also makes it harder for states and tribes to block projects using a provision of the Clean Water Act."
+      "narration": "At its core, the law speeds up federal reviews. It sets a two year target for major environmental reviews, and puts new deadlines on reviews under the National Environmental Policy Act and the National Historic Preservation Act, while also narrowing what those reviews must cover. It also makes it harder for states and tribes to block projects using a provision of the Clean Water Act.",
+      "shots": [
+        {
+          "type": "paperwork",
+          "at": 0,
+          "target_at": 1,
+          "shrink_at": 1.45,
+          "calendar": [
+            "TARGET",
+            "2 YRS"
+          ]
+        },
+        {
+          "type": "river_gate",
+          "at": 2,
+          "open_at": 2.35
+        }
+      ],
+      "facts": [
+        {
+          "text": "Two-year target for major reviews",
+          "at": 1
+        },
+        {
+          "text": "New deadlines, narrower scope",
+          "sub": "Environmental and historic preservation reviews",
+          "at": 1.5
+        },
+        {
+          "text": "Clean Water Act vetoes narrowed",
+          "sub": "Less power for states and tribes to block projects",
+          "at": 2.2
+        }
+      ]
     },
     {
       "title": "Fewer Ways to Stop a Project",
@@ -52,7 +133,38 @@
         "Supporters call it \"permit certainty\"; critics call it less accountability"
       ],
       "caption": "Sources: The Hill, CNBC, Reuters, NPR",
-      "narration": "The law also limits legal challenges. Lawsuits against an approved project must now be filed within one hundred fifty days. And it restricts when the government can revoke a permit it has already issued. That cuts both ways. It could stop a future administration from canceling an approved pipeline, and it could also protect approved wind projects. Supporters call this permit certainty. Critics say it makes it harder for courts and communities to fix projects once they are approved."
+      "narration": "The law also limits legal challenges. Lawsuits against an approved project must now be filed within one hundred fifty days. And it restricts when the government can revoke a permit it has already issued. That cuts both ways. It could stop a future administration from canceling an approved pipeline, and it could also protect approved wind projects. Supporters call this permit certainty. Critics say it makes it harder for courts and communities to fix projects once they are approved.",
+      "shots": [
+        {
+          "type": "courthouse",
+          "at": 0,
+          "count_at": 1,
+          "close_at": 1.75,
+          "days": 150
+        },
+        {
+          "type": "permit",
+          "at": 2,
+          "stamp_at": 2.15,
+          "lock_at": 2.55
+        },
+        {
+          "type": "both_ways",
+          "at": 3,
+          "lock_at": 4
+        }
+      ],
+      "facts": [
+        {
+          "text": "Supporters: “permit certainty”",
+          "at": 5,
+          "color": "2f6f73"
+        },
+        {
+          "text": "Critics: harder to fix projects",
+          "at": 6
+        }
+      ]
     },
     {
       "title": "Power Lines and Data Centers",
@@ -63,7 +175,31 @@
         "Data centers have become a political flashpoint in many communities"
       ],
       "caption": "Sources: CNBC, The Hill, Reuters, CBS News, Al Jazeera",
-      "narration": "Two provisions drew support from both sides. First, the law gives federal energy regulators more power to approve interstate transmission lines when states or regional planners do not act, which could help new power sources connect to the grid. Second, it requires large data centers to pay for the extra grid costs they create, rather than passing them on to other customers. That matters because data centers and their electricity demand have become a political flashpoint in many communities."
+      "narration": "Two provisions drew support from both sides. First, the law gives federal energy regulators more power to approve interstate transmission lines when states or regional planners do not act, which could help new power sources connect to the grid. Second, it requires large data centers to pay for the extra grid costs they create, rather than passing them on to other customers. That matters because data centers and their electricity demand have become a political flashpoint in many communities.",
+      "shots": [
+        {
+          "type": "us_map",
+          "mode": "grid",
+          "at": 0,
+          "start": 1
+        },
+        {
+          "type": "datacenter",
+          "at": 2,
+          "pay_at": 2.25,
+          "people_at": 3
+        }
+      ],
+      "facts": [
+        {
+          "text": "Regulators can approve stalled power lines",
+          "at": 1.2
+        },
+        {
+          "text": "Data centers pay their own grid costs",
+          "at": 2.4
+        }
+      ]
     },
     {
       "title": "The Wind Power Question",
@@ -74,7 +210,41 @@
         "Democrats take control of Congress in January"
       ],
       "caption": "Sources: The Hill, CNBC, Reuters, NPR",
-      "narration": "A big open question is how the law will be carried out. The administration has used its authority to block wind power projects, and some Democrats question whether renewable energy will be treated fairly under the new rules. Administration officials said this week they will follow the language of the law. How agencies apply it will be closely watched, especially as Democrats take control of both chambers of Congress in January."
+      "narration": "A big open question is how the law will be carried out. The administration has used its authority to block wind power projects, and some Democrats question whether renewable energy will be treated fairly under the new rules. Administration officials said this week they will follow the language of the law. How agencies apply it will be closely watched, especially as Democrats take control of both chambers of Congress in January.",
+      "shots": [
+        {
+          "type": "wind_farm",
+          "at": 0,
+          "block_at": 1.1,
+          "people_at": 1.55
+        },
+        {
+          "type": "law_building",
+          "at": 2,
+          "doc_at": 2,
+          "check_at": 2.45
+        },
+        {
+          "type": "capitol",
+          "mood": "day",
+          "at": 3,
+          "calendar": [
+            "NEW CONGRESS",
+            "JAN"
+          ],
+          "calendar_at": 3.45
+        }
+      ],
+      "facts": [
+        {
+          "text": "Officials say they will follow the law",
+          "at": 2.3
+        },
+        {
+          "text": "Democrats control Congress in January",
+          "at": 3.3
+        }
+      ]
     }
   ],
   "debate": {
@@ -92,12 +262,15 @@
       "Could favor fossil fuels over clean energy"
     ],
     "caption": "Sources: The Hill, CBS News, NPR, CNBC, Reuters",
-    "narration": "Supporters, including President Trump, most Republicans, some Democrats, labor unions and energy companies, argue the law cuts red tape that has delayed projects for years, will help bring down energy costs, speeds up power lines and renewable energy, and makes data centers pay their own way. Critics, including Democratic leaders, environmental groups and many tribes, argue it weakens bedrock laws like the National Environmental Policy Act and the Endangered Species Act, reduces the ability of communities and tribes to weigh in, and could end up favoring fossil fuel projects over clean energy."
+    "narration": "Supporters, including President Trump, most Republicans, some Democrats, labor unions and energy companies, argue the law cuts red tape that has delayed projects for years, will help bring down energy costs, speeds up power lines and renewable energy, and makes data centers pay their own way. Critics, including Democratic leaders, environmental groups and many tribes, argue it weakens bedrock laws like the National Environmental Policy Act and the Endangered Species Act, reduces the ability of communities and tribes to weigh in, and could end up favoring fossil fuel projects over clean energy.",
+    "left_at": 0,
+    "right_at": 1
   },
   "closing": {
     "question": "Will faster permits lower energy bills, or give up too much environmental protection?",
     "caption": "Next: watch how federal agencies put the new law into practice",
-    "narration": "Next, watch how federal agencies put the new law into practice, and which projects move first. So what do you think? Will faster permits lower energy bills, or does this law give up too much environmental protection? Let us know in the comments, and subscribe for a balanced political briefing every day."
+    "narration": "Next, watch how federal agencies put the new law into practice, and which projects move first. So what do you think? Will faster permits lower energy bills, or does this law give up too much environmental protection? Let us know in the comments, and subscribe for a balanced political briefing every day.",
+    "question_at": 1
   },
   "sources": [
     "Reuters (via Lufkin Daily News) - Trump signs energy and infrastructure permitting bill into law (Dec. 3, 2026)",
@@ -107,5 +280,22 @@
     "Al Jazeera (with Reuters and AP) - Trump signs permitting bill for development despite environment concerns (Dec. 3, 2026)",
     "CBS News - House passes permitting reform bill that divided Democrats, sending it to Trump (Dec. 1, 2026)",
     "NPR - House sends sweeping permitting bill that's split environmentalists to Trump's desk (Dec. 1, 2026)"
-  ]
+  ],
+  "title_shots": [
+    {
+      "type": "capitol",
+      "mood": "dusk",
+      "at": 0
+    },
+    {
+      "type": "us_map",
+      "mode": "projects",
+      "at": 1,
+      "start": 1
+    }
+  ],
+  "thumb": {
+    "unit": 1,
+    "t": 5.5
+  }
 }
