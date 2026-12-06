@@ -1,0 +1,261 @@
+{
+ "date": "2026-12-06",
+ "slug": "2026-12-06-geo",
+ "format": "explainer",
+ "brand": [
+  "DONBRER",
+  "GEOPOLITICS"
+ ],
+ "handle": "@DonBrerStudios",
+ "tagline": "ONE MAP. ONE STORY. EVERY DAY.",
+ "arcs": false,
+ "hook": [
+  "ESCAPED HORMUZ,",
+  "INTO A NEW TRAP?"
+ ],
+ "title": "Saudi Arabia Escaped Hormuz. Now the Houthis Hold the Exit 🇸🇦🇾🇪",
+ "question": "Is Saudi Arabia's pipeline an escape route, or a trap?",
+ "intro": "On Saturday, Saudi-led forces say they shot down a Houthi missile aimed at *Riyadh*. Here's the paradox: Saudi Arabia's escape from one chokepoint runs straight into *another*.",
+ "stories": [
+  {
+   "country": "SAUDI ARABIA · YEMEN",
+   "place": "STRAIT OF HORMUZ",
+   "lat": 26.57,
+   "lon": 56.25,
+   "zoom": 2400,
+   "hl": [
+    [
+     "SAU",
+     "blue"
+    ],
+    [
+     "YEM",
+     "red"
+    ],
+    [
+     "IRN",
+     "red"
+    ]
+   ],
+   "pins": [
+    [
+     24.71,
+     46.68,
+     "RIYADH"
+    ]
+   ],
+   "text": "Look at the map. This is *Saudi Arabia*, and this is *Yemen*. Since the war on Iran began in February, tankers in the Strait of *Hormuz* have come under fire."
+  },
+  {
+   "country": "SAUDI ARABIA",
+   "place": "EAST-WEST PIPELINE",
+   "lat": 25.1,
+   "lon": 43.9,
+   "zoom": 2800,
+   "year": "1981",
+   "hl": [
+    [
+     "SAU",
+     "blue"
+    ]
+   ],
+   "pins": [
+    [
+     25.94,
+     49.67,
+     "ABQAIQ"
+    ],
+    [
+     24.09,
+     38.06,
+     "YANBU"
+    ]
+   ],
+   "measure": [
+    {
+     "a": [
+      25.94,
+      49.67
+     ],
+     "b": [
+      24.09,
+      38.06
+     ],
+     "label": "≈740 MILES"
+    }
+   ],
+   "text": "So the kingdom uses an old escape hatch. In *1981*, during the Iran–Iraq war, it built a pipeline about *740 miles* across the desert, from *Abqaiq* to the Red Sea port of *Yanbu*."
+  },
+  {
+   "country": "SAUDI ARABIA",
+   "place": "YANBU",
+   "lat": 24.09,
+   "lon": 38.06,
+   "zoom": 8000,
+   "hl": [
+    [
+     "SAU",
+     "blue"
+    ],
+    [
+     "EGY",
+     "blue"
+    ]
+   ],
+   "card": "East-West pipeline pumped at its full capacity of 7 million barrels a day this year",
+   "sources": "Bloomberg · Al Jazeera",
+   "text": "This year it ran at full capacity, *seven million barrels* a day. But from Yanbu, tankers heading to *Asia* have only one way out."
+  },
+  {
+   "country": "YEMEN · DJIBOUTI",
+   "place": "BAB EL-MANDEB",
+   "lat": 12.88,
+   "lon": 43.3,
+   "zoom": 16000,
+   "hl": [
+    [
+     "YEM",
+     "red"
+    ],
+    [
+     "DJI",
+     "blue"
+    ],
+    [
+     "ERI",
+     "blue"
+    ]
+   ],
+   "measure": [
+    {
+     "a": [
+      12.7,
+      43.5
+     ],
+     "b": [
+      12.47,
+      43.3
+     ],
+     "label": "≈20 MILES"
+    }
+   ],
+   "text": "South, about *860 miles*, to the *Bab el-Mandeb*. It's only about *twenty miles* wide, and its Arabic name means the *Gate of Tears*."
+  },
+  {
+   "country": "YEMEN · RED SEA",
+   "place": "SOUTHERN RED SEA",
+   "lat": 15.0,
+   "lon": 42.0,
+   "zoom": 5200,
+   "year": "2023",
+   "hl": [
+    [
+     "YEM",
+     "red"
+    ]
+   ],
+   "card": "Houthis attacked more than 100 commercial ships from late 2023 to 2025",
+   "sources": "AP · Al Jazeera",
+   "text": "In *2023*, Houthi fighters dropped from a helicopter onto the cargo ship *Galaxy Leader*. Over the next two years, they attacked more than *a hundred ships*."
+  },
+  {
+   "country": "YEMEN",
+   "place": "MOCHA",
+   "lat": 13.32,
+   "lon": 43.25,
+   "zoom": 9000,
+   "hl": [
+    [
+     "YEM",
+     "red"
+    ],
+    [
+     "DJI",
+     "blue"
+    ],
+    [
+     "ERI",
+     "blue"
+    ]
+   ],
+   "pins": [
+    [
+     12.655,
+     43.415,
+     "PERIM"
+    ]
+   ],
+   "card": "Houthis seized Mocha on Sept. 10; officials say fighters landed on Perim island",
+   "sources": "Al Jazeera · Euronews",
+   "text": "Then in *September*, the Houthis seized the port of *Mocha*, and, Yemeni officials said, the island of *Perim*, right in the middle of the strait."
+  },
+  {
+   "country": "ARABIAN PENINSULA",
+   "place": "BAB EL-MANDEB",
+   "lat": 12.6,
+   "lon": 43.4,
+   "zoom": 2400,
+   "hl": [
+    [
+     "SAU",
+     "blue"
+    ],
+    [
+     "YEM",
+     "red"
+    ],
+    [
+     "IRN",
+     "red"
+    ]
+   ],
+   "pins": [
+    [
+     24.09,
+     38.06,
+     "YANBU"
+    ],
+    [
+     26.57,
+     56.25,
+     "HORMUZ"
+    ]
+   ],
+   "text": "But here's the strangest part. The pipeline built to dodge *Iran's* chokepoint now sends Saudi oil past a strait guarded by *Iran's allies*."
+  },
+  {
+   "country": "SAUDI ARABIA · YEMEN",
+   "place": "RIYADH",
+   "lat": 24.71,
+   "lon": 46.68,
+   "zoom": 4000,
+   "hl": [
+    [
+     "SAU",
+     "blue"
+    ],
+    [
+     "YEM",
+     "red"
+    ]
+   ],
+   "measure": [
+    {
+     "a": [
+      15.37,
+      44.19
+     ],
+     "b": [
+      24.71,
+      46.68
+     ],
+     "label": "≈660 MILES FROM SANAA"
+    }
+   ],
+   "card": "Coalition announces 'decisive military response' after missile toward Riyadh",
+   "sources": "Arab News · CNBC",
+   "text": "Now the Saudi-led coalition says it's launched a *decisive response* to attacks on its cities. The Houthis, who declared a blockade on Saudi energy, insist shipping in the strait is *safe*."
+  }
+ ],
+ "outro": "So, is Saudi Arabia's pipeline an *escape route*, or a *trap*? Tell me in the comments, and follow for more maps like this."
+}
