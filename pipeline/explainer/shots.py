@@ -1051,6 +1051,274 @@ def diary_email_shot(ctx, S):
                 envelope(ctx, lerp(arcpt(0.5)[0], 1050, v), lerp(arcpt(0.5)[1], 930, v), 0.75, c=hx("f2b8a8"), a=1 - v * 0.6, rot=0.4)
 
 
+# =============================== MILITARY & JUSTICE ===============================
+OLIVE, OLIVE2, DRESS = hx("6b7550"), hx("4f5a3a"), hx("2b3550")
+
+
+def soldier(ctx, x, y, s, t, seed, dress=False, walk=None, facing=1, la=(0.08, 0.1), ra=(0.08, 0.1), salute=False):
+    """Generic soldier: olive fatigues + patrol cap, or dark dress uniform + service cap. No insignia."""
+    suit = DRESS if dress else OLIVE
+    if salute: ra = (2.5, 1.9)
+    person(ctx, x, y, s, suit=suit, pants=shade(suit, 0.85), t=t, seed=seed, walk=walk, facing=facing, la=la, ra=ra,
+           hair=HAIR[0], hairstyle=0, tie=P["ink"] if dress else None)
+    hy = y - 220 * s
+    if dress:
+        frect(ctx, x - 32 * s, hy - 26 * s, 64 * s, 14 * s, DRESS, r=4 * s)
+        poly(ctx, [(x - 26 * s, hy - 26 * s), (x + 30 * s, hy - 26 * s), (x + 34 * s, hy - 44 * s), (x - 30 * s, hy - 44 * s)], DRESS)
+        frect(ctx, x - 30 * s, hy - 16 * s, 60 * s, 5 * s, P["gold"])
+    else:
+        frect(ctx, x - 29 * s, hy - 40 * s, 58 * s, 26 * s, OLIVE2, r=5 * s)
+        frect(ctx, x + (0 if facing > 0 else -34 * s), hy - 18 * s, 34 * s, 7 * s, OLIVE2, r=3 * s)
+
+
+def base_gate_shot(ctx, S):
+    """Military base entrance: stone sign p['sign'] (default 'ARMY POST'), guard booth, waving flag, barracks and a water tower;
+    soldiers walk by. p: mood day|dusk, open_at (barrier arm rises and a jeep drives in), halfstaff (flag at half-staff)."""
+    mood = S.p.get("mood", "day")
+    sky(ctx, P["dusk2"], P["dusk"]) if mood == "dusk" else sky(ctx, P["sky"], P["sky2"])
+    layer(ctx, S, 0.15, lambda: (sun(ctx, 1560, 520 if mood == "dusk" else 230, 70, glow=0.4), drift_clouds(ctx, S, 170, 4, 21)))
+    def far():
+        hills(ctx, 760, 40, P["hill"], 21, 0.7)
+        for k in range(5):  # long low barracks
+            x = 80 + k * 380
+            frect(ctx, x, 640, 320, 130, [P["stone"], P["cream"]][k % 2]); frect(ctx, x - 10, 625, 340, 22, P["brick2"], r=4)
+            for q in range(5): frect(ctx, x + 22 + q * 60, 672, 34, 40, P["navy2"], 0.85)
+        line(ctx, 1640, 770, 1600, 470, P["grey2"], 8); line(ctx, 1720, 770, 1760, 470, P["grey2"], 8)  # water tower
+        frect(ctx, 1580, 400, 200, 90, P["stone"], r=30); frect(ctx, 1580, 440, 200, 10, P["grey"])
+    layer(ctx, S, 0.4, far)
+    oa = S.bt(S.p["open_at"]) if "open_at" in S.p else 1e9
+    def mid():
+        ground(ctx, 800, P["sage"])
+        poly(ctx, [(820, 800), (1100, 800), (1500, H + 40), (420, H + 40)], P["grey"])  # road
+        for k in range(6): frect(ctx, 952, 830 + k * 50, 16, 26 + k * 4, P["white"], 0.8)
+        # flag pole
+        top = 260 + (120 if S.p.get("halfstaff") else 0)
+        line(ctx, 330, 800, 330, 240, P["grey2"], 8); circle(ctx, 330, 236, 9, P["gold"])
+        ctx.save(); ctx.translate(330, top)
+        for r in range(7):  # simple striped flag (generic), waving
+            for q in range(12):
+                x0 = q * 16; dy = math.sin(S.t * 3 + q * 0.5) * 6 * (q / 12)
+                frect(ctx, x0, r * 14 + dy, 17, 14, P["brick"] if r % 2 == 0 else P["white"])
+        for q in range(6):
+            dy = math.sin(S.t * 3 + q * 0.5) * 6 * (q / 12)
+            frect(ctx, q * 16, dy, 17, 56, P["navy2"])
+        ctx.restore()
+        # guard booth + barrier
+        frect(ctx, 1150, 640, 130, 160, P["cream"], r=6); frect(ctx, 1140, 620, 150, 26, P["brick2"], r=4)
+        frect(ctx, 1170, 670, 90, 60, hx("9fc3c6"))
+        ang = -1.25 * ss(prog(S.lt, oa, 1.0))
+        ctx.save(); ctx.translate(1140, 760); ctx.rotate(math.pi + ang * -1)
+        for q in range(8): frect(ctx, q * 50, -9, 50, 18, P["brick"] if q % 2 else P["white"])
+        ctx.restore()
+        # entrance sign
+        frect(ctx, 470, 690, 360, 120, P["stone"], r=10); frect(ctx, 460, 800, 380, 24, shade(P["stone"], 0.8), r=6)
+        sg = S.p.get("sign", "ARMY POST")
+        text(ctx, sg, 650, 770, 58 if len(sg) <= 10 else 44, P["ink"], family="Gelasio", align="center")
+        # jeep
+        if S.lt > oa:
+            u = ss(prog(S.lt, oa + 0.6, 3.0)); jx = lerp(1500, 900, u); jy = lerp(1000, 820, u); sc = lerp(1.0, 0.55, u)
+            ctx.save(); ctx.translate(jx, jy); ctx.scale(sc, sc)
+            frect(ctx, -150, -110, 300, 90, OLIVE, r=14); frect(ctx, -90, -170, 170, 70, OLIVE2, r=10)
+            frect(ctx, -70, -160, 130, 44, hx("9fc3c6"))
+            for wx in (-90, 90): circle(ctx, wx, -18, 34, P["ink"]); circle(ctx, wx, -18, 14, P["grey"])
+            ctx.restore()
+    layer(ctx, S, 0.8, mid)
+    def near():
+        for j in range(3):
+            u = ((S.t * 0.05 + j * 0.33) % 1.0)
+            soldier(ctx, lerp(-120, 2040, u), 1010 + j * 12, 0.62, S.t, 60 + j, walk=S.t * 7 + j)
+    layer(ctx, S, 1.0, near)
+
+
+def formation_shot(ctx, S):
+    """Parade-ground infographic: p['n'] (default 14) soldiers in dress uniform pop in a row from count_at; then each gets a
+    marker: groups p['groups'] e.g. [[4,"LIVE ROUNDS","brick"],[9,"BLANKS","grey2"],[1,"OFFICER","gold"]] at groups_at.
+    No weapons are drawn."""
+    frect(ctx, -300, -300, W + 600, H + 600, P["paper"])
+    n = S.p.get("n", 14); ca = S.bt(S.p.get("count_at", 0)); ga = S.bt(S.p.get("groups_at", 0.5))
+    groups = S.p.get("groups", [])
+    def m():
+        for k in range(0, H, 54): line(ctx, -300, k, W + 300, k, P["cream"], 2)
+        frect(ctx, -300, 820, W + 600, 400, P["sage"])
+        frect(ctx, -300, 812, W + 600, 14, P["sage2"])
+        x0, x1 = 190, W - 190
+        idx = 0; marks = []
+        for gi, g in enumerate(groups):
+            for _ in range(g[0]): marks.append(gi)
+        for i in range(n):
+            x = x0 + (x1 - x0) * i / max(1, n - 1)
+            k = back(prog(S.lt, ca + i * 0.09, 0.45))
+            if k <= 0: continue
+            ctx.save(); ctx.translate(x, 880); ctx.scale(k, k)
+            soldier(ctx, 0, 0, 0.78, S.t, 70 + i, dress=True, salute=(marks[i] == len(groups) - 1 if i < len(marks) and groups and groups[-1][0] == 1 else False))
+            ctx.restore()
+            if i < len(marks):
+                g = groups[marks[i]]; kk = back(prog(S.lt, ga + marks[i] * 0.7 + 0.05 * i, 0.4))
+                if kk > 0: circle(ctx, x, 620, 22 * kk, P[g[2]]); circle(ctx, x, 620, 9 * kk, P["white"])
+        # group brackets + labels
+        start = 0
+        for gi, g in enumerate(groups):
+            kk = ss(prog(S.lt, ga + gi * 0.7 + 0.3, 0.5))
+            if kk > 0:
+                xa = x0 + (x1 - x0) * start / max(1, n - 1); xb = x0 + (x1 - x0) * (start + g[0] - 1) / max(1, n - 1)
+                line(ctx, xa - 30, 570, xb + 30, 570, P[g[2]], 6, kk)
+                y = 520 - (gi % 2) * 0
+                lab = f"{g[0]}  {g[1]}"
+                text(ctx, lab, (xa + xb) / 2, 540 - 0, 40 if g[0] > 1 else 34, P["ink"], align="center", a=kk)
+            start += g[0]
+        kt = ss(prog(S.lt, ca, 0.6))
+        text(ctx, S.p.get("heading", f"{n} VOLUNTEER SOLDIERS"), W / 2, 330, 72, P["ink"], family="Gelasio", align="center", a=kt)
+    layer(ctx, S, 1.0, m, push=0.04)
+
+
+def memorial_shot(ctx, S):
+    """Quiet memorial at dusk: a low stone wall, a flag lowering to half-staff (lower_at), p['n'] (default 13) candles that light one
+    by one from light_at, and a few mourners standing with heads bowed."""
+    sky(ctx, hx("8796a3"), P["dusk"])
+    layer(ctx, S, 0.15, lambda: (sun(ctx, 960, 720, 90, glow=0.5), drift_clouds(ctx, S, 200, 3, 31, 0.6)))
+    layer(ctx, S, 0.4, lambda: hills(ctx, 760, 40, hx("7d8a78"), 31, 0.8))
+    la_ = S.bt(S.p.get("lower_at", 0)); li = S.bt(S.p.get("light_at", 0.3)); n = S.p.get("n", 13)
+    def m():
+        ground(ctx, 800, hx("6f8466"))
+        # flag lowering
+        top = 220 + 170 * ss(prog(S.lt, la_, 2.5))
+        line(ctx, 1600, 800, 1600, 200, P["grey2"], 8); circle(ctx, 1600, 196, 9, P["gold"])
+        ctx.save(); ctx.translate(1600, top)
+        for r in range(7):
+            for q in range(12):
+                dy = math.sin(S.t * 2 + q * 0.5) * 5 * (q / 12)
+                frect(ctx, q * 16, r * 14 + dy, 17, 14, P["brick"] if r % 2 == 0 else P["white"])
+        for q in range(6): frect(ctx, q * 16, math.sin(S.t * 2 + q * 0.5) * 5 * (q / 12), 17, 56, P["navy2"])
+        ctx.restore()
+        frect(ctx, 240, 640, 1180, 170, P["stone"], r=8); frect(ctx, 220, 620, 1220, 30, shade(P["stone"], 0.85), r=6)
+        for i in range(n):
+            x = 300 + i * (1060 / max(1, n - 1))
+            frect(ctx, x - 14, 700, 28, 60, P["white"], r=4)
+            k = ss(prog(S.lt, li + i * 0.28, 0.4))
+            if k > 0:
+                fl = 1 + 0.12 * math.sin(S.t * 11 + i * 1.7)
+                circle(ctx, x, 670, 40 * k, P["gold"], 0.18 * k)
+                ctx.save(); ctx.translate(x, 690); ctx.scale(k, k * fl)
+                poly(ctx, [(-8, 0), (0, -26), (8, 0)], P["ochre"]); circle(ctx, 0, -2, 8, P["gold"])
+                ctx.restore()
+        for j, x in enumerate([520, 700, 1120, 1300]):
+            person(ctx, x, 1040, 0.95, suit=[P["navy"], OLIVE, P["grey2"], P["brick2"]][j], t=S.t, seed=80 + j, facing=1 if x < 960 else -1,
+                   head_tilt=0.6, la=(0.1, 0.4), ra=(0.1, 0.4), skirt=(j == 2), hairstyle=1 if j == 2 else 0)
+    layer(ctx, S, 1.0, m)
+
+
+def livestream_shot(ctx, S):
+    """A big screen with a LIVE badge and a camera; p['label'] on screen. outcry_at: figures from both parties (navy / brick)
+    raise objections ('!'); cancel_at: a CANCELED stamp slams on the screen (p['stamp'])."""
+    layer(ctx, S, 0.3, lambda: hall_bg(ctx, S))
+    oc = S.bt(S.p["outcry_at"]) if "outcry_at" in S.p else 1e9; cn = S.bt(S.p["cancel_at"]) if "cancel_at" in S.p else 1e9
+    def m():
+        ctx.save(); ctx.translate(0, 120)
+        frect(ctx, 520, 150, 880, 520, P["ink"], r=24); frect(ctx, 548, 178, 824, 464, hx("3d4d63"), r=10)
+        frect(ctx, 930, 670, 60, 70, P["grey2"]); frect(ctx, 820, 730, 280, 22, P["grey2"], r=8)
+        # play triangle + scanning bar
+        circle(ctx, 960, 400, 90, P["white"], 0.18); poly(ctx, [(930, 350), (930, 450), (1015, 400)], P["white"], 0.85)
+        f = (S.t * 0.25) % 1
+        frect(ctx, 600, 590, 720, 10, P["white"], 0.25, r=5); frect(ctx, 600, 590, 720 * f, 10, P["brick"], 0.9, r=5)
+        lab = S.p.get("label", "")
+        if lab: text(ctx, lab, 960, 250, 40, P["white"], align="center", a=0.9)
+        blink = 0.6 + 0.4 * (math.sin(S.t * 5) > 0)
+        frect(ctx, 580, 205, 130, 54, P["brick"], blink, r=10); circle(ctx, 607, 232, 9, P["white"]); text(ctx, "LIVE", 625, 246, 34, P["white"])
+        ctx.restore()
+        # camera on tripod
+        line(ctx, 1790, 900, 1750, 1060, P["ink"], 8); line(ctx, 1790, 900, 1830, 1060, P["ink"], 8); line(ctx, 1790, 900, 1790, 1060, P["ink"], 8)
+        frect(ctx, 1710, 790, 170, 110, P["ink"], r=14); circle(ctx, 1710, 845, 38, P["grey2"]); circle(ctx, 1710, 845, 20, hx("9fc3c6"))
+        circle(ctx, 1860, 805, 9, P["brick"], blink)
+        # objecting figures from both parties
+        for j, (x, su, fc) in enumerate([(170, P["navy2"], 1), (340, P["brick2"], 1), (1620, P["navy"], -1), (1470, P["brick"], -1)]):
+            up = S.lt > oc + j * 0.25
+            pump = math.sin(S.t * 6 + j) * 0.12 if up else 0
+            person(ctx, x, 1060, 0.95, suit=su, t=S.t, seed=90 + j, facing=fc, ra=(2.6 + pump, 0.3) if up else (0.15, 0.2), tie=P["white"], skirt=(j == 2), hairstyle=1 if j == 2 else 0)
+            if up:
+                k = back(prog(S.lt, oc + j * 0.25, 0.4))
+                circle(ctx, x + 50 * fc, 780, 34 * k, P["white"]); text(ctx, "!", x + 50 * fc, 798, 50 * k, P["brick"], align="center")
+        k = prog(S.lt, cn, 0.25)
+        if k > 0:
+            stamp_mark(ctx, 960, 530, 2.2 * (1.5 - 0.5 * eo(k)), S.p.get("stamp", "CANCELED"), c=P["brick"], a=k)
+    layer(ctx, S, 1.0, m)
+
+
+def court_ladder_shot(ctx, S):
+    """Appeals ladder: three columned court buildings climbing left-to-right (p['levels'] labels, default trial/appeals/supreme).
+    A case folder hops up the steps; stamps p['stamps'] [{"text": "PAUSED", "at": 1, "color": "ochre2"}, ...] land on each level."""
+    frect(ctx, -300, -300, W + 600, H + 600, P["paper"])
+    levels = S.p.get("levels", ["FEDERAL JUDGE", "APPEALS COURT", "SUPREME COURT"])
+    stamps = S.p.get("stamps", [])
+    pos = [(420, 870), (980, 690), (1540, 510)]
+    def m():
+        for k in range(0, H, 54): line(ctx, -300, k, W + 300, k, P["cream"], 2)
+        for i, ((x, by), lab) in enumerate(zip(pos, levels)):
+            frect(ctx, x - 300, by, 600 if i < 2 else 700, H - by + 300, [P["sage"], P["hill"], P["hill2"]][i])
+            k = back(prog(S.lt, 0.2 + i * 0.3, 0.5))
+            if k <= 0.001: continue
+            ctx.save(); ctx.translate(x, by); ctx.scale(k, k)
+            columns_facade(ctx, 0, 0, 340, 210, 0.55, 5)
+            w = text_w(ctx, lab, 30) + 40
+            frect(ctx, -w / 2, 24, w, 50, P["white"], r=25); text(ctx, lab, 0, 60, 30, P["ink"], align="center")
+            ctx.restore()
+        # case folder hopping between the stamp beats
+        times = [S.bt(st.get("at", i)) for i, st in enumerate(stamps)] or [0]
+        lvl = 0
+        for i, tt in enumerate(times):
+            if S.lt > tt - 0.6: lvl = i
+        x, by = pos[min(lvl, 2)]
+        tt = times[min(lvl, len(times) - 1)]
+        u = ss(prog(S.lt, tt - 0.6, 0.6))
+        if lvl > 0:
+            px, pby = pos[lvl - 1]
+            fx_ = lerp(px, x, u) - 230; fy_ = lerp(pby, by, u) - 120 * math.sin(math.pi * u) - 60
+        else:
+            fx_ = x - 230; fy_ = by - 60
+        ctx.save(); ctx.translate(fx_, fy_); ctx.rotate(-0.05)
+        frect(ctx, -50, -36, 100, 72, P["ochre"], r=6); frect(ctx, -50, -46, 44, 14, P["ochre"], r=4); frect(ctx, -36, -14, 72, 6, P["ochre2"])
+        ctx.restore()
+        for i, st in enumerate(stamps[:3]):
+            kk = prog(S.lt, S.bt(st.get("at", i)), 0.25)
+            if kk > 0:
+                x, by = pos[i]
+                stamp_mark(ctx, x + 10, by - 300, 1.1 * (1.5 - 0.5 * eo(kk)), st["text"], c=P[st.get("color", "brick")], a=kk)
+    layer(ctx, S, 1.0, m, push=0.04)
+
+
+def statements_shot(ctx, S):
+    """Split screen of public reactions: left an official at a flag-flanked podium, right a lawyer on courthouse steps.
+    p: left "TEXT" + left_at, right "TEXT" + right_at (speech bubbles); heads left_head / right_head (small labels)."""
+    frect(ctx, -300, -300, W + 600, H + 600, P["paper"])
+    la_ = S.bt(S.p.get("left_at", 0.2)); ra_ = S.bt(S.p.get("right_at", 1))
+    def left():
+        frect(ctx, -300, -300, 960 + 300, H + 600, P["cream"])
+        frect(ctx, -300, 860, 1260, 400, P["wood2"])
+        flag(ctx, 200, 250, 0.9, S.t, 560); flag(ctx, 700, 250, 0.9, S.t + 1.1, 560)
+        talk = S.lt > la_
+        person(ctx, 480, 1070, 1.4, suit=P["navy"], t=S.t, seed=5, tie=P["brick"], hair=HAIR[1],
+               la=(0.3, 0.5), ra=((0.8 + 0.2 * math.sin(S.t * 5)) if talk else 0.3, 0.7))
+        frect(ctx, 380, 880, 200, 220, P["wood"], r=8); frect(ctx, 360, 860, 240, 34, P["wood2"], r=8)
+        line(ctx, 470, 860, 455, 790, P["grey2"], 5); circle(ctx, 453, 784, 10, P["ink"])
+    def right():
+        frect(ctx, 960, -300, 1260, H + 600, P["sky"])
+        columns_facade(ctx, 1440, 760, 760, 380, 0.85, 6)
+        frect(ctx, 960, 760, 1260, 600, P["stone"])
+        for k in range(4): frect(ctx, 960, 760 + k * 40, 1260, 6, shade(P["stone"], 0.85))
+        talk = S.lt > ra_
+        person(ctx, 1440, 1040, 1.2, suit=P["grey2"], t=S.t, seed=26, tie=P["navy"], hairstyle=2, hair=HAIR[2],
+               la=(0.2, 0.3), ra=((0.9 + 0.2 * math.sin(S.t * 5)) if talk else 0.25, 0.6))
+        frect(ctx, 1340, 880, 70, 54, P["wood2"], r=5)
+    ctx.save(); ctx.rectangle(0, 0, 960, H); ctx.clip(); layer(ctx, S, 1.0, left); ctx.restore()
+    ctx.save(); ctx.rectangle(960, 0, 960, H); ctx.clip(); layer(ctx, S, 1.0, right); ctx.restore()
+    frect(ctx, 954, 0, 12, H, P["ink"])
+    for x, head, at in ((480, S.p.get("left_head", ""), la_), (1440, S.p.get("right_head", ""), ra_)):
+        if head:
+            k = ss(prog(S.lt, at - 0.3, 0.4)); w = text_w(ctx, head, 30) + 40
+            frect(ctx, x - w / 2, 160, w, 46, P["ink"], 0.85 * k, r=23); text(ctx, head, x, 193, 30, P["white"], align="center", a=k)
+    if "left" in S.p: bubble(ctx, 480, 300, S.p["left"], back(prog(S.lt, la_, 0.5)), tail=-1, size=40)
+    if "right" in S.p: bubble(ctx, 1440, 300, S.p["right"], back(prog(S.lt, ra_, 0.5)), tail=1, size=40)
+
+
 SHOTS = {
     "capitol": capitol_shot, "us_map": us_map_shot, "wind_farm": wind_farm_shot, "river_gate": river_gate_shot,
     "datacenter": datacenter_shot, "both_ways": both_ways_shot, "signing": signing_shot, "chamber": chamber_shot,
@@ -1059,4 +1327,6 @@ SHOTS = {
     "world_map": world_map_shot, "timeline": timeline_shot, "assembly": assembly_shot, "army": army_shot, "ships": ships_shot,
     "throne": throne_shot, "crowd": crowd_shot, "document": document_shot,
     "courtroom": courtroom_shot, "diary_email": diary_email_shot,
+    "base_gate": base_gate_shot, "formation": formation_shot, "memorial": memorial_shot, "livestream": livestream_shot,
+    "court_ladder": court_ladder_shot, "statements": statements_shot,
 }

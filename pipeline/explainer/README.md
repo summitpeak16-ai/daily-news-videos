@@ -64,6 +64,12 @@ Change shots every 1–2 sentences (roughly every 8–15 s). Preview the busiest
 | `document` | parchment titled e.g. "THE STAMP ACT", quill writing, wax seal | `title`, `seal_at`, `seal_text`, `x` |
 | `courtroom` | courtroom interior: robed judge at a raised bench (generic scales emblem, flags), defense table left, prosecution right | `gavel_at`, `asks` ["LEFT","RIGHT"] + `asks_at` (speech bubbles), `verdict` "6 MONTHS" + `verdict_at` (+ `verdict_head`, `verdict_x`), `podium_at` (defendant walks to the lectern), `zoom` + `focus` [x,y] |
 | `diary_email` | night home office: diary fills with notes beside a laptop; envelopes fly to a house; hooded hacker intercepts | `send_at`, `stamp_at` (CLASSIFIED), `hack_at`, `book_at` + `book` (title), `house_label` |
+| `base_gate` | military base entrance: stone sign, guard booth, waving flag, barracks, soldiers walking | `sign` (e.g. "FORT HOOD"), `mood` day/dusk, `open_at` (barrier lifts, jeep drives in), `halfstaff` |
+| `formation` | parade-ground infographic: n soldiers in dress uniform pop in, grouped with colored markers (no weapons drawn) | `n`, `count_at`, `groups` [[4,"LIVE ROUNDS","brick"],...] + `groups_at`, `heading` |
+| `memorial` | dusk memorial wall: candles light one by one, flag lowers to half-staff, mourners with heads bowed | `n` (candles), `light_at`, `lower_at` |
+| `livestream` | big screen with blinking LIVE badge + camera; figures from both parties object; CANCELED stamp | `label`, `outcry_at`, `cancel_at`, `stamp` |
+| `court_ladder` | three court buildings climbing as steps; a case folder hops up; a stamp lands on each level | `levels` ["FEDERAL JUDGE","APPEALS COURT","SUPREME COURT"], `stamps` [{text, at, color}] |
+| `statements` | split screen: official at a flag-flanked podium vs lawyer on courthouse steps, quote bubbles | `left`/`right` text, `left_at`/`right_at`, `left_head`/`right_head` |
 | `debate` | balance scale, supporter/critic figures, point cards (auto from `debate`) | — |
 | `closing` | sunrise hilltop, question, comment/subscribe buttons (auto from `closing`) | — |
 

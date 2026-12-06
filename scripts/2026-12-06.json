@@ -1,0 +1,161 @@
+{
+  "date": "2026-12-06",
+  "slug": "2026-12-06-fort-hood-gunman-military-execution",
+  "tag": "NATIONAL SECURITY",
+  "title": "The Military's First Execution Since 1961",
+  "subtitle": "How the Fort Hood case ended at a firing squad, and the debate it reopened",
+  "title_caption": "Daily Political Briefing  |  December 6, 2026",
+  "title_narration": "Welcome to today's political briefing. On Saturday, the United States Army executed former Army Major Nidal Hasan by firing squad at Fort Hood, Texas, the base where he killed thirteen people in two thousand nine. It was the first execution carried out by the American military since nineteen sixty one. Here is how the case got here, the legal fight that ended only minutes before, and how each side sees it.",
+  "title_shots": [
+    {"type": "base_gate", "mood": "dusk", "sign": "FORT HOOD", "at": 0, "title_until": 1.6},
+    {"type": "timeline", "at": 2, "nodes": [
+      {"year": "1945", "label": "Last military firing squad", "at": 2.2},
+      {"year": "1961", "label": "Last military execution", "at": 2.4},
+      {"year": "2026", "label": "Hasan executed", "at": 2.6}]}
+  ],
+  "thumb_line1": "FIRST SINCE",
+  "thumb_line2": "1961",
+  "thumb": {"unit": 1, "t": 9.0},
+  "slides": [
+    {
+      "title": "What Happened",
+      "bullets": [
+        "Hasan, 56, was pronounced dead at 1:17 p.m. local time Saturday",
+        "Minutes earlier, the Supreme Court refused to halt the execution",
+        "Firing squad: 14 volunteer soldiers (4 live rounds, 9 blanks, 1 officer)",
+        "55 survivors and victims' family members witnessed it, with two journalists"
+      ],
+      "caption": "Sources: CNBC, NBC News, The Hill, Al Jazeera",
+      "narration": "Hasan, who was fifty six, was pronounced dead at one seventeen in the afternoon local time, minutes after the Supreme Court refused his final request to stop the execution. The firing squad was made up of fourteen volunteer soldiers. Four fired live rounds, nine fired blanks, and one officer was in charge. Fifty five survivors and family members of victims watched, along with two journalists. It was the military's first execution by firing squad since nineteen forty five.",
+      "shots": [
+        {"type": "base_gate", "sign": "FORT HOOD", "at": 0, "open_at": 0.3},
+        {"type": "formation", "at": 1, "count_at": 1, "groups_at": 2, "n": 14,
+         "groups": [[4, "LIVE ROUNDS", "brick"], [9, "BLANKS", "grey2"], [1, "OFFICER", "ochre2"]]},
+        {"type": "memorial", "at": 3, "lower_at": 3, "light_at": 3.2, "n": 13}
+      ],
+      "facts": [
+        {"text": "Executed Saturday, Dec. 5", "sub": "Fort Hood, Texas  |  pronounced dead 1:17 p.m. CT", "at": 0, "delay": 1.0},
+        {"text": "55 survivors and relatives watched", "at": 3.2},
+        {"text": "First military firing squad since 1945", "at": 4.1}
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "The 2009 Attack",
+      "bullets": [
+        "Nov. 5, 2009: Hasan, an Army psychiatrist, opened fire at a Fort Hood processing center",
+        "13 killed and 32 wounded; police shot and paralyzed him",
+        "He said he acted to stop U.S. troops from killing Muslims in Afghanistan",
+        "A military jury convicted him and sentenced him to death in 2013"
+      ],
+      "caption": "Sources: NPR, CNBC, Al Jazeera, NBC News",
+      "narration": "On November fifth, two thousand nine, Hasan, then an Army psychiatrist, opened fire at a processing center at Fort Hood where soldiers were preparing to deploy. He killed thirteen people and wounded thirty two. Police shot him during the attack, leaving him paralyzed. At his trial, he said he had acted to stop American troops from killing Muslims in Afghanistan. In two thousand thirteen, a military jury convicted him and sentenced him to death.",
+      "shots": [
+        {"type": "memorial", "at": 0, "lower_at": 0.2, "light_at": 1, "n": 13},
+        {"type": "courtroom", "at": 3, "verdict": "DEATH", "verdict_head": "MILITARY JURY, 2013", "verdict_at": 4, "gavel_at": 4.1, "verdict_x": 1480}
+      ],
+      "facts": [
+        {"text": "13 killed, 32 wounded", "sub": "Fort Hood, Nov. 5, 2009", "at": 1},
+        {"text": "Sentenced to death in 2013", "sub": "Convicted by a military jury", "at": 4}
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "A Presidential Decision",
+      "bullets": [
+        "Military executions require the president's approval",
+        "In October, Trump approved a firing squad on Defense Secretary Hegseth's recommendation",
+        "Hegseth announced the execution would be livestreamed",
+        "After a bipartisan backlash, Trump dropped the livestream"
+      ],
+      "caption": "Sources: Al Jazeera, NPR, The Hill, NBC News, CNBC",
+      "narration": "Military executions are rare, and each one requires the president's approval. In October, President Trump approved Hasan's execution by firing squad, on the recommendation of Defense Secretary Pete Hegseth. Hegseth then announced that the execution would be livestreamed. That plan drew criticism from lawmakers in both parties. Days later, President Trump dropped the livestream, while keeping the firing squad.",
+      "shots": [
+        {"type": "signing", "at": 0},
+        {"type": "livestream", "at": 2, "label": "PLANNED BROADCAST", "outcry_at": 3, "cancel_at": 4.2}
+      ],
+      "facts": [
+        {"text": "Approved by President Trump in October", "sub": "On Defense Secretary Hegseth's recommendation", "at": 1},
+        {"text": "Livestream plan dropped after backlash", "at": 4.3}
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "A Last-Minute Legal Fight",
+      "bullets": [
+        "The execution was first set for Thursday, Dec. 3, then moved to Saturday",
+        "ACLU attorneys sought time to file a habeas corpus petition",
+        "A federal judge paused the execution; an appeals court reversed the pause",
+        "The Supreme Court refused to step in on Friday and again on Saturday"
+      ],
+      "caption": "Sources: The Hill, Al Jazeera, NBC News",
+      "narration": "The execution was first set for Thursday, December third, then moved to Saturday. In the meantime, Hasan's lawyers, including attorneys from the American Civil Liberties Union, asked the courts for time to file a habeas corpus petition, a challenge to the legality of his detention. A federal judge briefly paused the execution, but an appeals court reversed that pause. The Supreme Court turned down his requests on Friday, and again on Saturday, just minutes before he died.",
+      "shots": [
+        {"type": "courthouse", "at": 0, "days": 0, "calendar": ["MOVED TO", "DEC 5"], "calendar_at": 0.5},
+        {"type": "court_ladder", "at": 2, "stamps": [
+          {"text": "PAUSED", "at": 2.1, "color": "ochre2"},
+          {"text": "REVERSED", "at": 2.6, "color": "teal"},
+          {"text": "DENIED", "at": 3.2, "color": "brick"}]}
+      ],
+      "facts": [
+        {"text": "Lawyers sought a habeas corpus review", "at": 1},
+        {"text": "Supreme Court said no, twice", "sub": "Friday, and minutes before the execution Saturday", "at": 3.2}
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "Reactions",
+      "bullets": [
+        "Trump called the execution an \"Act of Justice\" for the 13 people Hasan killed",
+        "Hegseth, who did not attend, posted that morning: \"Justice\"",
+        "Hasan's attorney called it a \"barbaric and politicized spectacle\"",
+        "The Justice Department made firing squads an option for federal executions this year"
+      ],
+      "caption": "Sources: CNBC, NBC News, The Hill, Al Jazeera, NPR",
+      "narration": "Afterward, President Trump called the execution an act of justice for the thirteen people Hasan killed. Defense Secretary Hegseth, who did not attend, had posted that morning that it was justice. Hasan's attorney called it a barbaric and politicized spectacle. The case comes as the administration has embraced the death penalty more broadly. This year, the Justice Department added firing squads as an option for federal executions.",
+      "shots": [
+        {"type": "statements", "at": 0, "left": "AN ACT OF JUSTICE", "left_at": 0.15, "left_head": "PRESIDENT TRUMP",
+         "right": "A POLITICIZED SPECTACLE", "right_at": 2.1, "right_head": "HASAN'S ATTORNEY"},
+        {"type": "law_building", "at": 3, "doc_at": 3.6, "check_at": 4.3, "doc_title": "FEDERAL RULES"}
+      ],
+      "facts": [
+        {"text": "Firing squads added for federal executions", "sub": "Justice Department change made earlier this year", "at": 4.2}
+      ],
+      "facts_pos": "tl"
+    }
+  ],
+  "debate": {
+    "title": "Supporters vs Critics",
+    "left_head": "SUPPORTERS SAY",
+    "left": [
+      "Justice for 13 victims after 17 years",
+      "Terrorists face the harshest penalty",
+      "Families waited too long already"
+    ],
+    "right_head": "CRITICS SAY",
+    "right": [
+      "Final legal challenge was cut short",
+      "A politicized spectacle",
+      "Firing squads and broadcasts go too far"
+    ],
+    "caption": "Sources: CNBC, NBC News, The Hill, Al Jazeera, NPR",
+    "narration": "Supporters, including President Trump and Defense Secretary Hegseth, say the execution delivered long overdue justice for the thirteen people killed, and shows that terrorists who attack Americans will face the harshest punishment. Hegseth has argued that victims and survivors deserve justice without delays. Critics, including Hasan's lawyers and death penalty opponents, say he was denied time to bring a final legal challenge, call the process politicized, and object to the firing squad and the earlier plan to broadcast it.",
+    "left_at": 0,
+    "right_at": 2
+  },
+  "closing": {
+    "question": "Was Saturday's execution overdue justice, or did the process go too far?",
+    "caption": "Next: watch what happens to the military's other death row cases",
+    "narration": "Next, watch what happens to the other cases on military death row, which remain unresolved. So what do you think? Was Saturday's execution long overdue justice, or did the way it was carried out go too far? Let us know in the comments, and subscribe for a balanced political briefing every day.",
+    "question_at": 1
+  },
+  "sources": [
+    "CNBC - Former Army Maj. Nidal Hasan executed by firing squad at Fort Hood, where he killed 13 people (Dec. 5, 2026) https://www.cnbc.com/2026/12/05/nidal-hasan-executed-firing-squad-fort-hood.html",
+    "NBC News - Fort Hood gunman Nidal Hasan executed by firing squad at site of 2009 mass shooting (Dec. 5, 2026) https://www.nbcnews.com/politics/national-security/fort-hood-gunman-set-executed-firing-squad-site-2009-mass-shooting-rcna612830",
+    "The Hill - Fort Hood shooter Nidal Hasan executed by firing squad (Dec. 5, 2026) https://thehill.com/homenews/administration/6260650-nidal-hasan-executed-fort-hood/",
+    "The Hill - Fort Hood shooter's attorney calls execution a 'barbaric and politicized spectacle' (Dec. 5, 2026) https://thehill.com/homenews/administration/6261761-fort-hood-attorney-barbaric/",
+    "Al Jazeera - US Army executes Fort Hood gunman Nidal Hasan by firing squad (Dec. 5, 2026) https://www.aljazeera.com/news/2026/12/5/us-executes-fort-hood-gunman-nidal-hasan-by-firing-squad",
+    "NPR (via OPB) - Trump approved the military's 1st firing squad execution since WWII. Why now? (Oct. 8, 2026) https://www.opb.org/article/2026/10/08/trump-approves-firing-squad-execution-of-fort-hood-shooter/",
+    "ABC News - The military's other death row cases remain in limbo https://abc30.com/story/fort-hood-shooter-nidal-hasan-is-set-executed-militarys-other-death-row-cases-remain-limbo/20058842/"
+  ]
+}
