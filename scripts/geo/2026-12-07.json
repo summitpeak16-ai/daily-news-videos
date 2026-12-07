@@ -1,0 +1,255 @@
+{
+ "date": "2026-12-07",
+ "slug": "2026-12-07-geo",
+ "format": "explainer",
+ "brand": [
+  "DONBRER",
+  "GEOPOLITICS"
+ ],
+ "handle": "@DonBrerStudios",
+ "tagline": "ONE MAP. ONE STORY. EVERY DAY.",
+ "arcs": false,
+ "hook": [
+  "THE ISLAND WALL",
+  "IN CHINA'S WAY"
+ ],
+ "title": "The Island Wall Between China and the Pacific 🇨🇳🇯🇵",
+ "question": "Is Japan's island chain a shield, or a tripwire?",
+ "intro": "Last week, Japan scrambled jets as a Chinese bomber and two spy planes flew over the *East China Sea*. Here's the puzzle: to reach the open Pacific, China has to pass *Japan's islands*.",
+ "stories": [
+  {
+   "country": "CHINA · JAPAN",
+   "place": "RYUKYU ISLANDS",
+   "lat": 26.6,
+   "lon": 128.0,
+   "zoom": 2400,
+   "hl": [
+    [
+     "CHN",
+     "red"
+    ],
+    [
+     "JPN",
+     "blue"
+    ],
+    [
+     "TWN",
+     "blue"
+    ]
+   ],
+   "measure": [
+    {
+     "a": [
+      30.99,
+      130.66
+     ],
+     "b": [
+      24.47,
+      123.0
+     ],
+     "label": "≈650 MILES"
+    }
+   ],
+   "text": "Look at the map. This is *China*, and this is *Japan*. Between China's coast and the Pacific runs a chain of Japanese islands, the *Ryukyus*, about *650 miles* long."
+  },
+  {
+   "country": "EAST CHINA SEA",
+   "place": "EAST CHINA SEA",
+   "lat": 28.5,
+   "lon": 125.0,
+   "zoom": 4000,
+   "hl": [
+    [
+     "CHN",
+     "red"
+    ],
+    [
+     "JPN",
+     "blue"
+    ]
+   ],
+   "card": "China calls its air patrols a response to Japanese 'provocative acts'; Tokyo calls that 'unacceptable'",
+   "sources": "Reuters · Stars and Stripes",
+   "text": "Beijing called its patrols a response to Japanese *provocations*, without saying which ones. Tokyo called that claim *unacceptable*."
+  },
+  {
+   "country": "JAPAN",
+   "place": "MIYAKO STRAIT",
+   "lat": 25.95,
+   "lon": 126.25,
+   "zoom": 8000,
+   "hl": [
+    [
+     "JPN",
+     "blue"
+    ]
+   ],
+   "pins": [
+    [
+     26.21,
+     127.68,
+     "OKINAWA"
+    ]
+   ],
+   "measure": [
+    {
+     "a": [
+      26.08,
+      127.67
+     ],
+     "b": [
+      24.93,
+      125.47
+     ],
+     "label": "≈160 MILES"
+    }
+   ],
+   "text": "The widest gap in the chain is the *Miyako Strait*, about *160 miles* of international waters and airspace between Okinawa and Miyako. China's warships and planes use it to reach the *Pacific*."
+  },
+  {
+   "country": "JAPAN",
+   "place": "MIYAKO STRAIT",
+   "lat": 25.95,
+   "lon": 126.25,
+   "zoom": 6000,
+   "year": "2017",
+   "hl": [
+    [
+     "JPN",
+     "blue"
+    ],
+    [
+     "CHN",
+     "red"
+    ]
+   ],
+   "card": "Japan scrambled jets for 13 Chinese military aircraft; it said none violated its airspace",
+   "sources": "Japan Times · Kyodo",
+   "text": "In *2017*, Japan said *thirteen* Chinese military aircraft flew through this gap, the most foreign planes it had ever scrambled jets for at once."
+  },
+  {
+   "country": "JAPAN",
+   "place": "OKINAWA",
+   "lat": 26.5,
+   "lon": 127.95,
+   "zoom": 6000,
+   "year": "1945",
+   "hl": [
+    [
+     "JPN",
+     "blue"
+    ]
+   ],
+   "card": "82 days of fighting; one of the bloodiest battles of the Pacific war",
+   "sources": "Britannica · National WWII Museum",
+   "text": "These islands matter for a reason. In *1945*, America fought for *82 days* to take *Okinawa*, one of the bloodiest battles of the Pacific war. U.S. forces still have major bases here today."
+  },
+  {
+   "country": "JAPAN · TAIWAN",
+   "place": "YONAGUNI",
+   "lat": 24.47,
+   "lon": 123.0,
+   "zoom": 9000,
+   "hl": [
+    [
+     "JPN",
+     "blue"
+    ],
+    [
+     "TWN",
+     "blue"
+    ]
+   ],
+   "measure": [
+    {
+     "a": [
+      24.33,
+      122.95
+     ],
+     "b": [
+      24.33,
+      121.78
+     ],
+     "label": "≈70 MILES"
+    }
+   ],
+   "card": "Japan plans a surface-to-air missile unit on Yonaguni in fiscal 2030",
+   "sources": "Jiji · Al Jazeera",
+   "text": "Now look at the end of the chain. *Yonaguni* sits about *70 miles* from *Taiwan*. Japan put troops here in *2016*, and plans *air-defense missiles* by 2030."
+  },
+  {
+   "country": "JAPAN · TAIWAN",
+   "place": "YONAGUNI",
+   "lat": 24.47,
+   "lon": 123.0,
+   "zoom": 4000,
+   "hl": [
+    [
+     "JPN",
+     "blue"
+    ],
+    [
+     "TWN",
+     "blue"
+    ],
+    [
+     "CHN",
+     "red"
+    ]
+   ],
+   "pins": [
+    [
+     26.21,
+     127.68,
+     "NAHA"
+    ]
+   ],
+   "measure": [
+    {
+     "a": [
+      24.62,
+      123.35
+     ],
+     "b": [
+      26.19,
+      127.62
+     ],
+     "label": "≈320 MILES"
+    }
+   ],
+   "text": "But here's the strangest part. Yonaguni is about *four times* closer to Taiwan than to Okinawa's capital, *Naha*. For Japan, a war over Taiwan wouldn't be far away. It would be *next door*."
+  },
+  {
+   "country": "CHINA · JAPAN",
+   "place": "TOKYO",
+   "lat": 35.68,
+   "lon": 139.69,
+   "zoom": 2400,
+   "hl": [
+    [
+     "JPN",
+     "blue"
+    ],
+    [
+     "CHN",
+     "red"
+    ],
+    [
+     "TWN",
+     "blue"
+    ]
+   ],
+   "pins": [
+    [
+     39.9,
+     116.4,
+     "BEIJING"
+    ]
+   ],
+   "card": "Tokyo: China has 'expanded and intensified' military activity around Japan; Beijing tells Japan to 'reflect deeply'",
+   "sources": "AFP · Reuters",
+   "text": "That's why Beijing was furious last year, when Prime Minister *Sanae Takaichi* suggested Japan could respond if China attacked Taiwan. Now Tokyo says China has *expanded and intensified* its military activity around Japan."
+  }
+ ],
+ "outro": "So, is Japan's island chain a *shield*, or a *tripwire*? Tell me in the comments, and follow for more maps like this."
+}
