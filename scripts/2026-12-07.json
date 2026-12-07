@@ -1,0 +1,321 @@
+{
+  "date": "2026-12-07",
+  "slug": "2026-12-07-schumer-will-not-seek-reelection-2028",
+  "tag": "POLITICS",
+  "title": "Schumer Won't Run Again in 2028",
+  "subtitle": "Why the Senate Democratic leader is stepping aside, and the two races it sets up",
+  "title_caption": "Daily Political Briefing  |  December 7, 2026",
+  "title_narration": "Welcome to today's political briefing. On Sunday, Senator Chuck Schumer of New York, who has led Senate Democrats since twenty seventeen, announced that he will not run for reelection in twenty twenty eight. The news came less than a week after his colleagues voted to keep him as their leader. Here is what he said, why it matters, and the two races it sets up.",
+  "title_shots": [
+    {
+      "type": "capitol",
+      "mood": "dusk",
+      "at": 0
+    },
+    {
+      "type": "torch_pass",
+      "at": 1,
+      "pass_at": 1.3
+    }
+  ],
+  "thumb_line1": "SCHUMER",
+  "thumb_line2": "WON'T RUN AGAIN",
+  "thumb_icon": "gavel",
+  "thumb": {
+    "unit": 1,
+    "t": 5.0
+  },
+  "slides": [
+    {
+      "title": "What Happened",
+      "bullets": [
+        "Schumer announced Sunday, Dec. 6, he will not seek reelection in 2028",
+        "He told The New York Times it is \"time to pass the torch\"",
+        "Made it official in a speech at the World Trade Center in Manhattan",
+        "Schumer, 76, will serve his final two years as Senate majority leader"
+      ],
+      "caption": "Sources: AP, CBS News, NBC News, The Hill, CNBC",
+      "narration": "Schumer first broke the news to The New York Times, telling the paper it is, quote, time to pass the torch. He then made it official in a speech at the World Trade Center in Manhattan. Schumer is seventy six years old, and he is serving his fifth term in the Senate. He will spend his final two years in office as Senate majority leader, after Democrats won control of the chamber in November.",
+      "shots": [
+        {
+          "type": "torch_pass",
+          "at": 0,
+          "pass_at": 0.4
+        },
+        {
+          "type": "announcement",
+          "at": 1,
+          "flash_at": 1.1
+        },
+        {
+          "type": "capitol",
+          "mood": "day",
+          "at": 3
+        }
+      ],
+      "facts": [
+        {
+          "text": "Announced Sunday, Dec. 6",
+          "sub": "Will not seek reelection in 2028",
+          "at": 0,
+          "delay": 1.0
+        },
+        {
+          "text": "“It’s time to pass the torch”",
+          "sub": "Schumer to The New York Times",
+          "at": 0.5
+        }
+      ]
+    },
+    {
+      "title": "Five Decades in Office",
+      "bullets": [
+        "Elected to the House from Brooklyn in 1980, at age 29",
+        "Won his Senate seat in 1998 by defeating Republican Sen. Alfonse D'Amato",
+        "Has led Senate Democrats since 2017",
+        "Helped pass major climate and health care legislation in the Biden years"
+      ],
+      "caption": "Sources: AP, CBS News, The Hill, CNBC",
+      "narration": "Schumer's career in elected office spans about five decades. He won a seat in Congress from Brooklyn in nineteen eighty, at age twenty nine. In nineteen ninety eight, he defeated Republican Senator Alfonse D'Amato to move up to the Senate. He became the leader of Senate Democrats in twenty seventeen. And when his party controlled Washington under President Biden, he helped pass major climate and health care legislation.",
+      "shots": [
+        {
+          "type": "timeline",
+          "at": 0,
+          "nodes": [
+            {
+              "year": "1980",
+              "label": "Elected to the House",
+              "at": 1
+            },
+            {
+              "year": "1998",
+              "label": "Wins a Senate seat",
+              "at": 2
+            },
+            {
+              "year": "2017",
+              "label": "Senate Democratic leader",
+              "at": 3
+            },
+            {
+              "year": "2028",
+              "label": "Will not run again",
+              "at": 3.6
+            }
+          ]
+        },
+        {
+          "type": "law_building",
+          "at": 4,
+          "doc_at": 4.2,
+          "check_at": 4.6,
+          "doc_title": "NEW LAWS"
+        }
+      ],
+      "facts_pos": "bl",
+      "facts": []
+    },
+    {
+      "title": "After a Leadership Fight",
+      "bullets": [
+        "Sen. Chris Van Hollen challenged Schumer for leader",
+        "Progressives pushed for a new generation of leadership",
+        "Democratic senators kept Schumer 38-12 in a secret ballot",
+        "Schumer said he gave no assurances and left \"on my own terms\""
+      ],
+      "caption": "Sources: CBS News, NBC News, The Hill, AP",
+      "narration": "The announcement came after a rare challenge. Senator Chris Van Hollen of Maryland ran against Schumer for leader, as progressives pushed for a new generation. In a secret ballot last Tuesday, Democratic senators kept Schumer, thirty eight to twelve. Schumer had said he gave no assurances that he would step aside. On Sunday, he said he wanted to make this decision, quote, on my own terms.",
+      "shots": [
+        {
+          "type": "capitol",
+          "mood": "dusk",
+          "at": 0
+        },
+        {
+          "type": "secret_ballot",
+          "at": 1,
+          "tally_at": 2.1,
+          "counts": [
+            38,
+            12
+          ],
+          "labels": [
+            "SCHUMER",
+            "VAN HOLLEN"
+          ]
+        },
+        {
+          "type": "announcement",
+          "at": 3.5,
+          "flash_at": 3.5,
+          "quote": "“On my own terms”",
+          "quote_at": 4
+        }
+      ],
+      "facts": [
+        {
+          "text": "Kept as leader, 38 to 12",
+          "sub": "Secret ballot of Senate Democrats, Dec. 1",
+          "at": 2.2
+        }
+      ]
+    },
+    {
+      "title": "Why Now",
+      "bullets": [
+        "Wants to experience life after the Senate, as his brother and friends have",
+        "Put retirement aside after Trump won in 2024, calling him an existential threat",
+        "Says questions about his future could not distract from the work ahead",
+        "Wants to help prepare the next generation of Democratic leaders"
+      ],
+      "caption": "Sources: The Hill, NBC News, CBS News, AP",
+      "narration": "Schumer gave three reasons. First, he said he wants to experience life after the Senate, after watching his brother and close friends enjoy retirement. Second, he said he had set the idea of retiring aside after President Trump won in twenty twenty four, describing an existential threat that had to be confronted. Third, he said questions about his future could not be allowed to distract from the work ahead.",
+      "shots": [
+        {
+          "type": "three_reasons",
+          "at": 0,
+          "cards": [
+            {
+              "label": "LIFE AFTER THE SENATE",
+              "icon": "family",
+              "at": 1
+            },
+            {
+              "label": "WHY HE WAITED",
+              "icon": "clock",
+              "at": 2
+            },
+            {
+              "label": "NO DISTRACTIONS",
+              "icon": "torch",
+              "at": 3
+            }
+          ]
+        }
+      ],
+      "facts": []
+    },
+    {
+      "title": "His Final Two Years",
+      "bullets": [
+        "Democrats gained nine Senate seats in November, for 56 in all",
+        "Priorities: rewriting the tax code and investigating corruption",
+        "Goal: a Democratic trifecta in 2029",
+        "No longer facing reelection, he can focus on the agenda"
+      ],
+      "caption": "Sources: AP, CBS News, CNBC, The Hill",
+      "narration": "Schumer will lead a much bigger majority. In November's midterms, Democrats picked up nine Senate seats, for fifty six in all. He will lead it through the final two years of President Trump's term. Schumer said Democrats will work to rewrite the tax code and to root out what he called corruption and cronyism. His stated goal is a Democratic trifecta in twenty twenty nine, meaning the White House, the Senate and the House.",
+      "shots": [
+        {
+          "type": "senate_majority",
+          "at": 0,
+          "base": 47,
+          "gain": 9,
+          "flip_at": 1.1,
+          "label": "DEMOCRATIC SEATS"
+        },
+        {
+          "type": "law_building",
+          "at": 3,
+          "doc_at": 3.2,
+          "check_at": 3.7,
+          "doc_title": "TAX CODE"
+        },
+        {
+          "type": "capitol",
+          "mood": "day",
+          "at": 4,
+          "calendar": [
+            "GOAL",
+            "2029"
+          ],
+          "calendar_at": 4.3
+        }
+      ],
+      "facts_pos": "tl",
+      "facts": [
+        {
+          "text": "Democrats: 56 Senate seats",
+          "sub": "Up nine seats in the November midterms",
+          "at": 1.5
+        },
+        {
+          "text": "Goal: a trifecta in 2029",
+          "sub": "White House, Senate and House",
+          "at": 4.4
+        }
+      ]
+    },
+    {
+      "title": "Two Races to Watch",
+      "bullets": [
+        "A rare open Senate seat in New York in 2028",
+        "Rep. Alexandria Ocasio-Cortez praised Schumer but has not said if she will run",
+        "Sen. Brian Schatz, the new No. 2 Democrat, seen as an early front-runner for leader",
+        "Others, including Van Hollen, could also seek the top job"
+      ],
+      "caption": "Sources: AP, The Hill, NBC News, CBS News, CNBC",
+      "narration": "The decision sets up two contests. The first is for his Senate seat, a rare opening in New York. Speculation has centered on Representative Alexandria Ocasio-Cortez, who praised Schumer on Sunday but has not said whether she will run. She is also seen as a possible candidate for president. The second race is for the next Democratic leader. An early front-runner is Senator Brian Schatz of Hawaii, just elected the party's number two, though others, including Van Hollen, could run.",
+      "shots": [
+        {
+          "type": "open_seat",
+          "at": 0,
+          "label": "NEW YORK SEAT",
+          "queue_at": 1.2,
+          "n": 5
+        },
+        {
+          "type": "open_seat",
+          "at": 4,
+          "label": "DEMOCRATIC LEADER",
+          "queue_at": 5,
+          "n": 3
+        }
+      ],
+      "facts_pos": "tl",
+      "facts": [
+        {
+          "text": "Open seat: New York, 2028",
+          "at": 1
+        },
+        {
+          "text": "Next leader: race reopens",
+          "sub": "Sen. Brian Schatz seen as an early front-runner",
+          "at": 5
+        }
+      ]
+    }
+  ],
+  "debate": {
+    "title": "Bigger Questions",
+    "left_head": "HIS ALLIES SAY",
+    "left": [
+      "He led the push for a 56-seat majority",
+      "His experience can guide a successor",
+      "Free of reelection, he can focus"
+    ],
+    "right_head": "ADVOCATES OF CHANGE SAY",
+    "right": [
+      "Voters want a new generation now",
+      "Twelve senators backed a challenger",
+      "Faulted his 2025 shutdown vote"
+    ],
+    "left_at": 0,
+    "right_at": 2,
+    "caption": "Sources: AP, CBS News, The Hill, NBC News, CNBC",
+    "narration": "Schumer's allies argue he earned this exit on his own terms. They credit him with leading the campaign that built the new majority, and Schumer says his experience will help prepare the next leader, while freedom from reelection lets him focus on the agenda. Those pushing for change see it differently. Van Hollen argued that voters wanted new leadership, and twelve senators backed his challenge. Progressive groups had also criticized Schumer for his twenty twenty five vote that let Republicans avoid a government shutdown."
+  },
+  "closing": {
+    "question": "Should longtime leaders step aside sooner, or does experience matter more?",
+    "caption": "Next: watch who enters the New York Senate race and the next leadership contest",
+    "narration": "Next, watch whether Ocasio-Cortez enters the Senate race, and who lines up to lead Senate Democrats after Schumer. So what do you think? Should longtime leaders step aside sooner for a new generation, or does experience matter more? Let us know in the comments, and subscribe for a balanced political briefing every day.",
+    "question_at": 1
+  },
+  "sources": [
+    "AP (via The Washington Post) - Senate Democratic leader Chuck Schumer won't run in 2028, ending a career that's shaped his party (Dec. 6, 2026) - https://www.washingtonpost.com/politics/2026/12/06/schumer-retires-senate/bda597e4-f163-11f1-86fa-1c77a3d526b5_story.html",
+    "CBS News - Sen. Chuck Schumer announces he will not run for reelection in 2028 (Dec. 6, 2026) - https://www.cbsnews.com/news/chuck-schumer-retiring-2028-senate-democrats/",
+    "NBC News - Sen. Chuck Schumer says he will not seek re-election in 2028 (Dec. 6, 2026) - https://www.nbcnews.com/politics/politics-news/chuck-schumer-not-seek-re-election-2028-rcna613058",
+    "The Hill - Schumer to retire in 2028: 'It's time to pass the torch' (Dec. 6, 2026) - https://thehill.com/homenews/senate/6261878-chuck-schumer-announces-retirement/",
+    "CNBC - Senate Democratic leader Chuck Schumer won't seek reelection in 2028, ending long run on his own terms (Dec. 6, 2026) - https://www.cnbc.com/2026/12/06/schumer-2028-senate-ocasio-cortez-congress.html"
+  ]
+}

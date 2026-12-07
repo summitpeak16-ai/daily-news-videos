@@ -1319,6 +1319,278 @@ def statements_shot(ctx, S):
     if "right" in S.p: bubble(ctx, 1440, 300, S.p["right"], back(prog(S.lt, ra_, 0.5)), tail=1, size=40)
 
 
+# =============================== LEADERSHIP / ELECTIONS (Dec 7, 2026) ===============================
+def torch(ctx, x, y, s, t, glow=1.0):
+    """Hand-held torch; (x, y) = the hand."""
+    line(ctx, x, y + 40 * s, x + 6 * s, y - 70 * s, P["wood"], 12 * s)
+    poly(ctx, [(x - 16 * s, y - 70 * s), (x + 28 * s, y - 70 * s), (x + 18 * s, y - 100 * s), (x - 6 * s, y - 100 * s)], P["ochre2"])
+    fx, fy = x + 6 * s, y - 104 * s
+    circle(ctx, fx, fy - 30 * s, 90 * s, P["gold"], 0.12 * glow); circle(ctx, fx, fy - 30 * s, 55 * s, P["gold"], 0.16 * glow)
+    for k, (c, r) in enumerate(((P["brick"], 1.0), (P["ochre"], 0.7), (P["white"], 0.38))):
+        fl = math.sin(t * 13 + k) * 6 * s; fl2 = math.sin(t * 9 + k * 2) * 8 * s
+        poly(ctx, [(fx - 24 * s * r, fy), (fx - 18 * s * r + fl, fy - 40 * s * r), (fx + fl2, fy - 90 * s * r),
+                   (fx + 16 * s * r - fl, fy - 44 * s * r), (fx + 24 * s * r, fy)], c)
+
+
+def torch_pass_shot(ctx, S):
+    """Warm stage at sunset: a grey-haired leader holds a torch; at p['pass_at'] it travels to a younger figure at the head of a line
+    of new leaders. Optional small banners p['label_l'] / p['label_r']. Embers drift upward."""
+    sky(ctx, P["dusk2"], P["dusk"])
+    pa = S.bt(S.p.get("pass_at", 0.5))
+    def bg():
+        sun(ctx, 960, 720, 150, glow=0.5)
+        hills(ctx, 820, 40, shade(P["hill"], 0.95), 12, 0.7)
+        for k in range(9):
+            x = 120 + k * 220; h = 120 + (k * 67) % 160
+            frect(ctx, x, 820 - h, 120, h, shade(P["navy2"], 1.15), 0.35)
+    layer(ctx, S, 0.3, bg)
+    rng = random.Random(4)
+    def m():
+        frect(ctx, -300, 860, W + 600, 400, P["wood"]); frect(ctx, -300, 860, W + 600, 16, P["wood2"])
+        for k in range(-6, 30): line(ctx, k * 110, 876, k * 110 - 160, H + 40, P["wood2"], 3)
+        u = ss(prog(S.lt, pa, 1.6))
+        # line of younger figures on the right
+        for j, x in enumerate([1720, 1580, 1440]):
+            person(ctx, x, 1000 - j * 4, 0.95, suit=[P["teal"], P["brick2"], P["ochre2"]][j], t=S.t, seed=40 + j, facing=-1,
+                   hairstyle=[1, 0, 0][j], skirt=(j == 0), hair=HAIR[[3, 0, 1][j]], tie=None if j == 0 else P["white"])
+        # elder (left) and receiver (right)
+        reach = 1.35 + 0.35 * ss(prog(S.lt, pa - 0.5, 0.6))
+        _, hl = person(ctx, 640, 1010, 1.15, suit=P["navy"], t=S.t, seed=3, facing=1, hair=HAIR[2], hairstyle=2, tie=P["brick"],
+                       ra=(reach if u < 0.98 else 0.25, -0.35 if u < 0.98 else 0.2))
+        recv = 1.1 + 0.6 * ss(prog(S.lt, pa, 0.8))
+        _, hr = person(ctx, 1260, 1010, 1.1, suit=P["teal2"], t=S.t, seed=11, facing=-1, hair=HAIR[0], tie=P["ochre"],
+                       ra=(recv if u > 0.02 else 0.2, -0.35 if u > 0.02 else 0.2))
+        tx, ty = lerp(hl[0], hr[0], u), lerp(hl[1], hr[1], u) - 60 * math.sin(math.pi * u)
+        torch(ctx, tx, ty, 1.0, S.t, glow=1.0 + 0.4 * math.sin(math.pi * u))
+        for k in range(14):  # embers
+            ph = (S.t * 0.35 + k / 14) % 1
+            ex = tx + rng.uniform(-60, 60) + math.sin(S.t * 2 + k) * 20
+            circle(ctx, ex, ty - 140 - ph * 300, 4 * (1 - ph), P["gold"], 0.8 * (1 - ph))
+    layer(ctx, S, 1.0, m, push=0.05)
+    for x, lab, at in ((640, S.p.get("label_l"), 0.2), (1450, S.p.get("label_r"), pa)):
+        if lab:
+            k = ss(prog(S.lt, at, 0.5)); w = text_w(ctx, lab, 32) + 44
+            frect(ctx, x - w / 2, 560, w, 50, P["ink"], 0.85 * k, r=25); text(ctx, lab, x, 596, 32, P["white"], align="center", a=k)
+
+
+def skyline(ctx, base, c, tall_x=None, seed=5):
+    rng = random.Random(seed)
+    x = -200
+    while x < W + 200:
+        w = rng.uniform(70, 150); h = rng.uniform(160, 380)
+        frect(ctx, x, base - h, w, h, c)
+        for r in range(int(h // 46)):
+            for q in range(int(w // 34)):
+                if rng.random() < 0.45: frect(ctx, x + 12 + q * 34, base - h + 18 + r * 46, 14, 20, P["gold"], 0.35)
+        x += w + rng.uniform(6, 30)
+    if tall_x is not None:  # one generic tall glass tower with a thin spire
+        poly(ctx, [(tall_x - 80, base), (tall_x - 60, base - 640), (tall_x + 60, base - 640), (tall_x + 80, base)], shade(c, 1.25))
+        poly(ctx, [(tall_x, base), (tall_x - 60, base - 640), (tall_x + 60, base - 640)], shade(c, 1.1))
+        line(ctx, tall_x, base - 640, tall_x, base - 820, shade(c, 1.2), 6)
+
+
+def announcement_shot(ctx, S):
+    """Outdoor announcement: city skyline with a generic tall tower, a stage with a plain podium (no seal), a grey-haired speaker
+    gesturing, family standing behind, press cameras flashing in the foreground from p['flash_at']. Optional bubble p['quote'] at p['quote_at']."""
+    sky(ctx, P["sky"], P["sky2"])
+    fa = S.bt(S.p.get("flash_at", 0.3))
+    layer(ctx, S, 0.15, lambda: (sun(ctx, 1600, 230, 60, glow=0.3), drift_clouds(ctx, S, 160, 3, 8, 0.7)))
+    layer(ctx, S, 0.35, lambda: skyline(ctx, 760, shade(P["navy2"], 1.35), tall_x=1450))
+    def m():
+        frect(ctx, -300, 740, W + 600, 600, P["stone"])
+        frect(ctx, 420, 700, 1080, 90, P["navy"], r=6); frect(ctx, 420, 700, 1080, 14, P["gold"])
+        # family behind the speaker
+        fam = [(620, P["brick2"], True, 1, 0.95), (760, P["ochre2"], False, 0, 0.8), (1180, P["teal"], True, 1, 0.9),
+               (1310, P["grey2"], False, 0, 0.95), (1420, P["sage2"], True, 1, 0.62)]
+        for j, (x, su, sk, hs, sc) in enumerate(fam):
+            clap = math.sin(S.t * 7 + j) * 0.2 if S.lt > fa + 1 else 0
+            person(ctx, x, 720, sc, suit=su, t=S.t, seed=70 + j, facing=1 if x < 960 else -1, skirt=sk, hairstyle=hs,
+                   ra=(0.55 + clap, 1.7), la=(0.1, 0.15))
+        talk = S.lt > 0.3
+        person(ctx, 960, 735, 1.15, suit=P["navy"], t=S.t, seed=3, hair=HAIR[2], hairstyle=2, tie=P["brick"],
+               ra=((1.0 + 0.3 * math.sin(S.t * 4)) if talk else 0.3, 0.6), la=(0.25, 0.4))
+        frect(ctx, 870, 560, 180, 180, P["wood"], r=8); frect(ctx, 850, 545, 220, 28, P["wood2"], r=8)
+        for dx in (-20, 20): line(ctx, 960 + dx, 545, 960 + dx * 1.4, 480, P["grey2"], 4); circle(ctx, 960 + dx * 1.4, 476, 8, P["ink"])
+        # press row with cameras
+        for j, x in enumerate([140, 420, 1520, 1800]):
+            fc = 1 if x < 960 else -1
+            person(ctx, x, 1150, 1.15, suit=[P["grey2"], P["ochre2"], P["teal2"], P["brick2"]][j], t=S.t, seed=120 + j, facing=fc,
+                   ra=(2.2, -0.9), la=(2.0, -0.7), hairstyle=j % 2)
+            cx_, cy_ = x + 70 * fc, 870
+            frect(ctx, cx_ - 50, cy_ - 34, 100, 68, P["ink"], r=10); circle(ctx, cx_ + 30 * fc, cy_, 22, P["grey2"])
+            if S.lt > fa and ((S.t * 1.7 + j * 0.37) % 1.3) < 0.12:
+                circle(ctx, cx_ - 20 * fc, cy_ - 40, 70, P["white"], 0.7); circle(ctx, cx_ - 20 * fc, cy_ - 40, 26, P["white"])
+    layer(ctx, S, 1.0, m, push=0.06)
+    if "quote" in S.p: bubble(ctx, 960, 300, S.p["quote"], back(prog(S.lt, S.bt(S.p.get("quote_at", 0.5)), 0.5)), tail=1, size=46)
+
+
+def secret_ballot_shot(ctx, S):
+    """Closed-door secret ballot: lawmakers drop folded slips into a ballot box; at p['tally_at'] a paper tally board counts up
+    p['counts'] [a, b] under p['labels'] ["A", "B"] (first column wins, teal)."""
+    layer(ctx, S, 0.3, lambda: hall_bg(ctx, S))
+    ta = S.bt(S.p.get("tally_at", 1)); counts = S.p.get("counts", [38, 12]); labels = S.p.get("labels", ["A", "B"])
+    def m():
+        frect(ctx, 260, 760, 760, 26, P["wood"], r=6); frect(ctx, 290, 786, 700, 200, P["wood2"])
+        # ballot box
+        frect(ctx, 520, 600, 240, 170, P["stone"], r=10); frect(ctx, 520, 600, 240, 22, shade(P["stone"], 0.85), r=10)
+        frect(ctx, 590, 606, 100, 10, P["ink"], r=5); text(ctx, "BALLOTS", 640, 710, 34, P["grey2"], align="center")
+        # line of lawmakers taking turns
+        for j in range(5):
+            x = 330 - j * 130
+            ph = (S.t * 0.5 + j * 0.2) % 1
+            at_box = j == 0
+            person(ctx, x + (150 if at_box else 0), 1000, 1.0, suit=[P["navy"], P["grey2"], P["brick2"], P["teal"], P["ochre2"]][j], t=S.t,
+                   seed=30 + j, facing=1, tie=P["white"] if j % 2 else P["gold"], skirt=(j == 2), hairstyle=1 if j == 2 else j % 3 // 2 * 2,
+                   ra=((2.2 - 0.5 * math.sin(ph * math.pi)) if at_box else 0.15, 0.2))
+        for k in range(4):  # slips falling into the slot
+            ph = (S.t * 0.8 + k * 0.25) % 1
+            y = lerp(470, 612, ss(ph))
+            ctx.save(); ctx.translate(620 + 20 * math.sin(ph * 6 + k), y); ctx.rotate(0.3 * math.sin(ph * 9 + k))
+            frect(ctx, -26, -14, 52, 28, P["white"], 1 - ph * 0.6, r=3); line(ctx, -14, 0, 14, 0, P["grey"], 2, a=1 - ph * 0.6)
+            ctx.restore()
+        # tally board
+        k = back(prog(S.lt, ta - 0.4, 0.6))
+        if k > 0:
+            ctx.save(); ctx.translate(1440, 560); ctx.scale(k, k); ctx.rotate(0.015)
+            frect(ctx, -330 + 10, -330 + 12, 660, 640, P["shadow"], 0.2, r=10); frect(ctx, -330, -330, 660, 640, P["paper"], r=10)
+            frect(ctx, -60, -350, 120, 34, P["ochre"], 0.6)
+            text(ctx, "SECRET BALLOT", 0, -250, 40, P["ink"], align="center")
+            f = ss(prog(S.lt, ta, 2.2))
+            for i, (lab, n, c) in enumerate(zip(labels, counts, (P["teal"], P["brick"]))):
+                cx = -150 + i * 300
+                v = int(round(n * f))
+                bh = 330 * v / max(counts)
+                frect(ctx, cx - 70, 200 - bh, 140, bh, c, r=6)
+                text(ctx, str(v), cx, 190 - bh - 16, 86, c, align="center")
+                lsz = 32
+                while text_w(ctx, lab, lsz) > 270 and lsz > 18: lsz -= 1
+                text(ctx, lab, cx, 262, lsz, P["ink"], align="center")
+            line(ctx, -280, 205, 280, 205, P["ink"], 4)
+            ctx.restore()
+    layer(ctx, S, 1.0, m, push=0.05)
+
+
+def senate_majority_shot(ctx, S):
+    """100-seat chamber arc: p['base'] seats fill first, then p['gain'] seats flip one by one (gold flash) at p['flip_at'];
+    big counter + '+gain' badge and label p['label']."""
+    frect(ctx, -300, -300, W + 600, H + 600, P["paper"])
+    base = S.p.get("base", 47); gain = S.p.get("gain", 9); fa = S.bt(S.p.get("flip_at", 1)); lab = S.p.get("label", "SEATS")
+    def m():
+        for y in range(0, H, 60): line(ctx, -300, y, W + 300, y, P["cream"], 18)
+        cx, cy = 960, 760
+        Rs = [250 + q * 62 for q in range(5)]
+        cnt = [int(round(100 * R / sum(Rs))) for R in Rs]; cnt[-1] += 100 - sum(cnt)
+        seats = []
+        for R, n in zip(Rs, cnt):
+            for i in range(n): seats.append((math.pi * (1 - i / max(1, n - 1)), R))
+        seats.sort(key=lambda a: -a[0])
+        fb = ss(prog(S.lt, 0.3, 1.6)); nb = int(round(base * fb))
+        shown = nb
+        for i, (a, R) in enumerate(seats):
+            x, y = cx + math.cos(a) * R, cy - math.sin(a) * R
+            c, r = P["stone"], 21
+            if i < nb: c = P["navy2"]
+            elif base <= i < base + gain:
+                t0 = fa + (i - base) * 0.22
+                kk = prog(S.lt, t0, 0.5)
+                if kk > 0:
+                    shown += 1
+                    c = P["gold"] if kk < 1 else P["navy2"]; r = 21 * (1 + 0.5 * math.sin(math.pi * kk))
+                    if kk < 1: circle(ctx, x, y, 40 * kk, P["gold"], 0.35 * (1 - kk))
+            circle(ctx, x, y, r, c)
+        text(ctx, str(shown), cx, cy - 40, 150, P["navy2"], family="Gelasio", align="center")
+        text(ctx, lab, cx, cy + 60, 42, P["grey2"], align="center")
+        k = back(prog(S.lt, fa + gain * 0.22, 0.5))
+        if k > 0:
+            ctx.save(); ctx.translate(cx + 520, cy - 420); ctx.scale(k, k); ctx.rotate(0.08)
+            circle(ctx, 0, 0, 92, P["gold"]); text(ctx, f"+{gain}", 0, 26, 78, P["ink"], align="center"); ctx.restore()
+    layer(ctx, S, 1.0, m, push=0.05)
+
+
+def _icon(ctx, kind, x, y, s, t):
+    if kind == "family":
+        for dx, sc, c in ((-46, 0.8, P["teal"]), (46, 0.8, P["brick"]), (0, 1.0, P["navy"])):
+            circle(ctx, x + dx * s, y - 22 * s * sc, 20 * s * sc, SKIN[1 if dx else 0]); rrect(ctx, x + dx * s - 24 * s * sc, y, 48 * s * sc, 50 * s * sc, 16 * s * sc); col(ctx, c); ctx.fill()
+    elif kind == "clock": clock(ctx, x, y + 10 * s, 52 * s, t, 0.6)
+    elif kind == "torch": torch(ctx, x - 6 * s, y + 70 * s, 0.6 * s, t, 0.6)
+    elif kind == "flag": flag(ctx, x - 40 * s, y - 50 * s, 0.35 * s, t, 120 * s)
+    elif kind == "?": text(ctx, "?", x, y + 40 * s, 120 * s, P["brick"], align="center", family="Gelasio")
+
+
+def three_reasons_shot(ctx, S):
+    """Three paper cards pinned to a board, each popping in at its beat with an icon (family, clock, torch, flag, ?) and a label.
+    p['cards'] [{"label": "LIFE AFTER THE SENATE", "icon": "family", "at": 1}, ...]. The newest card is highlighted."""
+    frect(ctx, -300, -300, W + 600, H + 600, P["wood"])
+    layer(ctx, S, 0.3, lambda: [line(ctx, -300, y, W + 300, y + 30, P["wood2"], 3) for y in range(-100, H + 100, 64)])
+    cards = S.p.get("cards", [])
+    xs = [400, 960, 1520]
+    def m():
+        frect(ctx, 120, 170, 1680, 760, hx("c9a77c"), r=14); frect(ctx, 120, 170, 1680, 760, P["shadow"], 0.08, r=14)
+        latest = -1
+        for i, cd in enumerate(cards[:3]):
+            if S.lt >= S.bt(cd.get("at", i)): latest = i
+        for i, cd in enumerate(cards[:3]):
+            k = back(prog(S.lt, S.bt(cd.get("at", i)), 0.55))
+            if k <= 0: continue
+            x = xs[i]; y = 560 + (-14 if i == latest else 0) * ss(prog(S.lt, S.bt(cd.get("at", i)), 0.6))
+            ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.rotate([-0.03, 0.02, -0.015][i])
+            frect(ctx, -230 + 10, -280 + 14, 460, 560, P["shadow"], 0.22, r=8)
+            frect(ctx, -230, -280, 460, 560, P["paper"], r=8)
+            frect(ctx, -230, -280, 460, 16, [P["teal"], P["brick"], P["ochre2"]][i], r=4)
+            circle(ctx, 0, -250, 16, P["brick2"])
+            text(ctx, str(i + 1), -180, -200, 58, P["grey"], family="Gelasio")
+            _icon(ctx, cd.get("icon", "?"), 0, -90, 1.4, S.t)
+            ls = wrap(ctx, cd.get("label", ""), 40, 380)
+            for j, ln in enumerate(ls): text(ctx, ln, 0, 120 + j * 50, 40, P["ink"], align="center")
+            ctx.restore()
+    layer(ctx, S, 1.0, m, push=0.05)
+
+
+def open_seat_shot(ctx, S):
+    """An empty chamber desk and chair under a spotlight with a nameplate p['label'] (e.g. "NEW YORK SEAT"); a pulsing '?' above it.
+    From p['queue_at'] generic hopefuls walk in from both sides and line up, each with a small '?' bubble. p['n'] hopefuls (default 5)."""
+    frect(ctx, -300, -300, W + 600, H + 600, P["navy2"])
+    qa = S.bt(S.p.get("queue_at", 0.5)); n = S.p.get("n", 5)
+    def bg():
+        for r in range(3):  # tiers of desks receding
+            y = 520 + r * 90
+            for k in range(-1, 12):
+                desk(ctx, 80 + k * 190 + (r % 2) * 95, y, 150, 0.45)
+            frect(ctx, -300, y, W + 600, 10, shade(P["navy2"], 0.8))
+        for k in range(8): frect(ctx, 60 + k * 260, 0, 60, 360, shade(P["navy2"], 1.12))
+    layer(ctx, S, 0.35, bg)
+    def m():
+        frect(ctx, -300, 800, W + 600, 500, shade(P["navy"], 0.9))
+        poly(ctx, [(880, -50), (1040, -50), (1250, 980), (670, 980)], P["gold"], 0.13)
+        # chair + desk
+        frect(ctx, 900, 560, 120, 160, P["brick2"], r=24); frect(ctx, 890, 700, 140, 50, P["brick"], r=10)
+        line(ctx, 910, 750, 900, 840, P["ink"], 8); line(ctx, 1010, 750, 1020, 840, P["ink"], 8)
+        desk(ctx, 960, 930, 360, 1.0)
+        lab = S.p.get("label", "OPEN SEAT")
+        w = max(220, text_w(ctx, lab, 30) + 50)
+        frect(ctx, 960 - w / 2, 760, w, 48, P["gold"], r=6); text(ctx, lab, 960, 795, 30, P["ink"], align="center")
+        pulse = 1 + 0.08 * math.sin(S.t * 4)
+        ctx.save(); ctx.translate(960, 440); ctx.scale(pulse, pulse)
+        circle(ctx, 0, 0, 70, P["white"], 0.9); text(ctx, "?", 0, 40, 110, P["brick"], align="center", family="Gelasio"); ctx.restore()
+        for j in range(n):
+            side = -1 if j % 2 == 0 else 1
+            slot = j // 2
+            tx = 960 + side * (330 + slot * 170)
+            t0 = qa + j * 0.35
+            u = ss(prog(S.lt, t0, 1.6))
+            if u <= 0: continue
+            x = lerp(960 + side * 1200, tx, u)
+            walking = u < 1
+            person(ctx, x, 985, 0.95 - slot * 0.06, suit=[P["teal"], P["brick2"], P["ochre2"], P["grey2"], P["sage2"], P["teal2"]][j % 6],
+                   t=S.t, seed=50 + j, facing=-side, walk=(S.t * 7 + j) if walking else None, skirt=(j % 3 == 1), hairstyle=1 if j % 3 == 1 else j % 2 * 2,
+                   tie=P["white"] if j % 3 != 1 else None)
+            if not walking:
+                kk = back(prog(S.lt, t0 + 1.6, 0.4))
+                ctx.save(); ctx.translate(x + 30 * -side, 720); ctx.scale(kk, kk)
+                circle(ctx, 0, 0, 30, P["white"]); text(ctx, "?", 0, 16, 44, P["brick"], align="center"); ctx.restore()
+    layer(ctx, S, 1.0, m, push=0.05)
+
+
 SHOTS = {
     "capitol": capitol_shot, "us_map": us_map_shot, "wind_farm": wind_farm_shot, "river_gate": river_gate_shot,
     "datacenter": datacenter_shot, "both_ways": both_ways_shot, "signing": signing_shot, "chamber": chamber_shot,
@@ -1329,4 +1601,6 @@ SHOTS = {
     "courtroom": courtroom_shot, "diary_email": diary_email_shot,
     "base_gate": base_gate_shot, "formation": formation_shot, "memorial": memorial_shot, "livestream": livestream_shot,
     "court_ladder": court_ladder_shot, "statements": statements_shot,
+    "torch_pass": torch_pass_shot, "announcement": announcement_shot, "secret_ballot": secret_ballot_shot,
+    "senate_majority": senate_majority_shot, "three_reasons": three_reasons_shot, "open_seat": open_seat_shot,
 }

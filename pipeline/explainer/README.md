@@ -70,6 +70,12 @@ Change shots every 1–2 sentences (roughly every 8–15 s). Preview the busiest
 | `livestream` | big screen with blinking LIVE badge + camera; figures from both parties object; CANCELED stamp | `label`, `outcry_at`, `cancel_at`, `stamp` |
 | `court_ladder` | three court buildings climbing as steps; a case folder hops up; a stamp lands on each level | `levels` ["FEDERAL JUDGE","APPEALS COURT","SUPREME COURT"], `stamps` [{text, at, color}] |
 | `statements` | split screen: official at a flag-flanked podium vs lawyer on courthouse steps, quote bubbles | `left`/`right` text, `left_at`/`right_at`, `left_head`/`right_head` |
+| `torch_pass` | sunset stage: grey-haired leader hands a flaming torch to the first of a line of younger figures; embers drift | `pass_at`, `label_l`, `label_r` |
+| `announcement` | outdoor press event: city skyline with a generic tall tower, plain podium, speaker gesturing, family clapping behind, press cameras flashing | `flash_at`, `quote` + `quote_at` (speech bubble) |
+| `secret_ballot` | closed-door vote: lawmakers drop slips into a ballot box; paper tally board counts up two bars | `tally_at`, `counts` [a, b], `labels` ["A","B"] |
+| `senate_majority` | 100-seat arc: `base` seats fill, then `gain` seats flip one by one with a gold flash; big counter + "+N" badge | `base`, `gain`, `flip_at`, `label` |
+| `three_reasons` | corkboard with three numbered paper cards popping in, each with an icon (family, clock, torch, flag, ?) | `cards` [{label, icon, at}] |
+| `open_seat` | empty chamber chair + desk under a spotlight with a nameplate and pulsing "?"; hopefuls walk in and line up with "?" bubbles | `label`, `queue_at`, `n` |
 | `debate` | balance scale, supporter/critic figures, point cards (auto from `debate`) | — |
 | `closing` | sunrise hilltop, question, comment/subscribe buttons (auto from `closing`) | — |
 
