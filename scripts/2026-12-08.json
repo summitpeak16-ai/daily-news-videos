@@ -1,0 +1,518 @@
+{
+  "date": "2026-12-08",
+  "slug": "2026-12-08-shutdown-showdown-house-vs-senate",
+  "tag": "POLITICS",
+  "title": "Shutdown Clock: House vs. Senate",
+  "subtitle": "Republicans split over a slim stopgap or one big year-end package, days before the money runs out",
+  "title_caption": "Daily Political Briefing  |  December 8, 2026",
+  "title_narration": "Welcome to today's political briefing. Government funding runs out at midnight on Friday, and the Republicans who control Congress are split over how to keep the lights on. House leaders want a short, simple stopgap. Senate leaders want one big package that finishes the year's unfinished business. Here is what each side wants, and what is at stake.",
+  "title_shots": [
+    {
+      "type": "shutdown",
+      "at": 0,
+      "close_at": 9,
+      "clock_label": "FRIDAY"
+    },
+    {
+      "type": "two_bills",
+      "at": 2,
+      "mode": "both",
+      "slim_at": 2.2,
+      "slim_tag": "SHORT AND SIMPLE",
+      "blocks": [
+        {
+          "label": "FUNDING",
+          "at": 3
+        },
+        {
+          "label": "DEFENSE BILL",
+          "at": 3.25
+        },
+        {
+          "label": "FARM BILL",
+          "at": 3.5
+        },
+        {
+          "label": "HEALTH CARE",
+          "at": 3.75
+        }
+      ]
+    }
+  ],
+  "thumb_line1": "SHUTDOWN",
+  "thumb_line2": "HOUSE VS SENATE",
+  "thumb": {
+    "unit": 1,
+    "t": 9.0
+  },
+  "slides": [
+    {
+      "title": "The Deadline",
+      "bullets": [
+        "Funding passed in September expires at 12:01 a.m. ET Saturday, Dec. 12",
+        "Agencies must then stop all work not deemed essential",
+        "Essential employees keep working without pay; others are furloughed",
+        "The 2025 shutdown lasted a record 43 days"
+      ],
+      "caption": "Sources: Reuters, USA Today, The Hill, The Fiscal Times",
+      "narration": "The temporary funding bill Congress passed in September expires at twelve oh one in the morning on Saturday, December twelfth. If lawmakers miss that deadline, agencies must stop all work that is not deemed essential. Essential employees keep working without pay, while many others are sent home. The last full shutdown, in twenty twenty five, lasted forty three days, the longest in history.",
+      "shots": [
+        {
+          "type": "shutdown",
+          "at": 0,
+          "close_at": 1.2,
+          "clock_label": "FRIDAY NIGHT",
+          "calendar": [
+            "SATURDAY",
+            "DEC 12"
+          ],
+          "calendar_at": 0.4,
+          "essential_at": 2,
+          "essential": "NO PAY"
+        },
+        {
+          "type": "timeline",
+          "at": 3,
+          "nodes": [
+            {
+              "year": "OCT 1",
+              "label": "2025 shutdown begins",
+              "at": 3.0
+            },
+            {
+              "year": "NOV 12",
+              "label": "Ends after 43 days",
+              "at": 3.3
+            },
+            {
+              "year": "DEC 12",
+              "label": "Next deadline",
+              "at": 3.6
+            }
+          ],
+          "y": 640
+        }
+      ],
+      "facts_pos": "tl",
+      "facts": [
+        {
+          "text": "Deadline: 12:01 a.m. Sat., Dec. 12",
+          "sub": "When the September stopgap runs out",
+          "at": 0,
+          "delay": 1.2
+        },
+        {
+          "text": "Last full shutdown: 43 days",
+          "sub": "October 1 to November 12, 2025",
+          "at": 3.3
+        }
+      ]
+    },
+    {
+      "title": "A Lame-Duck Congress",
+      "bullets": [
+        "Republicans control both chambers until Democrats take over in January",
+        "Senate spending bills need 60 votes to advance",
+        "Republicans need at least seven Democratic votes",
+        "A deal needs Republicans, Democrats and the White House"
+      ],
+      "caption": "Sources: Reuters, USA Today, The Hill",
+      "narration": "This is a lame duck Congress. Republicans control both chambers until January, when Democrats take over after winning the midterms. But in the Senate, a spending bill needs sixty votes to advance, so Republicans need at least seven Democrats. Any final deal has to satisfy both parties and the White House.",
+      "shots": [
+        {
+          "type": "capitol",
+          "mood": "dusk",
+          "at": 0,
+          "calendar": [
+            "NEW MAJORITY",
+            "JAN"
+          ],
+          "calendar_at": 1
+        },
+        {
+          "type": "senate_majority",
+          "at": 2,
+          "base": 53,
+          "gain": 7,
+          "flip_at": 2.3,
+          "label": "VOTES NEEDED: 60"
+        }
+      ],
+      "facts_pos": "tl",
+      "facts": [
+        {
+          "text": "60 votes needed in the Senate",
+          "sub": "Republicans need at least seven Democrats",
+          "at": 2.4
+        }
+      ]
+    },
+    {
+      "title": "The House Plan",
+      "bullets": [
+        "A bare-bones stopgap at current levels through March 19",
+        "Full-year funding for military construction, veterans programs and Congress",
+        "Backed by House conservatives",
+        "Freedom Caucus: Senate plan is \"a mess\""
+      ],
+      "caption": "Sources: Reuters, Politico, The Hill, The Fiscal Times",
+      "narration": "In the House, Republican leaders are readying a bare bones stopgap. Appropriations Chairman Tom Cole of Oklahoma said it would fund most of the government at current levels through March nineteenth. It would also give full year funding to military construction, veterans programs and Congress itself, where the parties already agree. House conservatives back this approach. The Freedom Caucus called the Senate's plan, quote, a mess.",
+      "shots": [
+        {
+          "type": "two_bills",
+          "at": 0,
+          "mode": "house",
+          "slim_at": 0.3,
+          "slim_tag": "THROUGH MARCH 19",
+          "tabs": [
+            {
+              "label": "MILITARY CONSTRUCTION",
+              "at": 2.1
+            },
+            {
+              "label": "VETERANS PROGRAMS",
+              "at": 2.4
+            },
+            {
+              "label": "CONGRESS",
+              "at": 2.7
+            }
+          ]
+        },
+        {
+          "type": "two_bills",
+          "at": 3,
+          "mode": "both",
+          "slim_at": 0,
+          "slim_tag": "THROUGH MARCH 19",
+          "blocks": [
+            {
+              "label": "FUNDING",
+              "at": 3
+            },
+            {
+              "label": "DEFENSE BILL",
+              "at": 3
+            },
+            {
+              "label": "FARM BILL",
+              "at": 3
+            }
+          ],
+          "quote": "“A mess”",
+          "quote_at": 4.1
+        }
+      ],
+      "facts_pos": "tl",
+      "facts": [
+        {
+          "text": "House: stopgap to March 19",
+          "sub": "Most agencies funded at current levels",
+          "at": 1.2
+        }
+      ]
+    },
+    {
+      "title": "The Senate Plan",
+      "bullets": [
+        "Thune wants one year-end package",
+        "Stopgap plus defense policy bill, five-year farm bill, health provisions",
+        "White House pushing to delay a federal ban on most intoxicating hemp products",
+        "A first Senate test vote on Monday was postponed"
+      ],
+      "caption": "Sources: Reuters, The Hill, USA Today, The Fiscal Times, Politico",
+      "narration": "Senate Majority Leader John Thune of South Dakota wants something much bigger. His package would pair the stopgap with the annual defense policy bill, a five year farm bill and a set of health care changes. The White House is also pushing to delay a federal ban on most intoxicating hemp products. Thune says there is no time left to pass these bills one by one. A first test vote planned for Monday evening was postponed.",
+      "shots": [
+        {
+          "type": "two_bills",
+          "at": 0,
+          "mode": "senate",
+          "label_l": "SENATE PLAN",
+          "blocks": [
+            {
+              "label": "FUNDING",
+              "at": 0.6
+            },
+            {
+              "label": "DEFENSE BILL",
+              "at": 1.25
+            },
+            {
+              "label": "FARM BILL",
+              "at": 1.5
+            },
+            {
+              "label": "HEALTH CARE",
+              "at": 1.75
+            },
+            {
+              "label": "HEMP DELAY",
+              "at": 2.3
+            }
+          ]
+        },
+        {
+          "type": "capitol",
+          "mood": "night",
+          "at": 4,
+          "calendar": [
+            "TEST VOTE",
+            "LATER"
+          ],
+          "calendar_at": 4.2
+        }
+      ],
+      "facts_pos": "tr",
+      "facts": [
+        {
+          "text": "Senate: one big year-end package",
+          "sub": "Funding plus defense, farm and health bills",
+          "at": 1.2
+        }
+      ]
+    },
+    {
+      "title": "The Farm Bill Fight",
+      "bullets": [
+        "Farm bill text released over the weekend",
+        "Delays SNAP cuts from last year's tax law for two years, a Democratic demand",
+        "Allows year-round sales of E15 gasoline",
+        "Opposed by hardline House Republicans"
+      ],
+      "caption": "Sources: Reuters, The Hill, The Fiscal Times",
+      "narration": "One piece is especially divisive. The farm bill released over the weekend would delay, for two years, cuts to the food aid program known as SNAP that Republicans passed last year to help pay for their tax cuts. That delay was a Democratic demand. The bill would also allow year round sales of gasoline with fifteen percent ethanol. Hardline House Republicans oppose it.",
+      "shots": [
+        {
+          "type": "farm",
+          "at": 0,
+          "bag_at": 1,
+          "calendar": [
+            "SNAP CUTS",
+            "2 YRS"
+          ],
+          "calendar_at": 1.5,
+          "pump_at": 3
+        },
+        {
+          "type": "two_bills",
+          "at": 4,
+          "mode": "both",
+          "slim_at": 0,
+          "slim_tag": "THROUGH MARCH 19",
+          "blocks": [
+            {
+              "label": "FUNDING",
+              "at": 4
+            },
+            {
+              "label": "DEFENSE BILL",
+              "at": 4
+            },
+            {
+              "label": "FARM BILL",
+              "at": 4
+            },
+            {
+              "label": "HEALTH CARE",
+              "at": 4
+            }
+          ]
+        }
+      ],
+      "facts_pos": "tl",
+      "facts": [
+        {
+          "text": "SNAP cuts delayed two years",
+          "sub": "Part of the bipartisan farm bill",
+          "at": 1.2
+        }
+      ]
+    },
+    {
+      "title": "The Iran Question",
+      "bullets": [
+        "Democrats want funding limits on offensive operations against Iran",
+        "Some Republicans have signaled openness to defensive-only limits",
+        "Democrats proposed money to replenish munitions in exchange",
+        "Unclear whether the White House would sign off"
+      ],
+      "caption": "Sources: Reuters, USA Today, The Fiscal Times",
+      "narration": "Underneath it all is the war with Iran. Democrats want any deal to restrict money for offensive military operations there. Some Republicans have signaled they could accept limiting the military to defensive operations, and Democrats have proposed adding money to replenish munitions in return. Thune said talks continue. But it is not clear whether the White House would sign off.",
+      "shots": [
+        {
+          "type": "world_map",
+          "at": 0,
+          "view": [
+            40,
+            32,
+            14
+          ],
+          "view_to": [
+            52,
+            32,
+            17
+          ],
+          "highlight": [
+            {
+              "iso": [
+                "IRN"
+              ],
+              "color": "brick",
+              "at": 0.3
+            }
+          ],
+          "pins": [
+            {
+              "text": "IRAN",
+              "lonlat": [
+                53.5,
+                32.5
+              ],
+              "at": 0.5
+            }
+          ]
+        },
+        {
+          "type": "coalition",
+          "at": 2,
+          "support_at": 2.1,
+          "oppose_at": 3,
+          "label_l": "SOME REPUBLICANS",
+          "label_r": "DEMOCRATS",
+          "plain": true
+        }
+      ],
+      "facts_pos": "tl",
+      "facts": [
+        {
+          "text": "Democrats: limit offensive operations",
+          "sub": "Some Republicans open to defensive-only limits",
+          "at": 1.2
+        }
+      ]
+    },
+    {
+      "title": "Trump Raises the Stakes",
+      "bullets": [
+        "Trump: troops would be moved from Asia, Europe and Africa if Democrats force a shutdown",
+        "Said there would be no further foreign aid, including to Ukraine",
+        "Posted on social media Monday",
+        "Lawmakers in both parties say they want to avoid a shutdown"
+      ],
+      "caption": "Sources: Reuters, The Hill, The Fiscal Times",
+      "narration": "On Monday, President Trump raised the pressure. In a social media post, he wrote that if Democrats force a shutdown, quote, we will be forced to move our troops from Asia, Europe, including Ukraine and NATO, Africa, and other parts of the world. He added that there would be no further foreign aid, including to Ukraine. Still, lawmakers in both parties say they want to avoid a shutdown.",
+      "shots": [
+        {
+          "type": "world_map",
+          "at": 0,
+          "view": [
+            10,
+            35,
+            4.2
+          ],
+          "view_to": [
+            30,
+            35,
+            4.8
+          ],
+          "pins": [
+            {
+              "text": "EUROPE",
+              "lonlat": [
+                15,
+                50
+              ],
+              "at": 1.3
+            },
+            {
+              "text": "ASIA",
+              "lonlat": [
+                115,
+                35
+              ],
+              "at": 1.5
+            },
+            {
+              "text": "AFRICA",
+              "lonlat": [
+                20,
+                5
+              ],
+              "at": 1.7
+            },
+            {
+              "text": "UKRAINE",
+              "lonlat": [
+                32,
+                49
+              ],
+              "at": 2.2
+            }
+          ],
+          "highlight": [
+            {
+              "iso": [
+                "UKR"
+              ],
+              "color": "ochre2",
+              "at": 2.1
+            }
+          ]
+        },
+        {
+          "type": "capitol",
+          "mood": "night",
+          "at": 3,
+          "calendar": [
+            "DEADLINE",
+            "FRI"
+          ],
+          "calendar_at": 3.2
+        }
+      ],
+      "facts_pos": "bl",
+      "facts": [
+        {
+          "text": "Trump: no further aid to Ukraine",
+          "sub": "If Democrats “force a Shutdown,” he posted Monday",
+          "at": 2.3
+        }
+      ]
+    }
+  ],
+  "debate": {
+    "title": "Bigger Questions",
+    "left_head": "ONE BIG PACKAGE",
+    "left": [
+      "Bills were negotiated by both parties",
+      "No floor time to pass them one by one",
+      "Leaving them out could kill them"
+    ],
+    "right_head": "A CLEAN STOPGAP",
+    "right": [
+      "Fund at current levels, nothing extra",
+      "Keep last year's SNAP savings",
+      "No omnibus with poison pills"
+    ],
+    "left_at": 0,
+    "right_at": 1,
+    "caption": "Sources: Reuters, Politico, The Hill, The Fiscal Times",
+    "narration": "Thune and Senate Republican leaders argue their package was negotiated by both parties, that there is no floor time to pass the bills separately, and that leaving out pieces like the farm bill would effectively kill them. House conservatives disagree. The Freedom Caucus wants clean funding at current levels, with, quote, no omnibus with poison pills, and wants to keep last year's food aid savings. Some lawmakers in both parties also object to renewing warrantless surveillance powers in must pass legislation."
+  },
+  "closing": {
+    "question": "One big package, or keep government funding separate?",
+    "caption": "Next: watch the House stopgap vote and the Senate's response before Friday's deadline",
+    "narration": "Next, watch whether the House passes its stopgap this week, and whether the Senate accepts it or sends back a bigger deal before Friday night. So what do you think? Should Congress pass one big package, or keep government funding separate? Let us know in the comments, and subscribe for a balanced political briefing every day.",
+    "question_at": 1
+  },
+  "sources": [
+    "Reuters - As shutdown approaches, US House and Senate split over how to keep federal agencies afloat (Dec. 7, 2026) - https://www.reuters.com/legal/government/shutdown-approaches-us-house-senate-split-over-how-keep-federal-agencies-afloat-2026-12-07/",
+    "Reuters - Hemp, Iran war, food stamps: what is in play as Congress weighs 'mega bill' to avert shutdown (Dec. 7, 2026) - https://www.reuters.com/legal/government/hemp-iran-war-food-stamps-what-is-play-congress-weighs-mega-bill-avert-shutdown-2026-12-07/",
+    "Reuters - Explainer: Why would the US government shut down? (Dec. 7, 2026) - https://www.reuters.com/world/us/why-would-us-government-shut-down-2026-12-07/",
+    "The Hill - House, Senate GOP clash over rival bids to prevent shutdown (Dec. 7, 2026) - https://thehill.com/homenews/house/6264348-threat-government-shutdown-deadline/",
+    "Politico - House GOP leaders prepare to advance bare-bones funding bill (Dec. 7, 2026) - https://www.politico.com/live-updates/2026/12/07/congress/house-gop-cr-plan-01195859",
+    "USA Today - Where does Congress stand on avoiding a government shutdown? What to know (Dec. 7, 2026) - https://www.usatoday.com/story/news/politics/2026/12/07/possible-government-shutdown-looms-senate-convenes-vote/93130961007/",
+    "The Fiscal Times - Congress Struggles to Finalize a Plan to Avert a Shutdown (Dec. 7, 2026) - https://www.thefiscaltimes.com/2026/12/07/Congress-Struggles-Finalize-Plan-Avert-Shutdown",
+    "Newsmax (AP) - As Shutdown Approaches, House and Senate Remain Divided (Dec. 7, 2026) - https://www.newsmax.com/politics/house-senate-gop/2026/12/07/id/1278748/"
+  ]
+}

@@ -45,7 +45,7 @@ Change shots every 1–2 sentences (roughly every 8–15 s). Preview the busiest
 | `us_map` | lower-48 map | `mode` "projects" (energy/infrastructure icons pop up) or "grid" (power lines draw between cities), `start` |
 | `signing` | ceremony hall, official signs a bill, onlookers | `clap_at`, `bubble_at` (speech bubble: coins + up arrow) |
 | `chamber` | House + Senate vote arcs with live counts | `house` [yes,no], `senate` [yes,no], `house_at`, `senate_at` |
-| `coalition` | bipartisan handshake, supporters/opponents walk in with signs | `support_at`, `oppose_at`, `label_l`, `label_r` |
+| `coalition` | bipartisan handshake, supporters/opponents walk in with signs | `support_at`, `oppose_at`, `label_l`, `label_r`, `plain` (true = suited lawmakers, no hats/signs) |
 | `paperwork` | towering paperwork, flipping calendar, clock | `target_at`, `shrink_at`, `calendar` ["TARGET","2 YRS"] |
 | `river_gate` | pipeline, barrier gate lifts over a river | `open_at` |
 | `courthouse` | courthouse, lawyer, day counter, gate closes | `count_at`, `days` (0 = no counter), `close_at`, `calendar` ["HEADER","BIG"] + `calendar_at` |
@@ -55,7 +55,7 @@ Change shots every 1–2 sentences (roughly every 8–15 s). Preview the busiest
 | `wind_farm` | spinning turbines; some stop behind barrier tape | `block_at`, `people_at` |
 | `law_building` | agency building, glowing law document, check mark | `doc_at`, `check_at`, `doc_title` (default "THE LAW") |
 | `world_map` | world map; camera glides `view` → `view_to` ([lon, lat, px per degree], e.g. [-40, 44, 9] for the Atlantic) | `highlight` [{iso:[ISO3...], color, at}], `arrows` [{from:[lon,lat], to, at, color, bend}], `pins` [{text, lonlat, at}] |
-| `timeline` | year line with nodes popping in (2–6) | `nodes` [{year, label, at}] |
+| `timeline` | year line with nodes popping in (2–6) | `nodes` [{year, label, at}], `y` (line height, default 470; ~620 clears top-left fact cards) |
 | `assembly` | 1700s–1800s hall, delegates at a table; one speaks, one signs with a quill | `speak_at`, `sign_at`, `hats` wig/tricorn/top/none |
 | `army` | two armies march in with banners; smoke at the clash | `left`/`right` {color, hat (tricorn/shako/helmet), flag}, `clash_at` |
 | `ships` | sailing ships cross the sea | `count`, `sail`, `flag`, `direction` 1/-1, `coast` |
@@ -76,6 +76,9 @@ Change shots every 1–2 sentences (roughly every 8–15 s). Preview the busiest
 | `senate_majority` | 100-seat arc: `base` seats fill, then `gain` seats flip one by one with a gold flash; big counter + "+N" badge | `base`, `gain`, `flip_at`, `label` |
 | `three_reasons` | corkboard with three numbered paper cards popping in, each with an icon (family, clock, torch, flag, ?) | `cards` [{label, icon, at}] |
 | `open_seat` | empty chamber chair + desk under a spotlight with a nameplate and pulsing "?"; hopefuls walk in and line up with "?" bubbles | `label`, `queue_at`, `n` |
+| `shutdown` | federal building at night, clock ticking to midnight; windows go dark, CLOSED sign swings down, workers carry boxes out | `close_at`, `clock_label`, `calendar` ["SATURDAY","DEC 12"] + `calendar_at`, `essential_at` + `essential` (uniformed worker who stays, tag e.g. "NO PAY") |
+| `two_bills` | rival funding plans on a desk: binders drop onto a teetering "SENATE PLAN" stack vs a slim "HOUSE PLAN" folder | `mode` both/senate/house, `blocks` [{label, at}], `slim`, `slim_at`, `slim_tag`, `tabs` [{label, at}], `label_l`/`label_r`, `quote` + `quote_at` |
+| `farm` | crop rows, red barn + silo, tractor driving across; grocery bag, calendar and fuel pump pop in | `bag_at` + `bag` (default "SNAP"), `calendar` + `calendar_at`, `pump_at` + `pump` (default "E15") |
 | `debate` | balance scale, supporter/critic figures, point cards (auto from `debate`) | — |
 | `closing` | sunrise hilltop, question, comment/subscribe buttons (auto from `closing`) | — |
 

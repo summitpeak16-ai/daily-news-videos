@@ -369,10 +369,15 @@ def coalition_shot(ctx, S):
                    ra=(1.3 + shake, 0.2), la=(0.1, 0.2), skirt=(j == 2), hairstyle=1 if j == 2 else 0)
         ts = S.bt(S.p.get("support_at", 1)); to = S.bt(S.p.get("oppose_at", 2))
         sup = [("hardhat", P["ochre2"], "gear"), ("hardhat", P["teal2"], "turbine"), ("cap", P["grey2"], "drop"), ("hardhat", P["brick2"], None)]
+        plain = S.p.get("plain", False)  # plain=True: suited lawmakers, no hats or signs (left ties brick, right ties navy)
         for j, (hat, su, sg) in enumerate(sup):
             k = ss(prog(S.lt, ts + j * 0.25, 1.6))
             if k <= 0: continue
             x = lerp(-200, 140 + j * 130, k)
+            if plain:
+                person(ctx, x, 1010 - (j % 2) * 30, 0.9, suit=[P["navy"], P["grey2"], P["navy2"], P["grey2"]][j], t=S.t, seed=20 + j,
+                       tie=P["brick"], walk=S.t * 8 if k < 1 else None, skirt=(j == 1), hairstyle=1 if j == 1 else 0)
+                continue
             person(ctx, x, 1010 - (j % 2) * 30, 0.9, suit=su, t=S.t, seed=20 + j, hat=hat, walk=S.t * 8 if k < 1 else None,
                    ra=(2.7, 0.2) if sg else (0.2, 0.3), sign=sg)
         opp = [(P["sage2"], "leaf"), (P["teal"], "river"), (P["ochre"], "leaf"), (P["navy2"], "no")]
@@ -380,6 +385,11 @@ def coalition_shot(ctx, S):
             k = ss(prog(S.lt, to + j * 0.25, 1.6))
             if k <= 0: continue
             x = lerp(W + 200, W - 140 - j * 130, k)
+            if plain:
+                person(ctx, x, 1010 - (j % 2) * 30, 0.9, suit=[P["grey2"], P["navy"], P["navy2"], P["grey2"]][j], t=S.t, seed=30 + j,
+                       facing=-1, tie=P["navy2"] if j % 2 == 0 else P["white"], walk=S.t * 8 if k < 1 else None, skirt=(j % 2 == 1),
+                       hairstyle=1 if j % 2 else 0)
+                continue
             person(ctx, x, 1010 - (j % 2) * 30, 0.9, suit=su, t=S.t, seed=30 + j, facing=-1, walk=S.t * 8 if k < 1 else None,
                    ra=(2.7, 0.2), sign=sg, skirt=(j % 2 == 1), hairstyle=1 if j % 2 else 0)
         for side, lab, t0 in ((-1, S.p.get("label_l"), ts + 1.2), (1, S.p.get("label_r"), to + 1.2)):
@@ -635,14 +645,15 @@ def world_map_shot(ctx, S):
 
 
 def timeline_shot(ctx, S):
-    """Timeline. p: nodes [{"year": "1765", "label": "Stamp Act", "at": 0}] (2-6 nodes); the line draws and nodes pop at their beats."""
+    """Timeline. p: nodes [{"year": "1765", "label": "Stamp Act", "at": 0}] (2-6 nodes); the line draws and nodes pop at their beats.
+    Optional p['y'] moves the line (default 470; ~620 leaves room for top-left fact cards)."""
     frect(ctx, -300, -300, W + 600, H + 600, P["paper"])
     nodes = S.p.get("nodes", [])
     n = max(1, len(nodes)); x0, x1 = 200, W - 200
     xs = [x0 + (x1 - x0) * (i / (n - 1) if n > 1 else 0.5) for i in range(n)]
     def m():
         for k in range(0, H, 54): line(ctx, -300, k, W + 300, k, P["cream"], 2)
-        y = 470
+        y = S.p.get("y", 470)
         f = ss(prog(S.lt, 0.2, 1.2))
         line(ctx, 120, y, lerp(120, W - 120, f), y, P["ink"], 8)
         for i, (nd, x) in enumerate(zip(nodes, xs)):
@@ -1590,6 +1601,227 @@ def open_seat_shot(ctx, S):
                 circle(ctx, 0, 0, 30, P["white"]); text(ctx, "?", 0, 16, 44, P["brick"], align="center"); ctx.restore()
     layer(ctx, S, 1.0, m, push=0.05)
 
+# =============================== FUNDING FIGHTS (Dec 8, 2026) ===============================
+def shutdown_shot(ctx, S):
+    """Federal office building at night: a big clock ticks toward midnight; at p['close_at'] the windows go dark one by one,
+    a CLOSED sign swings down over the door and workers walk out carrying boxes. p['essential_at'] adds a uniformed essential
+    worker who stays at the door with a small tag p['essential'] (default "NO PAY"). Optional p['calendar'] ["SATURDAY","DEC 12"]
+    + p['calendar_at']; p['clock_label'] under the clock."""
+    sky(ctx, P["navy"], P["navy2"])
+    ca = S.bt(S.p.get("close_at", 1))
+    def far():
+        rng = random.Random(4)
+        for k in range(40):
+            x, y = rng.uniform(0, W), rng.uniform(20, 520)
+            circle(ctx, x, y, rng.uniform(1.5, 3.2), P["white"], 0.35 + 0.35 * math.sin(S.t * 2 + k))
+        circle(ctx, 260, 170, 54, P["cream"], 0.9); circle(ctx, 282, 156, 50, P["navy"])
+        hills(ctx, 820, 30, shade(P["navy2"], 0.85), 7, 0.7)
+    layer(ctx, S, 0.2, far)
+    def m():
+        ground(ctx, 880, shade(P["sage2"], 0.55))
+        stone = shade(P["stone"], 0.82)
+        cx, by, w, h, n = 760, 880, 1000, 400, 7
+        columns_facade(ctx, cx, by, w, h, 1.0, n, c=stone, door=False)
+        top = by - 36; x0 = cx - w / 2; cw = w / (n * 2 - 1)
+        wins = []
+        for k in range(n - 1):
+            gx = x0 + (2 * k + 1) * cw
+            for r in range(3): wins.append((gx + cw * 0.18, top - h + 40 + r * 112, cw * 0.64, 70))
+        order = random.Random(9).sample(range(len(wins)), len(wins))
+        for idx, (wx, wy, ww, wh) in enumerate(wins):
+            off = prog(S.lt, ca + 0.3 + order.index(idx) * 0.12, 0.25)
+            frect(ctx, wx, wy, ww, wh, P["ink"], 0.9)
+            frect(ctx, wx, wy, ww, wh, P["gold"], 0.85 * (1 - off))
+        # door + CLOSED sign
+        frect(ctx, cx - 70, top - 230, 140, 230, P["wood2"], r=6)
+        frect(ctx, cx - 70, top - 230, 140, 230, P["gold"], 0.25 * (1 - prog(S.lt, ca, 0.6)), r=6)
+        ks = prog(S.lt, ca, 0.35)
+        if ks > 0:
+            sw = math.exp(-(S.lt - ca) * 1.6) * math.sin((S.lt - ca) * 7) * 0.35
+            ctx.save(); ctx.translate(cx, top - 250); ctx.rotate(sw)
+            line(ctx, -50, 0, -60, 40 * ks, P["grey"], 3); line(ctx, 50, 0, 60, 40 * ks, P["grey"], 3)
+            frect(ctx, -110, 40 * ks, 220, 76, P["brick"], r=8); text(ctx, "CLOSED", 0, 40 * ks + 52, 44, P["white"], align="center")
+            ctx.restore()
+        # workers leave with boxes
+        for j in range(4):
+            t0 = ca + 0.6 + j * 0.55
+            u = prog(S.lt, t0, 3.2)
+            if u <= 0 or u >= 1: continue
+            side = -1 if j % 2 == 0 else 1
+            x = cx + side * lerp(40, 900, u); y = 950 + 40 * (j // 2)
+            su = [P["teal"], P["ochre2"], P["grey2"], P["brick2"]][j]
+            hb, hf = person(ctx, x, y, 0.8, suit=su, t=S.t, seed=60 + j, facing=side, walk=S.t * 8 + j,
+                            ra=(1.2, 0.9), la=(1.2, 0.9), skirt=(j == 1), hairstyle=1 if j == 1 else 0)
+            frect(ctx, hf[0] - 34 + 10 * side, hf[1] - 40, 68, 52, P["wood"], r=4); line(ctx, hf[0] - 30 + 10 * side, hf[1] - 22, hf[0] + 30 + 10 * side, hf[1] - 22, P["wood2"], 3)
+        ea = S.p.get("essential_at")
+        if ea is not None:
+            ke = ss(prog(S.lt, S.bt(ea), 0.8))
+            if ke > 0:
+                person(ctx, cx + 190, 880, 0.9, suit=P["navy2"], t=S.t, seed=77, hat="cap", facing=-1, ra=(0.3, 0.4), la=(0.2, 0.3))
+                kb = max(1e-3, back(prog(S.lt, S.bt(ea) + 0.4, 0.5)))
+                lab = S.p.get("essential", "NO PAY")
+                ww = text_w(ctx, lab, 30) + 36
+                ctx.save(); ctx.translate(cx + 190, 545); ctx.scale(kb, kb)
+                frect(ctx, -ww / 2, -28, ww, 50, P["gold"], r=8); text(ctx, lab, 0, 8, 30, P["ink"], align="center"); ctx.restore()
+        # clock counting down to midnight
+        mins = -40 * (1 - ss(prog(S.lt, 0, max(0.5, ca)))) + max(0.0, S.lt - ca) * 0.4
+        X, Y, R = 1560, 370, 140
+        circle(ctx, X + 8, Y + 10, R, P["shadow"], 0.3); circle(ctx, X, Y, R, P["ink"]); circle(ctx, X, Y, R * 0.88, P["cream"])
+        for k in range(12):
+            a = k * math.pi / 6
+            line(ctx, X + math.cos(a) * R * 0.7, Y + math.sin(a) * R * 0.7, X + math.cos(a) * R * 0.8, Y + math.sin(a) * R * 0.8, P["ink"], 6)
+        am = mins / 60 * 2 * math.pi; ah = mins / 60 / 12 * 2 * math.pi
+        line(ctx, X, Y, X + math.sin(am) * R * 0.72, Y - math.cos(am) * R * 0.72, P["ink"], 8)
+        line(ctx, X, Y, X + math.sin(ah) * R * 0.48, Y - math.cos(ah) * R * 0.48, P["brick"], 12)
+        circle(ctx, X, Y, 10, P["ink"])
+        if S.lt > ca:
+            g = 1 - prog(S.lt, ca, 1.2)
+            circle(ctx, X, Y, R * (1 + 0.4 * (1 - g)), P["brick"], 0.35 * g)
+        lab = S.p.get("clock_label", "MIDNIGHT")
+        text(ctx, lab, X, Y + R + 62, 40, P["cream"], align="center")
+        cal = S.p.get("calendar")
+        if cal:
+            kc = back(prog(S.lt, S.bt(S.p.get("calendar_at", 0)), 0.6))
+            if kc > 0:
+                ctx.save(); ctx.translate(1560, 670); ctx.scale(kc, kc); calendar(ctx, 0, 0, 0.9, cal[0], cal[1]); ctx.restore()
+    layer(ctx, S, 1.0, m, push=0.06, focus=(900, 560))
+
+
+def _block(ctx, x, y, w, h, c, lab):
+    frect(ctx, x - w / 2 + 8, y - h / 2 + 10, w, h, P["shadow"], 0.2, r=8)
+    frect(ctx, x - w / 2, y - h / 2, w, h, c, r=8)
+    frect(ctx, x - w / 2, y - h / 2, w, 12, shade(c, 1.15), r=6)
+    for k in range(3): line(ctx, x + w / 2 - 30 - k * 12, y - h / 2 + 18, x + w / 2 - 30 - k * 12, y + h / 2 - 12, shade(c, 0.8), 3)
+    sz = 40
+    while text_w(ctx, lab, sz) > w - 110 and sz > 20: sz -= 1
+    text(ctx, lab, x - 20, y + sz * 0.36, sz, P["white"], align="center")
+
+
+def two_bills_shot(ctx, S):
+    """Rival funding plans on a desk. Left (SENATE PLAN): binders labelled p['blocks'] [{"label","at"}] drop onto a growing,
+    teetering stack. Right (HOUSE PLAN): a slim folder titled p['slim'] (default "STOPGAP") slides in at p['slim_at'] with a tag
+    p['slim_tag'] and paper strips p['tabs'] [{"label","at"}]. p['mode'] "both" | "senate" | "house" (one side centred).
+    Optional p['quote'] bubble at p['quote_at']; p['label_l'] / p['label_r'] banner texts."""
+    frect(ctx, -300, -300, W + 600, H + 600, P["paper"])
+    layer(ctx, S, 0.3, lambda: [line(ctx, -300, y, W + 300, y, P["cream"], 18) for y in range(0, H, 60)])
+    mode = S.p.get("mode", "both")
+    lx = {"both": 560, "senate": 900}.get(mode); rx = {"both": 1400, "house": 820}.get(mode)
+    def m():
+        frect(ctx, -300, 930, W + 600, 400, P["wood"]); frect(ctx, -300, 930, W + 600, 14, P["wood2"])
+        if lx is not None:
+            blocks = S.p.get("blocks", [])
+            cols = [P["navy2"], P["teal"], P["sage2"], P["ochre2"], P["brick2"], P["grey2"]]
+            nshown = sum(1 for b in blocks if S.lt >= S.bt(b.get("at", 0)))
+            wob = 0.012 * max(0, nshown - 2) * math.sin(S.t * 2.2)
+            ctx.save(); ctx.translate(lx, 930); ctx.rotate(wob)
+            for i, b in enumerate(blocks):
+                t0 = S.bt(b.get("at", i))
+                u = prog(S.lt, t0, 0.55)
+                if u <= 0: continue
+                yt = -55 - i * 104
+                y = lerp(yt - 700, yt, eo(u)) + (math.sin(min(1, prog(S.lt, t0 + 0.55, 0.3)) * math.pi) * -10 if u >= 1 else 0)
+                _block(ctx, (i % 2) * 14 - 7, y, 540 - i * 8, 96, cols[i % len(cols)], b.get("label", ""))
+            ctx.restore()
+            lab = S.p.get("label_l", "SENATE PLAN")
+            w = text_w(ctx, lab, 36) + 50
+            frect(ctx, lx - w / 2, 200, w, 60, P["teal"], r=10); text(ctx, lab, lx, 242, 36, P["white"], align="center")
+        if rx is not None:
+            u = ss(prog(S.lt, S.bt(S.p.get("slim_at", 0)), 0.9))
+            if u > 0:
+                fx = lerp(rx + 900, rx, u)
+                ctx.save(); ctx.translate(fx, 640); ctx.rotate(-0.03)
+                frect(ctx, -200 + 8, -270 + 12, 400, 540, P["shadow"], 0.2, r=10)
+                frect(ctx, -200, -300, 160, 50, P["ochre"], r=10)
+                frect(ctx, -200, -270, 400, 540, P["ochre"], r=10)
+                frect(ctx, -170, -230, 340, 220, P["paper"], r=6)
+                for k in range(5): line(ctx, -140, -150 + k * 28, 140 - (k % 2) * 60, -150 + k * 28, P["grey"], 4)
+                text(ctx, S.p.get("slim", "STOPGAP"), 0, -175, 46, P["ink"], align="center", family="Gelasio")
+                tag = S.p.get("slim_tag")
+                if tag:
+                    kt = max(1e-3, back(prog(S.lt, S.bt(S.p.get("slim_at", 0)) + 0.9, 0.5)))
+                    ctx.save(); ctx.translate(0, 120); ctx.scale(kt, kt); ctx.rotate(0.05)
+                    ww = text_w(ctx, tag, 36) + 40
+                    frect(ctx, -ww / 2, -36, ww, 64, P["brick"], r=8); text(ctx, tag, 0, 10, 36, P["white"], align="center"); ctx.restore()
+                ctx.restore()
+                for j, tb in enumerate(S.p.get("tabs", [])):
+                    kt = ss(prog(S.lt, S.bt(tb.get("at", 1)), 0.6))
+                    if kt <= 0: continue
+                    lab = tb.get("label", "")
+                    ww = text_w(ctx, lab, 30) + 40
+                    x = lerp(fx + 120, fx + 230, kt); y = 420 + j * 96
+                    frect(ctx, x + 6, y - 30, ww, 62, P["shadow"], 0.18 * kt, r=6)
+                    frect(ctx, x, y - 36, ww, 62, P["white"], kt, r=6); frect(ctx, x, y - 36, 10, 62, P["teal"], kt)
+                    text(ctx, lab, x + 26, y + 6, 30, P["ink"], a=kt)
+            lab = S.p.get("label_r", "HOUSE PLAN")
+            w = text_w(ctx, lab, 36) + 50
+            frect(ctx, rx - w / 2, 200, w, 60, P["brick"], r=10); text(ctx, lab, rx, 242, 36, P["white"], align="center")
+    layer(ctx, S, 1.0, m, push=0.05)
+    if "quote" in S.p:
+        bubble(ctx, 1680 if mode != "house" else 1150, 380, S.p["quote"], back(prog(S.lt, S.bt(S.p.get("quote_at", 0.5)), 0.5)), tail=-1, size=44)
+
+
+def _barn(ctx, x, by, s):
+    frect(ctx, x - 130 * s, by - 190 * s, 260 * s, 190 * s, P["brick"])
+    poly(ctx, [(x - 150 * s, by - 186 * s), (x, by - 300 * s), (x + 150 * s, by - 186 * s)], P["brick2"])
+    frect(ctx, x - 50 * s, by - 120 * s, 100 * s, 120 * s, P["white"])
+    line(ctx, x - 50 * s, by - 120 * s, x + 50 * s, by, P["brick2"], 6 * s); line(ctx, x + 50 * s, by - 120 * s, x - 50 * s, by, P["brick2"], 6 * s)
+    frect(ctx, x + 150 * s, by - 330 * s, 80 * s, 330 * s, P["stone"]); circle(ctx, x + 190 * s, by - 330 * s, 40 * s, P["grey"])
+
+
+def _tractor(ctx, x, by, s, t):
+    frect(ctx, x - 80 * s, by - 110 * s, 150 * s, 60 * s, P["teal"], r=8 * s)
+    frect(ctx, x - 70 * s, by - 190 * s, 70 * s, 85 * s, P["teal2"], r=6 * s); frect(ctx, x - 60 * s, by - 180 * s, 50 * s, 40 * s, P["sky"])
+    line(ctx, x + 40 * s, by - 110 * s, x + 40 * s, by - 160 * s, P["ink"], 8 * s)
+    for wx, r in ((x - 40 * s, 52 * s), (x + 60 * s, 30 * s)):
+        circle(ctx, wx, by - r, r, P["ink"]); circle(ctx, wx, by - r, r * 0.45, P["ochre"])
+        a = -t * 4
+        line(ctx, wx, by - r, wx + math.cos(a) * r * 0.8, by - r + math.sin(a) * r * 0.8, P["grey"], 4 * s)
+    for k in range(3):  # puffs of exhaust
+        ph = (t * 0.8 + k / 3) % 1
+        circle(ctx, x + 40 * s + ph * 30 * s, by - 170 * s - ph * 90 * s, (10 + ph * 18) * s, P["white"], 0.5 * (1 - ph))
+
+
+def farm_shot(ctx, S):
+    """Farm country: crop rows, a red barn and silo, a tractor driving across. At p['bag_at'] a grocery bag labelled p['bag']
+    (default "SNAP") pops up; optional calendar p['calendar'] ["SNAP CUTS","2 YRS"] at p['calendar_at']; at p['pump_at'] a fuel
+    pump labelled p['pump'] (default "E15") pops up."""
+    landscape_base(ctx, S, "day", 21)
+    def m():
+        ground(ctx, 830, P["hill"])
+        for k in range(-12, 30):  # crop rows converging
+            poly(ctx, [(k * 90, 830), (k * 90 + 40, 830), (960 + (k * 90 - 960) * 2.6 + 100, 1200), (960 + (k * 90 - 960) * 2.6, 1200)],
+                 P["sage2"] if k % 2 else P["ochre"], 0.55)
+        _barn(ctx, 330, 840, 1.0)
+        tx = 1500 - ((S.lt * 90) % 1900)
+        _tractor(ctx, tx, 900, 1.0, S.t)
+        ba = S.p.get("bag_at")
+        if ba is not None:
+            k = back(prog(S.lt, S.bt(ba), 0.6))
+            if k > 0:
+                ctx.save(); ctx.translate(1180, 640); ctx.scale(k, k)
+                frect(ctx, -110 + 8, -130 + 10, 220, 260, P["shadow"], 0.2, r=10)
+                for j, (dx, c) in enumerate(((-50, P["sage"]), (0, P["ochre"]), (50, P["brick"]))):
+                    circle(ctx, dx, -130 - 10 * (j % 2), 40, c)
+                frect(ctx, -110, -130, 220, 260, P["wood"], r=10); frect(ctx, -110, -130, 220, 20, shade(P["wood"], 1.2), r=8)
+                text(ctx, S.p.get("bag", "SNAP"), 0, 30, 58, P["white"], align="center")
+                ctx.restore()
+        cal = S.p.get("calendar")
+        if cal:
+            kc = back(prog(S.lt, S.bt(S.p.get("calendar_at", 0)), 0.6))
+            if kc > 0:
+                ctx.save(); ctx.translate(1460, 470); ctx.scale(kc, kc); calendar(ctx, 0, 0, 1.0, cal[0], cal[1]); ctx.restore()
+        pa = S.p.get("pump_at")
+        if pa is not None:
+            k = back(prog(S.lt, S.bt(pa), 0.6))
+            if k > 0:
+                ctx.save(); ctx.translate(1660, 880); ctx.scale(k, k)
+                frect(ctx, -70, -300, 140, 300, P["teal"], r=10); frect(ctx, -50, -270, 100, 70, P["cream"], r=6)
+                text(ctx, S.p.get("pump", "E15"), 0, -220, 40, P["ink"], align="center")
+                line(ctx, 70, -200, 110, -170, P["ink"], 10); line(ctx, 110, -170, 110, -60, P["ink"], 10)
+                frect(ctx, -90, -20, 180, 20, P["grey2"], r=4)
+                ctx.restore()
+    layer(ctx, S, 1.0, m, push=0.06)
+
 
 SHOTS = {
     "capitol": capitol_shot, "us_map": us_map_shot, "wind_farm": wind_farm_shot, "river_gate": river_gate_shot,
@@ -1603,4 +1835,5 @@ SHOTS = {
     "court_ladder": court_ladder_shot, "statements": statements_shot,
     "torch_pass": torch_pass_shot, "announcement": announcement_shot, "secret_ballot": secret_ballot_shot,
     "senate_majority": senate_majority_shot, "three_reasons": three_reasons_shot, "open_seat": open_seat_shot,
+    "shutdown": shutdown_shot, "two_bills": two_bills_shot, "farm": farm_shot,
 }
