@@ -1,0 +1,200 @@
+{
+ "date": "2026-12-08",
+ "slug": "2026-12-08-geo",
+ "format": "explainer",
+ "brand": [
+  "DONBRER",
+  "GEOPOLITICS"
+ ],
+ "handle": "@DonBrerStudios",
+ "tagline": "ONE MAP. ONE STORY. EVERY DAY.",
+ "arcs": false,
+ "hook": [
+  "TWO CASTLES.",
+  "ONE SHUT BRIDGE"
+ ],
+ "title": "Why Estonia Just Shut the Bridge Between Two Castles 🇪🇪🇷🇺",
+ "question": "Is Estonia's closed border a shield, or a new Iron Curtain?",
+ "intro": "Last week, Estonia closed every road crossing into *Russia*. And the most famous one runs between two castles that have stared each other down for *centuries*.",
+ "stories": [
+  {
+   "country": "ESTONIA · RUSSIA",
+   "place": "NARVA",
+   "lat": 59.3797,
+   "lon": 28.1791,
+   "zoom": 7000,
+   "hl": [
+    [
+     "EST",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "pins": [
+    [
+     59.437,
+     24.7536,
+     "TALLINN"
+    ],
+    [
+     59.9343,
+     30.3351,
+     "ST PETERSBURG ≈85 MI"
+    ]
+   ],
+   "text": "Look at the map. This is *Estonia*, and this is *Russia*. On the border sits *Narva*, closer to St Petersburg, about *85 miles* away, than to Estonia's own capital."
+  },
+  {
+   "country": "ESTONIA · RUSSIA",
+   "place": "NARVA · IVANGOROD",
+   "lat": 59.377,
+   "lon": 28.204,
+   "zoom": 14000,
+   "hl": [
+    [
+     "EST",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "card": "Narva's Hermann Castle and Russia's Ivangorod fortress stand about 100 metres apart",
+   "sources": "Kyiv Independent · Chatham House",
+   "text": "Zoom in. On one bank, Narva's castle, on the *NATO* side. On the other, Russia's *Ivangorod* fortress. They're about *100 metres* apart, with a river and a bridge between them."
+  },
+  {
+   "country": "ESTONIA",
+   "place": "NARVA",
+   "lat": 59.3797,
+   "lon": 28.1791,
+   "zoom": 9000,
+   "year": "1700",
+   "hl": [
+    [
+     "EST",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "text": "This spot has seen war before. In *1700*, a small Swedish army crushed a Russian army several times its size right here, at the *Battle of Narva*."
+  },
+  {
+   "country": "ESTONIA",
+   "place": "NARVA",
+   "lat": 59.3797,
+   "lon": 28.1791,
+   "zoom": 6000,
+   "hl": [
+    [
+     "EST",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "card": "More than 95% of Narva's roughly 50,000 residents speak Russian",
+   "sources": "Euronews · Kyiv Independent",
+   "text": "Today, more than *95 percent* of Narva's people speak *Russian*. Many have family just across that bridge. Now it's shut."
+  },
+  {
+   "country": "ESTONIA",
+   "place": "TALLINN",
+   "lat": 59.437,
+   "lon": 24.7536,
+   "zoom": 5000,
+   "hl": [
+    [
+     "EST",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "card": "Estonia blames Russian intelligence for an August arson and a November attack plot on drone makers; Moscow denies it",
+   "sources": "AP · Al Jazeera",
+   "text": "Why? Estonia blames *Russian intelligence* for an arson attack and a foiled bomb plot at defense firms near *Tallinn*. Moscow denies it, and calls the closure an *anti-Russian stunt*."
+  },
+  {
+   "country": "ESTONIA · RUSSIA",
+   "place": "SAATSE BOOT",
+   "lat": 57.915,
+   "lon": 27.735,
+   "zoom": 10000,
+   "hl": [
+    [
+     "EST",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "card": "About 1 km of an Estonian road ran through Russia; closed in October 2025 after armed Russian soldiers appeared",
+   "sources": "RFE/RL · ERR",
+   "text": "But here's the strangest part. Down south, an Estonian road crossed about *one kilometre* of *Russian* land, the *Saatse Boot*. Drivers could pass as long as they *never stopped*. Last year, armed Russian soldiers appeared, and Estonia closed it."
+  },
+  {
+   "country": "ESTONIA · RUSSIA",
+   "place": "SAATSE BOOT",
+   "lat": 57.915,
+   "lon": 27.735,
+   "zoom": 5500,
+   "year": "2005",
+   "hl": [
+    [
+     "EST",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "card": "Border treaties signed in 2005 and 2014 were never ratified",
+   "sources": "ERR · RFE/RL",
+   "text": "Why is it still Russian? Two border treaties, signed in *2005* and *2014*, would have fixed it. Neither was ever *ratified*."
+  },
+  {
+   "country": "ESTONIA · RUSSIA",
+   "place": "ESTONIA",
+   "lat": 58.8,
+   "lon": 25.8,
+   "zoom": 2400,
+   "hl": [
+    [
+     "EST",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ],
+    [
+     "FIN",
+     "blue"
+    ],
+    [
+     "LVA",
+     "blue"
+    ]
+   ],
+   "card": "Crossings fell from over 4 million a year before 2022 to about 760,000 in 2026; closure is indefinite, reviewed in six months",
+   "sources": "Euronews · Al Jazeera",
+   "text": "Crossings had already fallen from over *four million* a year to about *760,000*. Now only *freight trains* get through. Finland shut its border in *2023*, and Estonia says this closure has *no end date*."
+  }
+ ],
+ "outro": "So, is Estonia's closed border a *shield*, or a new *Iron Curtain*? Tell me in the comments, and follow for more maps like this."
+}
