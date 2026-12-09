@@ -69,7 +69,7 @@ Change shots every 1–2 sentences (roughly every 8–15 s). Preview the busiest
 | `memorial` | dusk memorial wall: candles light one by one, flag lowers to half-staff, mourners with heads bowed | `n` (candles), `light_at`, `lower_at` |
 | `livestream` | big screen with blinking LIVE badge + camera; figures from both parties object; CANCELED stamp | `label`, `outcry_at`, `cancel_at`, `stamp` |
 | `court_ladder` | three court buildings climbing as steps; a case folder hops up; a stamp lands on each level | `levels` ["FEDERAL JUDGE","APPEALS COURT","SUPREME COURT"], `stamps` [{text, at, color}] |
-| `statements` | split screen: official at a flag-flanked podium vs lawyer on courthouse steps, quote bubbles | `left`/`right` text, `left_at`/`right_at`, `left_head`/`right_head` |
+| `statements` | split screen: official at a flag-flanked podium vs lawyer on courthouse steps, quote bubbles | `left`/`right` text, `left_at`/`right_at`, `left_head`/`right_head`, `drop` (px; lowers heads + bubbles below top fact cards) |
 | `torch_pass` | sunset stage: grey-haired leader hands a flaming torch to the first of a line of younger figures; embers drift | `pass_at`, `label_l`, `label_r` |
 | `announcement` | outdoor press event: city skyline with a generic tall tower, plain podium, speaker gesturing, family clapping behind, press cameras flashing | `flash_at`, `quote` + `quote_at` (speech bubble) |
 | `secret_ballot` | closed-door vote: lawmakers drop slips into a ballot box; paper tally board counts up two bars | `tally_at`, `counts` [a, b], `labels` ["A","B"] |
@@ -79,6 +79,9 @@ Change shots every 1–2 sentences (roughly every 8–15 s). Preview the busiest
 | `shutdown` | federal building at night, clock ticking to midnight; windows go dark, CLOSED sign swings down, workers carry boxes out | `close_at`, `clock_label`, `calendar` ["SATURDAY","DEC 12"] + `calendar_at`, `essential_at` + `essential` (uniformed worker who stays, tag e.g. "NO PAY") |
 | `two_bills` | rival funding plans on a desk: binders drop onto a teetering "SENATE PLAN" stack vs a slim "HOUSE PLAN" folder | `mode` both/senate/house, `blocks` [{label, at}], `slim`, `slim_at`, `slim_tag`, `tabs` [{label, at}], `label_l`/`label_r`, `quote` + `quote_at` |
 | `farm` | crop rows, red barn + silo, tractor driving across; grocery bag, calendar and fuel pump pop in | `bag_at` + `bag` (default "SNAP"), `calendar` + `calendar_at`, `pump_at` + `pump` (default "E15") |
+| `justices` | high-court bench: nine generic robed justices before a drape, lawyer at the lectern; the asker raises a hand | `asks` [{text, seat 0-8, at}] (bubbles, each fades when the next starts), `reply` + `reply_at`, `label` |
+| `two_forms` | voter registration forms on a desk: FEDERAL FORM (pen ticks "I swear I am a U.S. citizen") vs STATE FORM (birth certificate clipped on, PROOF OF CITIZENSHIP tag) | `mode` both/federal/state, `x` (single-form position), `check_at`, `attach_at`, `doc`, `stamp` + `stamp_at`, `label_l`/`label_r` |
+| `voter_rolls` | voter-roll ledger: magnifier scans rows, flagged rows struck out in red; QUIET PERIOD band + padlock drops, "DAYS BEFORE / 90" calendar | `scan_at`, `strike_at`, `quiet_at`, `quiet_label`, `days`, `cal_head`, `x`, `cal_x` |
 | `debate` | balance scale, supporter/critic figures, point cards (auto from `debate`) | — |
 | `closing` | sunrise hilltop, question, comment/subscribe buttons (auto from `closing`) | — |
 

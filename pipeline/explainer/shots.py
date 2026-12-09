@@ -1298,7 +1298,9 @@ def court_ladder_shot(ctx, S):
 
 def statements_shot(ctx, S):
     """Split screen of public reactions: left an official at a flag-flanked podium, right a lawyer on courthouse steps.
-    p: left "TEXT" + left_at, right "TEXT" + right_at (speech bubbles); heads left_head / right_head (small labels)."""
+    p: left "TEXT" + left_at, right "TEXT" + right_at (speech bubbles); heads left_head / right_head (small labels);
+    drop (px, e.g. 250) lowers heads and bubbles to clear top fact cards."""
+    dy = S.p.get("drop", 0)
     frect(ctx, -300, -300, W + 600, H + 600, P["paper"])
     la_ = S.bt(S.p.get("left_at", 0.2)); ra_ = S.bt(S.p.get("right_at", 1))
     def left():
@@ -1325,9 +1327,9 @@ def statements_shot(ctx, S):
     for x, head, at in ((480, S.p.get("left_head", ""), la_), (1440, S.p.get("right_head", ""), ra_)):
         if head:
             k = ss(prog(S.lt, at - 0.3, 0.4)); w = text_w(ctx, head, 30) + 40
-            frect(ctx, x - w / 2, 160, w, 46, P["ink"], 0.85 * k, r=23); text(ctx, head, x, 193, 30, P["white"], align="center", a=k)
-    if "left" in S.p: bubble(ctx, 480, 300, S.p["left"], back(prog(S.lt, la_, 0.5)), tail=-1, size=40)
-    if "right" in S.p: bubble(ctx, 1440, 300, S.p["right"], back(prog(S.lt, ra_, 0.5)), tail=1, size=40)
+            frect(ctx, x - w / 2, 160 + dy, w, 46, P["ink"], 0.85 * k, r=23); text(ctx, head, x, 193 + dy, 30, P["white"], align="center", a=k)
+    if "left" in S.p: bubble(ctx, 480, 300 + dy, S.p["left"], back(prog(S.lt, la_, 0.5)), tail=-1, size=40)
+    if "right" in S.p: bubble(ctx, 1440, 300 + dy, S.p["right"], back(prog(S.lt, ra_, 0.5)), tail=1, size=40)
 
 
 # =============================== LEADERSHIP / ELECTIONS (Dec 7, 2026) ===============================
@@ -1823,7 +1825,193 @@ def farm_shot(ctx, S):
     layer(ctx, S, 1.0, m, push=0.06)
 
 
+# =============================== VOTING / HIGH COURT (Dec 9, 2026) ===============================
+def _robe(ctx, x, y, s, t, seed, raise_=0.0):
+    """Seated robed figure behind a bench; (x, y) = feet (hidden by the bench). raise_ 0..1 lifts the right hand to ask."""
+    bob = math.sin(t * 1.3 + seed) * 0.03
+    person(ctx, x, y, s, suit=P["ink"], t=t, seed=seed, la=(0.25, 0.9), ra=(lerp(0.25, 2.3, raise_), lerp(0.9, 0.5, raise_)),
+           hair=HAIR[seed % len(HAIR)], hairstyle=seed % 3, head_tilt=bob)
+    frect(ctx, x - 9 * s, y - 182 * s, 18 * s, 30 * s, P["white"])  # collar
+
+
+def justices_shot(ctx, S):
+    """High-court bench: nine generic robed justices behind a long raised bench before a drape; a lawyer at the lectern
+    in the foreground. p: asks [{"text", "seat" 0-8, "at"}] speech bubbles over a seat (the asker raises a hand; each bubble
+    fades when the next starts), reply + reply_at (bubble from the lectern), label (small banner, e.g. "ORAL ARGUMENT")."""
+    frect(ctx, -300, -300, W + 600, H + 600, P["cream"])
+    asks = S.p.get("asks", [])
+    times = [S.bt(a.get("at", i)) for i, a in enumerate(asks)]
+    def bg():
+        frect(ctx, -300, -300, W + 600, 900, P["brick2"])
+        for k in range(-3, 26): frect(ctx, k * 90, -300, 30, 900, shade(P["brick2"], 0.85))  # drape folds
+        for x in (-40, 1840): frect(ctx, x, -300, 120, 1000, P["stone"]); frect(ctx, x - 20, 120, 160, 24, shade(P["stone"], 0.9))
+        for x in (330, 960, 1590): frect(ctx, x - 50, -300, 100, 1000, P["stone"], 0.95); frect(ctx, x - 64, 110, 128, 20, shade(P["stone"], 0.88))
+        circle(ctx, 960, 210, 70, P["ochre2"]); circle(ctx, 960, 210, 58, P["paper"])  # generic scales plaque
+        line(ctx, 920, 200, 1000, 200, P["ochre2"], 5); line(ctx, 960, 168, 960, 250, P["ochre2"], 5)
+        frect(ctx, -300, 900, W + 600, 400, P["wood2"])
+        for k in range(-6, 30): line(ctx, k * 90, 900, k * 90 - 160, H + 40, shade(P["wood2"], 0.9), 3)
+    layer(ctx, S, 0.3, bg)
+    def bench():
+        xs = [220 + i * 185 for i in range(9)]
+        for i, x in enumerate(xs):
+            r = 0.0
+            for j, a in enumerate(asks):
+                if a.get("seat") == i:
+                    t0 = times[j]; t1 = times[j + 1] if j + 1 < len(times) else 1e9
+                    r = max(r, ss(prog(S.lt, t0 - 0.3, 0.4)) * (1 - ss(prog(S.lt, t1 - 0.3, 0.4))))
+            _robe(ctx, x, 720, 0.86, S.t, 60 + i, r)
+        frect(ctx, -300, 680, W + 600, 260, P["wood"]); frect(ctx, -300, 662, W + 600, 34, shade(P["wood"], 1.2))
+        for k in range(-1, 12): frect(ctx, 40 + k * 190, 720, 150, 180, shade(P["wood"], 1.08), r=6)
+    layer(ctx, S, 0.6, bench)
+    def front():
+        ra = S.bt(S.p.get("reply_at", 1e6)); talk = S.lt > ra
+        person(ctx, 960, 1150, 1.25, suit=P["navy2"], t=S.t, seed=31, tie=P["brick"], hair=HAIR[1],
+               la=(0.2, 0.4), ra=((0.8 + 0.2 * math.sin(S.t * 5)) if talk else 0.25, 0.7))
+        frect(ctx, 870, 930, 180, 220, P["wood2"], r=8); frect(ctx, 840, 910, 240, 36, shade(P["wood2"], 1.25), r=8)
+        line(ctx, 930, 910, 915, 850, P["grey2"], 5); circle(ctx, 913, 844, 9, P["ink"])
+        frect(ctx, 600, 1000, 160, 60, P["wood"], r=6); frect(ctx, 1160, 1000, 160, 60, P["wood"], r=6)
+    layer(ctx, S, 1.0, front)
+    lab = S.p.get("label")
+    if lab:
+        k = ss(prog(S.lt, 0.3, 0.5)); w = text_w(ctx, lab, 30) + 40
+        frect(ctx, W - 70 - w, H - 120, w, 48, P["ink"], 0.85 * k, r=24); text(ctx, lab, W - 70 - w / 2, H - 86, 30, P["white"], align="center", a=k)
+    for j, a in enumerate(asks):
+        t0 = times[j]; t1 = times[j + 1] if j + 1 < len(times) else 1e9
+        k = back(prog(S.lt, t0, 0.5)) * (1 - ss(prog(S.lt, t1 - 0.3, 0.3)))
+        x = 220 + a.get("seat", 4) * 185
+        w = text_w(ctx, a["text"], 42) + 70
+        bx = clamp(x, 60 + w / 2, W - 60 - w / 2)
+        bubble(ctx, bx, 370, a["text"], k, tail=1 if bx >= x else -1, size=42)
+    if "reply" in S.p:
+        k = back(prog(S.lt, S.bt(S.p["reply_at"]), 0.5))
+        bubble(ctx, 1380, 820, S.p["reply"], k, tail=-1, size=42)
+
+
+def _form(ctx, x, y, title, rows=6, rot=0.0):
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot)
+    frect(ctx, -280 + 10, -360 + 14, 560, 720, P["shadow"], 0.2, r=6)
+    frect(ctx, -280, -360, 560, 720, P["white"], r=6)
+    frect(ctx, -280, -360, 560, 90, P["navy2"], r=6); frect(ctx, -280, -290, 560, 20, P["navy2"])
+    sz = 44
+    while text_w(ctx, title, sz) > 500 and sz > 24: sz -= 1
+    text(ctx, title, 0, -302, sz, P["white"], align="center")
+    for k in range(rows):
+        yy = -220 + k * 62
+        text(ctx, ["NAME", "ADDRESS", "BIRTH DATE", "ID NUMBER", "PARTY", "SIGNATURE"][k % 6], -240, yy - 8, 20, P["grey2"])
+        line(ctx, -240, yy + 12, 240, yy + 12, P["grey"], 3)
+    ctx.restore()
+
+
+def two_forms_shot(ctx, S):
+    """Voter registration forms on a desk. Left "FEDERAL FORM": a pen ticks the box "I swear I am a U.S. citizen" at p['check_at'].
+    Right "STATE FORM": a proof-of-citizenship document (p['doc'], default "BIRTH CERTIFICATE") is clipped on at p['attach_at'].
+    p['mode'] "both" | "federal" | "state" (one form centred); optional p['stamp'] (e.g. "FEDERAL ONLY") on the state form at
+    p['stamp_at']; labels p['label_l'] / p['label_r'] over each form; p['x'] moves a single form (default 960)."""
+    frect(ctx, -300, -300, W + 600, H + 600, P["wood"])
+    layer(ctx, S, 0.3, lambda: [line(ctx, -300, y, W + 300, y + 40, P["wood2"], 3) for y in range(-100, H + 100, 70)])
+    mode = S.p.get("mode", "both")
+    fx = {"both": 560, "federal": S.p.get("x", 960)}.get(mode); sx = {"both": 1360, "state": S.p.get("x", 960)}.get(mode)
+    def m():
+        if fx is not None:
+            _form(ctx, fx, 600, "FEDERAL FORM", 5, -0.02)
+            bx, by = fx - 240, 600 + 130
+            frect(ctx, bx, by, 44, 44, P["white"]); ctx.rectangle(bx, by, 44, 44); ctx.set_line_width(4); col(ctx, P["ink"]); ctx.stroke()
+            text(ctx, "I swear I am a U.S. citizen", bx + 64, by + 34, 30, P["ink"])
+            line(ctx, fx - 240, 600 + 260, fx + 100, 600 + 260, P["ink"], 3); text(ctx, "under penalty of perjury", fx - 240, 600 + 300, 22, P["grey2"], bold=False, italic=True)
+            ca = S.bt(S.p.get("check_at", 0.5))
+            k = ss(prog(S.lt, ca, 0.5))
+            if k > 0: check_mark(ctx, bx + 22, by + 20, 1.2, P["teal"], a=k)
+            # pen
+            u = ss(prog(S.lt, ca - 1.0, 1.0)); out = ss(prog(S.lt, ca + 0.7, 0.8))
+            px = lerp(fx + 330, bx + 30, u) + out * 260 + 8 * math.sin(S.t * 18) * (1 if ca < S.lt < ca + 0.5 else 0)
+            py = lerp(by + 300, by + 30, u) + out * 200
+            ctx.save(); ctx.translate(px, py); ctx.rotate(-0.7)
+            frect(ctx, -12, -190, 24, 170, P["brick"], r=8); poly(ctx, [(-12, -20), (12, -20), (0, 12)], P["stone"]); ctx.restore()
+        if sx is not None:
+            _form(ctx, sx, 600, "STATE FORM", 5, 0.02)
+            aa = S.bt(S.p.get("attach_at", 1))
+            k = eo(prog(S.lt, aa, 0.7))
+            if k > 0:
+                ctx.save(); ctx.translate(lerp(sx + 900, sx + 120, k), lerp(380, 520, k)); ctx.rotate(0.06)
+                frect(ctx, -170 + 8, -120 + 10, 340, 240, P["shadow"], 0.2, r=6)
+                frect(ctx, -170, -120, 340, 240, P["cream"], r=6)
+                ctx.rectangle(-156, -106, 312, 212); ctx.set_line_width(3); col(ctx, P["ochre2"]); ctx.stroke()
+                doc = S.p.get("doc", "BIRTH CERTIFICATE")
+                text(ctx, doc, 0, -60, 26 if len(doc) > 12 else 34, P["ink"], family="Gelasio", align="center")
+                for j in range(3): line(ctx, -120, -10 + j * 34, 120 - j * 30, -10 + j * 34, P["grey"], 3)
+                poly(ctx, [(90, 50), (130, 50), (120, 100), (110, 85), (100, 100)], P["brick"])  # ribbon
+                ctx.restore()
+                if k >= 1:  # paper clip
+                    ctx.save(); ctx.translate(sx + 30, 420); ctx.rotate(0.2)
+                    rrect(ctx, -14, -50, 28, 100, 14); ctx.set_line_width(6); col(ctx, P["grey2"]); ctx.stroke(); ctx.restore()
+                    kt = back(prog(S.lt, aa + 0.8, 0.5))
+                    if kt > 0:
+                        ctx.save(); ctx.translate(sx + 120, 720); ctx.scale(kt, kt)
+                        lab = "PROOF OF CITIZENSHIP"; w = text_w(ctx, lab, 30) + 40
+                        frect(ctx, -w / 2, -30, w, 56, P["brick"], r=8); text(ctx, lab, 0, 10, 30, P["white"], align="center"); ctx.restore()
+            if "stamp" in S.p:
+                ks = prog(S.lt, S.bt(S.p.get("stamp_at", 2)), 0.25)
+                if ks > 0: stamp_mark(ctx, sx - 40, 880, 1.2 * (1.5 - 0.5 * eo(ks)), S.p["stamp"], c=P["ochre2"], a=ks)
+        for x, key, dflt, c in ((fx, "label_l", None, P["teal"]), (sx, "label_r", None, P["brick"])):
+            lab = S.p.get(key)
+            if x is not None and lab:
+                w = text_w(ctx, lab, 34) + 50
+                frect(ctx, x - w / 2, 150, w, 58, c, r=10); text(ctx, lab, x, 191, 34, P["white"], align="center")
+    layer(ctx, S, 1.0, m, push=0.05)
+
+
+def voter_rolls_shot(ctx, S):
+    """A voter-roll ledger: a magnifying glass scans down the rows from p['scan_at']; flagged rows turn red and are struck out at
+    p['strike_at']; at p['quiet_at'] a calendar (p['cal_head'] "DAYS BEFORE" / p['days'] "90") pops up and a QUIET PERIOD
+    band with a padlock drops across the ledger (p['quiet_label']). p['x'] ledger centre (default 1180)."""
+    frect(ctx, -300, -300, W + 600, H + 600, P["paper"])
+    layer(ctx, S, 0.3, lambda: [line(ctx, -300, k, W + 300, k, P["cream"], 2) for k in range(0, H, 54)])
+    cx = S.p.get("x", 1180)
+    sa = S.bt(S.p.get("scan_at", 0.2)); sk = S.bt(S.p.get("strike_at", 1e6)); qa = S.bt(S.p.get("quiet_at", 1e6))
+    rows = 11; flagged = {2, 6, 9}
+    def m():
+        frect(ctx, cx - 330 + 10, 170 + 14, 660, 860, P["shadow"], 0.2, r=8)
+        frect(ctx, cx - 330, 170, 660, 860, P["white"], r=8)
+        frect(ctx, cx - 330, 170, 660, 100, P["teal"], r=8); frect(ctx, cx - 330, 250, 660, 20, P["teal"])
+        text(ctx, "VOTER ROLLS", cx, 238, 50, P["white"], align="center", family="Gelasio")
+        rng = random.Random(4)
+        for i in range(rows):
+            y = 320 + i * 64
+            fl = i in flagged
+            ks = ss(prog(S.lt, sk + 0.25 * sorted(flagged).index(i), 0.4)) if fl else 0
+            if ks > 0: frect(ctx, cx - 300, y - 26, 600 * ks, 52, P["brick"], 0.18)
+            circle(ctx, cx - 270, y, 14, P["sage2"] if not fl or ks < 0.5 else P["brick"])
+            w1 = rng.uniform(160, 260); w2 = rng.uniform(90, 160)
+            line(ctx, cx - 230, y, cx - 230 + w1, y, P["grey2"], 12)
+            line(ctx, cx + 60, y, cx + 60 + w2, y, P["grey"], 12)
+            if ks > 0: line(ctx, cx - 250, y, cx - 250 + 520 * ks, y, P["brick2"], 6)
+        # magnifier
+        if S.lt > sa:
+            u = ((S.lt - sa) / 5.0) % 1.0
+            my = 320 + u * (rows - 1) * 64; mx = cx + 40 * math.sin(S.t * 1.7)
+            a = 1 - ss(prog(S.lt, qa - 0.2, 0.4))
+            if a > 0:
+                circle(ctx, mx, my, 70, P["sky"], 0.35 * a)
+                ctx.arc(mx, my, 70, 0, 2 * math.pi); ctx.set_line_width(12); col(ctx, P["ink"], a); ctx.stroke()
+                line(ctx, mx + 50, my + 50, mx + 130, my + 130, P["ink"], 22, a)
+        kq = eo(prog(S.lt, qa, 0.6))
+        if kq > 0:
+            yb = lerp(-200, 560, kq)
+            frect(ctx, cx - 400, yb - 60, 800, 120, P["ochre"], 0.95, r=10)
+            ctx.save(); ctx.rectangle(cx - 400, yb - 60, 800, 120); ctx.clip(); ctx.new_path()
+            for k in range(-1, 9): poly(ctx, [(cx - 400 + k * 110, yb - 60), (cx - 340 + k * 110, yb - 60), (cx - 400 + k * 110 + 20, yb + 60), (cx - 460 + k * 110 + 20, yb + 60)], P["ink"], 0.08)
+            ctx.restore(); ctx.new_path()
+            ctx.save(); ctx.translate(cx - 320, yb + 4); padlock(ctx, 0, 0, 1.2, closed=ss(prog(S.lt, qa + 0.6, 0.4))); ctx.restore(); ctx.new_path()
+            text(ctx, S.p.get("quiet_label", "QUIET PERIOD"), cx + 70, yb + 22, 56, P["ink"], align="center"); ctx.new_path()
+    layer(ctx, S, 1.0, m, push=0.05)
+    kc = back(prog(S.lt, qa + 0.2, 0.6))
+    if kc > 0:
+        ctx.save(); ctx.translate(S.p.get("cal_x", 360), 620); ctx.scale(kc, kc)
+        calendar(ctx, 0, 0, 1.3, S.p.get("cal_head", "DAYS BEFORE"), S.p.get("days", "90"), c=P["brick"]); ctx.restore()
+
+
 SHOTS = {
+    "justices": justices_shot, "two_forms": two_forms_shot, "voter_rolls": voter_rolls_shot,
     "capitol": capitol_shot, "us_map": us_map_shot, "wind_farm": wind_farm_shot, "river_gate": river_gate_shot,
     "datacenter": datacenter_shot, "both_ways": both_ways_shot, "signing": signing_shot, "chamber": chamber_shot,
     "coalition": coalition_shot, "paperwork": paperwork_shot, "courthouse": courthouse_shot, "permit": permit_shot,

@@ -1,0 +1,480 @@
+{
+  "date": "2026-12-09",
+  "slug": "2026-12-09-supreme-court-arizona-proof-of-citizenship",
+  "tag": "POLITICS",
+  "title": "Supreme Court Weighs Arizona's Proof-of-Citizenship Law",
+  "subtitle": "What the case decides about registering to vote, and what the justices said",
+  "title_caption": "Daily Political Briefing  |  December 9, 2026",
+  "title_narration": "Welcome to today's political briefing. On Tuesday, the Supreme Court heard a challenge to an Arizona law that requires documents proving citizenship to register to vote, and lets officials remove suspected noncitizens from the rolls close to an election. Here is what is at stake, and what the justices said.",
+  "title_shots": [
+    {
+      "type": "courthouse",
+      "at": 0,
+      "days": 0
+    },
+    {
+      "type": "two_forms",
+      "at": 1,
+      "mode": "both",
+      "check_at": 1.3,
+      "attach_at": 1.7
+    },
+    {
+      "type": "justices",
+      "at": 2,
+      "label": "ORAL ARGUMENT"
+    }
+  ],
+  "thumb_line1": "PROOF TO VOTE?",
+  "thumb_line2": "SUPREME COURT",
+  "thumb_icon": "gavel",
+  "thumb": {
+    "unit": 5,
+    "t": 4.0
+  },
+  "slides": [
+    {
+      "title": "The Case",
+      "bullets": [
+        "Argued Tuesday, Dec. 8: Republican National Committee v. Mi Familia Vota",
+        "The RNC defends Arizona's 2022 law, backed by the Trump administration",
+        "Challenged by voting rights groups and the Democratic National Committee",
+        "Lower courts ruled key parts violate the National Voter Registration Act"
+      ],
+      "caption": "Sources: CBS News, Roll Call, SCOTUSblog, NPR",
+      "narration": "The case is Republican National Committee versus Mi Familia Vota, and it centers on a law Arizona passed in twenty twenty two. The Republican National Committee is defending that law, with support from the Trump administration. Voting rights groups and the Democratic National Committee challenged it. Lower courts ruled that key parts violate federal law, and now the Supreme Court is reviewing those rulings.",
+      "shots": [
+        {
+          "type": "courthouse",
+          "at": 0,
+          "days": 0,
+          "calendar": [
+            "ARGUED",
+            "DEC 8"
+          ],
+          "calendar_at": 0.3
+        },
+        {
+          "type": "statements",
+          "at": 1,
+          "left": "DEFEND THE LAW",
+          "left_at": 1.2,
+          "right": "IT BREAKS FEDERAL LAW",
+          "right_at": 2.1,
+          "left_head": "REPUBLICAN NATIONAL COMMITTEE",
+          "right_head": "VOTING RIGHTS GROUPS",
+          "drop": 260
+        },
+        {
+          "type": "court_ladder",
+          "at": 3,
+          "levels": [
+            "LOWER COURTS",
+            "APPEALS COURT",
+            "SUPREME COURT"
+          ],
+          "stamps": [
+            {
+              "text": "RULED AGAINST",
+              "at": 3.1
+            },
+            {
+              "text": "RULED AGAINST",
+              "at": 3.4
+            },
+            {
+              "text": "UNDER REVIEW",
+              "at": 3.75,
+              "color": "ochre2"
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "text": "Argued Tuesday, Dec. 8",
+          "sub": "Republican National Committee v. Mi Familia Vota",
+          "at": 0,
+          "delay": 1.0
+        },
+        {
+          "text": "Trump administration backs the RNC",
+          "at": 1.3
+        }
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "Two Kinds of Forms",
+      "bullets": [
+        "The 1993 National Voter Registration Act created a federal mail-in form",
+        "Every state must accept the federal form",
+        "Federal form: a sworn statement of citizenship, no documents",
+        "State forms may require only information that is 'necessary'"
+      ],
+      "caption": "Sources: SCOTUSblog, CBS News, Roll Call",
+      "narration": "It starts with a nineteen ninety three federal law, the National Voter Registration Act. It created a national mail-in registration form that every state must accept. On that federal form, people swear under penalty of perjury that they are citizens, but they do not have to show documents. States can also use their own forms. But the federal law says those forms may require only the information that is necessary to judge whether someone is eligible.",
+      "shots": [
+        {
+          "type": "two_forms",
+          "at": 0,
+          "mode": "federal",
+          "check_at": 1.6,
+          "label_l": "ACCEPTED IN EVERY STATE",
+          "x": 1300
+        },
+        {
+          "type": "two_forms",
+          "at": 3,
+          "mode": "state",
+          "x": 1300,
+          "attach_at": 1000,
+          "label_r": "STATE FORMS"
+        }
+      ],
+      "facts": [
+        {
+          "text": "1993 law: one federal form",
+          "sub": "Every state must accept it",
+          "at": 1,
+          "delay": 0.6
+        },
+        {
+          "text": "Federal form: a sworn statement",
+          "sub": "No documents required",
+          "at": 2,
+          "color": "2f6f73"
+        },
+        {
+          "text": "State forms: only what's “necessary”",
+          "at": 3.4
+        }
+      ],
+      "facts_pos": "bl"
+    },
+    {
+      "title": "Arizona's Rules",
+      "bullets": [
+        "2013: Supreme Court ruled 7-2 Arizona could not add proof to the federal form",
+        "2018: court settlement to register people for federal elections without proof",
+        "2022 law: documentary proof of citizenship on the state form",
+        "2022 law: regular citizenship checks of the voter rolls"
+      ],
+      "caption": "Sources: CBS News, NPR, Roll Call, SCOTUSblog",
+      "narration": "Arizona has long wanted more proof. In twenty thirteen, the Supreme Court ruled seven to two that it could not add a proof of citizenship requirement to the federal form. In twenty eighteen, Arizona agreed in a court settlement to register people for federal elections without that proof. Then in twenty twenty two, it passed a new law requiring documents such as a birth certificate or passport on the state form, and regular citizenship checks of the voter rolls.",
+      "shots": [
+        {
+          "type": "timeline",
+          "at": 0,
+          "y": 600,
+          "nodes": [
+            {
+              "year": "1993",
+              "label": "Federal voter registration law",
+              "at": 0
+            },
+            {
+              "year": "2013",
+              "label": "Court rules 7-2 against Arizona",
+              "at": 1
+            },
+            {
+              "year": "2018",
+              "label": "Court settlement",
+              "at": 2
+            },
+            {
+              "year": "2022",
+              "label": "New Arizona law",
+              "at": 3
+            }
+          ]
+        },
+        {
+          "type": "two_forms",
+          "at": 3.3,
+          "mode": "state",
+          "attach_at": 3.45,
+          "label_r": "ARIZONA STATE FORM",
+          "x": 1400
+        },
+        {
+          "type": "voter_rolls",
+          "at": 3.72,
+          "scan_at": 3.72,
+          "x": 1340
+        }
+      ],
+      "facts": [
+        {
+          "text": "2013: Court ruled 7 to 2 against Arizona",
+          "sub": "No proof requirement added to the federal form",
+          "at": 1,
+          "delay": 0.8
+        },
+        {
+          "text": "2022 law: documents on the state form",
+          "sub": "Such as a birth certificate or passport",
+          "at": 3.35
+        }
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "The 90-Day Window",
+      "bullets": [
+        "Federal law: systematic removal programs must end 90 days before a federal election",
+        "Arizona's law would allow removing suspected noncitizens inside that window",
+        "RNC: noncitizens were never eligible voters in the first place",
+        "Challengers: the quiet period lets mistakes be fixed before the vote"
+      ],
+      "caption": "Sources: SCOTUSblog, CBS News, Roll Call, NPR",
+      "narration": "The second question is about timing. Federal law says states must finish any program that systematically removes ineligible voters at least ninety days before a federal election. Arizona's law would let officials keep removing suspected noncitizens during that window. The Republican National Committee argues that noncitizens were never eligible voters, so the window does not protect them. The challengers argue the quiet period exists so mistakes can be fixed before an election.",
+      "shots": [
+        {
+          "type": "voter_rolls",
+          "at": 0,
+          "scan_at": 0.1,
+          "quiet_at": 1.45,
+          "x": 1240,
+          "cal_x": 380
+        },
+        {
+          "type": "voter_rolls",
+          "at": 2,
+          "scan_at": 2,
+          "quiet_at": 0,
+          "strike_at": 2.3,
+          "x": 1240,
+          "cal_x": 380
+        },
+        {
+          "type": "statements",
+          "at": 3,
+          "drop": 260,
+          "left": "NEVER ELIGIBLE",
+          "left_at": 3.2,
+          "right": "CATCH MISTAKES FIRST",
+          "right_at": 4.15,
+          "left_head": "REPUBLICAN NATIONAL COMMITTEE",
+          "right_head": "CHALLENGERS"
+        }
+      ],
+      "facts": [
+        {
+          "text": "No systematic removals within 90 days",
+          "sub": "Of a federal election, under the 1993 law",
+          "at": 1,
+          "delay": 1.2
+        }
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "Inside the Courtroom",
+      "bullets": [
+        "Several conservative justices sounded open to Arizona's position",
+        "Roberts: a fan who catches a pass is not an 'ineligible receiver'",
+        "Gorsuch compared the rule to proving you can work in the U.S.",
+        "Trump administration: a state can ask for more than a sworn promise"
+      ],
+      "caption": "Sources: NPR, CBS News, Roll Call, Washington Examiner",
+      "narration": "In the courtroom, several conservative justices sounded open to Arizona's position. Chief Justice John Roberts compared a noncitizen on the rolls to a fan who runs onto a football field and catches a pass, saying you would not call him an ineligible receiver. Justice Neil Gorsuch noted that people must show documents to prove they can work in this country. And a lawyer for the Trump administration argued that a state may ask for more than a sworn promise.",
+      "shots": [
+        {
+          "type": "justices",
+          "at": 0,
+          "label": "ORAL ARGUMENT"
+        },
+        {
+          "type": "justices",
+          "at": 1,
+          "asks": [
+            {
+              "text": "A FAN, NOT A RECEIVER",
+              "seat": 4,
+              "at": 1.25
+            },
+            {
+              "text": "LIKE PROVING YOU CAN WORK",
+              "seat": 6,
+              "at": 2
+            }
+          ]
+        },
+        {
+          "type": "two_forms",
+          "at": 3,
+          "mode": "both",
+          "check_at": 3.1,
+          "attach_at": 3.5,
+          "label_l": "A SWORN PROMISE",
+          "label_r": "PLUS ONE DOCUMENT"
+        }
+      ],
+      "facts": [
+        {
+          "text": "Several conservatives open to Arizona",
+          "at": 0,
+          "delay": 0.8
+        }
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "The Other Side of the Bench",
+      "bullets": [
+        "The three liberal justices sounded skeptical of Arizona's position",
+        "Kagan asked whether a state could require a polygraph test",
+        "Kavanaugh, a conservative, also questioned the 90-day window",
+        "Reports differed on how firm a majority for Arizona might be"
+      ],
+      "caption": "Sources: CBS News, Gray DC, NPR, Roll Call, Washington Examiner",
+      "narration": "The court's three liberal justices sounded skeptical. Justice Elena Kagan asked the administration's lawyer whether, under his reasoning, a state could require something like a polygraph test. Justice Brett Kavanaugh, a conservative, also questioned the purpose of the ninety day window. Several reports said a majority appeared sympathetic to Arizona, while others said the outcome was harder to call.",
+      "shots": [
+        {
+          "type": "justices",
+          "at": 0,
+          "asks": [
+            {
+              "text": "A POLYGRAPH TEST?",
+              "seat": 1,
+              "at": 1.3
+            }
+          ]
+        },
+        {
+          "type": "justices",
+          "at": 2,
+          "asks": [
+            {
+              "text": "WHY 90 DAYS?",
+              "seat": 7,
+              "at": 2.2
+            }
+          ]
+        },
+        {
+          "type": "court_ladder",
+          "at": 3,
+          "levels": [
+            "LOWER COURTS",
+            "APPEALS COURT",
+            "SUPREME COURT"
+          ],
+          "stamps": [
+            {
+              "text": "RULED AGAINST",
+              "at": 3
+            },
+            {
+              "text": "RULED AGAINST",
+              "at": 3
+            },
+            {
+              "text": "UNDECIDED",
+              "at": 3.5,
+              "color": "ochre2"
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "text": "Liberal justices sounded skeptical",
+          "at": 0,
+          "delay": 0.8,
+          "color": "2f6f73"
+        }
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "What Comes Next",
+      "bullets": [
+        "A decision is expected by the end of June",
+        "Trump has pushed a national proof-of-citizenship requirement",
+        "Arizona says its rules make sure only citizens vote",
+        "Challengers warn eligible citizens could be kept off the rolls"
+      ],
+      "caption": "Sources: CBS News, Roll Call, Washington Examiner, SCOTUSblog",
+      "narration": "A decision is expected by the end of June. The case comes as President Trump has pushed for a national proof of citizenship requirement, through executive action and legislation. Arizona says its measures ensure that only citizens vote, while challengers warn they could keep eligible citizens off the rolls.",
+      "shots": [
+        {
+          "type": "courthouse",
+          "at": 0,
+          "days": 0,
+          "calendar": [
+            "DECISION BY",
+            "JUNE"
+          ],
+          "calendar_at": 0.3
+        },
+        {
+          "type": "capitol",
+          "at": 1,
+          "mood": "day"
+        },
+        {
+          "type": "statements",
+          "at": 2,
+          "left": "ONLY CITIZENS VOTE",
+          "left_at": 2.1,
+          "right": "KEEP ELIGIBLE VOTERS",
+          "right_at": 2.55,
+          "left_head": "ARIZONA",
+          "right_head": "CHALLENGERS",
+          "drop": 260
+        }
+      ],
+      "facts": [
+        {
+          "text": "Ruling expected by end of June",
+          "at": 0,
+          "delay": 1.0
+        },
+        {
+          "text": "Trump seeks national proof rule",
+          "sub": "Through executive action and legislation",
+          "at": 1
+        }
+      ],
+      "facts_pos": "tl"
+    }
+  ],
+  "debate": {
+    "title": "Supporters vs Critics",
+    "left_head": "SUPPORTERS SAY",
+    "left": [
+      "Only citizens may vote",
+      "One document is a normal check",
+      "Noncitizens were never eligible"
+    ],
+    "right_head": "CRITICS SAY",
+    "right": [
+      "A sworn statement is enough",
+      "Papers can be hard to get",
+      "Purges can hit eligible voters"
+    ],
+    "caption": "Sources: CBS News, Roll Call, SCOTUSblog, NPR",
+    "narration": "Supporters, including the Republican National Committee and the Trump administration, argue that only citizens may vote, that asking for one document is a normal check, and that noncitizens were never eligible, so removing them is allowed at any time. Critics, including voting rights groups and the Democratic National Committee, argue that a sworn statement is enough under federal law, that documents can be hard for some citizens to get, and that removals close to an election can knock eligible voters off the rolls.",
+    "left_at": 0,
+    "right_at": 1
+  },
+  "closing": {
+    "question": "Should states be able to require proof of citizenship to register, or is a sworn statement enough?",
+    "caption": "Next: the Supreme Court's decision, expected by the end of June",
+    "narration": "So what do you think? Should states be able to require documents proving citizenship to register, or is a sworn statement enough? Let us know in the comments, and subscribe for a balanced political briefing every day.",
+    "question_at": 1
+  },
+  "sources": [
+    "CBS News - Supreme Court weighs Arizona laws aimed at addressing noncitizen voting (Dec. 8, 2026) https://www.cbsnews.com/news/supreme-court-arizona-proof-of-citizenship-non-citizens/",
+    "Roll Call - High court weighs Arizona push to tighten voting rules (Dec. 8, 2026) https://rollcall.com/2026/12/08/high-court-weighs-arizona-push-to-tighten-voting-rules",
+    "NPR (via KCLU) - Supreme Court heads toward possibly dismantling another federal voting law (Dec. 8, 2026) https://www.kclu.org/politics/2026-12-08/supreme-court-heads-toward-possibly-dismantling-another-federal-voting-law",
+    "SCOTUSblog - Justices to consider voting requirements in Arizona (Dec. 4, 2026) https://www.scotusblog.com/2026/12/justices-to-consider-voting-requirements-in-arizona/",
+    "SCOTUSblog - Republican National Committee v. Mi Familia Vota, No. 25-1017 (case page) https://www.scotusblog.com/cases/republican-national-committee-v-mi-familia-vota-2/",
+    "Washington Examiner - Supreme Court appears dubious of effort to strike Arizona's proof-of-citizenship voting law (Dec. 8, 2026) https://www.washingtonexaminer.com/news/supreme-court/4826287/supreme-court-arizona-proof-of-citizenship-noncitizen-voting-law/",
+    "Gray DC (13abc) - Justices appear split in Arizona proof-of-citizenship voting case (Dec. 8, 2026) https://www.13abc.com/2026/12/08/justices-appear-split-arizona-proof-of-citizenship-voting-case/",
+    "Fox News - Supreme Court hears Arizona proof of citizenship voter case arguments (Dec. 8, 2026) https://www.foxnews.com/politics/rnc-presses-supreme-court-uphold-proof-citizenship-push-protect-vote-2028"
+  ]
+}
