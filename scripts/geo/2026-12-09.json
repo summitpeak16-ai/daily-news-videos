@@ -1,0 +1,226 @@
+{
+ "date": "2026-12-09",
+ "slug": "2026-12-09-geo",
+ "format": "explainer",
+ "brand": [
+  "DONBRER",
+  "GEOPOLITICS"
+ ],
+ "handle": "@DonBrerStudios",
+ "tagline": "ONE MAP. ONE STORY. EVERY DAY.",
+ "arcs": false,
+ "hook": [
+  "A GOLD MINE ON",
+  "A DISPUTED LINE"
+ ],
+ "title": "Pakistan's Gold Mine Sits on a Border Afghanistan Rejects 🇵🇰🇦🇫",
+ "question": "Is the Durand Line a settled border, or still an open question?",
+ "intro": "Last weekend, gunmen stormed a giant gold and copper mine in *Pakistan*. Pakistan blamed *Afghanistan*, and bombed it. Here's the puzzle: the mine sits beside a border Afghanistan has *never accepted*.",
+ "stories": [
+  {
+   "country": "PAKISTAN · AFGHANISTAN",
+   "place": "REKO DIQ",
+   "lat": 29.14,
+   "lon": 62.1125,
+   "zoom": 15000,
+   "hl": [
+    [
+     "PAK",
+     "blue"
+    ],
+    [
+     "AFG",
+     "red"
+    ]
+   ],
+   "pins": [],
+   "measure": [
+    {
+     "a": [
+      29.14,
+      62.1125
+     ],
+     "b": [
+      29.4254,
+      62.3734
+     ],
+     "label": "≈25 MILES"
+    }
+   ],
+   "text": "Look at the map. This is *Pakistan*, and this is *Afghanistan*. In the desert of Balochistan sits *Reko Diq*, one of the world's biggest untapped *copper and gold* deposits, about *25 miles* from the Afghan border."
+  },
+  {
+   "country": "PAKISTAN",
+   "place": "REKO DIQ",
+   "lat": 29.14,
+   "lon": 62.1125,
+   "zoom": 2400,
+   "hl": [
+    [
+     "PAK",
+     "blue"
+    ],
+    [
+     "AFG",
+     "red"
+    ]
+   ],
+   "pins": [
+    [
+     33.69,
+     73.05,
+     "ISLAMABAD"
+    ]
+   ],
+   "measure": [
+    {
+     "a": [
+      29.14,
+      62.1125
+     ],
+     "b": [
+      33.69,
+      73.05
+     ],
+     "label": "≈720 MILES"
+    }
+   ],
+   "text": "And it's more than *700 miles* from the capital, *Islamabad*. Canadian miner *Barrick* owns half; Pakistan owns the rest."
+  },
+  {
+   "country": "PAKISTAN",
+   "place": "CHAGAI · BALOCHISTAN",
+   "lat": 29.14,
+   "lon": 62.1125,
+   "zoom": 6000,
+   "hl": [
+    [
+     "PAK",
+     "blue"
+    ],
+    [
+     "AFG",
+     "red"
+    ]
+   ],
+   "card": "8 hostages killed: 1 Australian, 2 South Africans, 5 Pakistanis. The BLF claimed the attack",
+   "sources": "AP · Al Jazeera",
+   "text": "The attackers seized workers at the mine camp. *Eight hostages* died, including an *Australian* and two *South Africans*. A Baloch separatist group, the *BLF*, claimed the attack."
+  },
+  {
+   "country": "AFGHANISTAN · PAKISTAN",
+   "place": "DURAND LINE · KHYBER",
+   "lat": 34.08,
+   "lon": 71.15,
+   "zoom": 3000,
+   "year": "1893",
+   "hl": [
+    [
+     "PAK",
+     "blue"
+    ],
+    [
+     "AFG",
+     "red"
+    ]
+   ],
+   "text": "So why blame Kabul? Go back to *1893*. A British official, *Mortimer Durand*, drew a line between British India and Afghanistan, about *1,600 miles* long. It cut the *Pashtun* homeland in two."
+  },
+  {
+   "country": "AFGHANISTAN",
+   "place": "KABUL",
+   "lat": 34.53,
+   "lon": 69.17,
+   "zoom": 4500,
+   "year": "1947",
+   "hl": [
+    [
+     "AFG",
+     "red"
+    ],
+    [
+     "PAK",
+     "blue"
+    ]
+   ],
+   "card": "Afghanistan was the only UN member to vote against Pakistan joining in 1947",
+   "sources": "Britannica · National Geographic",
+   "text": "When Pakistan was born in *1947*, Afghanistan was the only country to vote *against* it joining the UN. Kabul still doesn't recognize the *Durand Line* as its border."
+  },
+  {
+   "country": "AFGHANISTAN",
+   "place": "NIMROZ",
+   "lat": 30.96,
+   "lon": 61.86,
+   "zoom": 6000,
+   "hl": [
+    [
+     "AFG",
+     "red"
+    ],
+    [
+     "PAK",
+     "blue"
+    ]
+   ],
+   "pins": [
+    [
+     29.14,
+     62.1125,
+     "REKO DIQ"
+    ]
+   ],
+   "card": "Pakistan: 'more than three dozen' militants killed. Kabul: 3 soldiers killed, denies hosting militants",
+   "sources": "Al Jazeera · AP",
+   "text": "On Monday night, Pakistan says it hit a *terrorist complex* in Afghanistan's *Nimroz* province, killing more than *three dozen* militants. The Taliban say *three soldiers* died, and deny hosting militants."
+  },
+  {
+   "country": "PAKISTAN",
+   "place": "NUSHKI",
+   "lat": 29.555,
+   "lon": 66.02,
+   "zoom": 7000,
+   "hl": [
+    [
+     "PAK",
+     "blue"
+    ],
+    [
+     "AFG",
+     "red"
+    ]
+   ],
+   "card": "Kabul claims a strike on an ISI-linked site in Nushki; not independently verified",
+   "sources": "Al Jazeera · Reuters",
+   "text": "But here's the strangest part. Kabul says it struck back at *Nushki*, a Pakistani town about *15 miles* from the same line. Both sides are bombing across a border only *one* of them accepts."
+  },
+  {
+   "country": "PAKISTAN · AFGHANISTAN",
+   "place": "DURAND LINE · CHAMAN",
+   "lat": 30.92,
+   "lon": 66.45,
+   "zoom": 2400,
+   "hl": [
+    [
+     "PAK",
+     "blue"
+    ],
+    [
+     "AFG",
+     "red"
+    ]
+   ],
+   "pins": [
+    [
+     34.53,
+     69.17,
+     "KABUL"
+    ]
+   ],
+   "card": "Pakistan's defence minister declared 'open war' in February 2026",
+   "sources": "NPR · Euronews",
+   "text": "It's the latest round in a fight that flared in *February*, when Pakistan's defence minister declared *open war*. Islamabad calls the line a settled border. Kabul says it never agreed."
+  }
+ ],
+ "outro": "So, is the Durand Line a *settled border*, or still an *open question*? Tell me in the comments, and follow for more maps like this."
+}
