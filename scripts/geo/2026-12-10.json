@@ -1,0 +1,221 @@
+{
+ "date": "2026-12-10",
+ "slug": "2026-12-10-geo",
+ "format": "explainer",
+ "brand": [
+  "DONBRER",
+  "GEOPOLITICS"
+ ],
+ "handle": "@DonBrerStudios",
+ "tagline": "ONE MAP. ONE STORY. EVERY DAY.",
+ "arcs": false,
+ "hook": [
+  "DEFEND FINLAND",
+  "FROM SWEDEN?"
+ ],
+ "title": "Why NATO Defends Finland From a Base in Sweden 🇫🇮🇸🇪",
+ "question": "Is a NATO force waiting in Sweden close enough, or too far away?",
+ "intro": "Russia is building up army bases near *Finland*. And NATO's newest force to defend Finland doesn't even live there. It lives in *Sweden*.",
+ "stories": [
+  {
+   "country": "FINLAND · RUSSIA",
+   "place": "FINLAND",
+   "lat": 64.0,
+   "lon": 27.5,
+   "zoom": 2400,
+   "hl": [
+    [
+     "FIN",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "card": "Finland shares a 1,340 km land border with Russia, the longest of any NATO member",
+   "sources": "Reuters · Forces News",
+   "text": "Look at the map. This is *Finland*, and this is *Russia*. They share about *830 miles* of border, the longest of any *NATO* country."
+  },
+  {
+   "country": "RUSSIA",
+   "place": "KAMENKA",
+   "lat": 60.6,
+   "lon": 29.1,
+   "zoom": 5500,
+   "hl": [
+    [
+     "RUS",
+     "red"
+    ],
+    [
+     "FIN",
+     "blue"
+    ]
+   ],
+   "card": "Satellite images show Russia expanding five military sites near Finland and Norway",
+   "sources": "Reuters · Meduza",
+   "text": "Satellite images show Russia expanding *five military sites* along this frontier. At *Kamenka*, about *37 miles* from Finland, a division is getting new firing ranges. Near *Petrozavodsk*, a whole forest was cleared for a new military town."
+  },
+  {
+   "country": "RUSSIA",
+   "place": "ST. PETERSBURG",
+   "lat": 59.94,
+   "lon": 30.31,
+   "zoom": 5000,
+   "year": "2023",
+   "hl": [
+    [
+     "RUS",
+     "red"
+    ],
+    [
+     "FIN",
+     "blue"
+    ]
+   ],
+   "card": "Putin: 'There were no problems there. Now there will be' — announcing a Leningrad Military District",
+   "sources": "RFE/RL · Kyiv Independent",
+   "text": "Moscow calls it a response. In *2023*, after Finland joined NATO, Putin said there had been *no problems* with Finland. Now there will be, he said."
+  },
+  {
+   "country": "FINLAND",
+   "place": "OULU",
+   "lat": 65.01,
+   "lon": 25.47,
+   "zoom": 8500,
+   "hl": [
+    [
+     "FIN",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ],
+    [
+     "SWE",
+     "blue"
+    ]
+   ],
+   "measure": [
+    {
+     "a": [
+      65.01,
+      25.47
+     ],
+     "b": [
+      64.8,
+      29.95
+     ],
+     "label": "≈130 MILES"
+    }
+   ],
+   "text": "Now look closer. Here, Finland gets narrow. From the Russian border to the sea at *Oulu* is only about *130 miles*. Cut that line, and the north is severed, along with the railway to *Sweden*."
+  },
+  {
+   "country": "FINLAND",
+   "place": "SUOMUSSALMI",
+   "lat": 64.89,
+   "lon": 28.91,
+   "zoom": 6000,
+   "year": "1939",
+   "hl": [
+    [
+     "FIN",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "card": "Soviet plan: take Oulu, split Finland in two and cut its rail link to Sweden",
+   "sources": "PBS · Warfare History Network",
+   "text": "In *1939*, Stalin tried exactly that. Soviet divisions pushed in at *Suomussalmi*, aiming to *cut Finland in two*. Finnish ski troops trapped them on frozen forest roads, and the attack collapsed."
+  },
+  {
+   "country": "SWEDEN",
+   "place": "BODEN",
+   "lat": 65.83,
+   "lon": 21.69,
+   "zoom": 14000,
+   "hl": [
+    [
+     "SWE",
+     "blue"
+    ],
+    [
+     "FIN",
+     "blue"
+    ]
+   ],
+   "pins": [
+    [
+     65.85,
+     24.15,
+     "TORNIO"
+    ]
+   ],
+   "measure": [
+    {
+     "a": [
+      65.83,
+      21.69
+     ],
+     "b": [
+      65.85,
+      24.15
+     ],
+     "label": "≈70 MILES"
+    }
+   ],
+   "text": "But here's the strangest part. NATO's new land force for Finland is based in *Boden*, in Sweden, about *70 miles* from the Finnish border at *Tornio*, right at the top of that same waist."
+  },
+  {
+   "country": "FINLAND",
+   "place": "ROVAJÄRVI",
+   "lat": 66.5,
+   "lon": 26.6,
+   "zoom": 5200,
+   "hl": [
+    [
+     "FIN",
+     "blue"
+    ],
+    [
+     "SWE",
+     "blue"
+    ]
+   ],
+   "card": "About 350 troops now, aiming for 600, up to about 5,000 pending political decisions, its commander says",
+   "sources": "Reuters · Forces News",
+   "text": "This month, it drilled with Finnish troops for the first time, in *Lapland*. It has about *350 troops* now, and could grow to around *5,000*, its commander says."
+  },
+  {
+   "country": "FINLAND · RUSSIA",
+   "place": "FINNISH BORDER",
+   "lat": 64.5,
+   "lon": 29.5,
+   "zoom": 3200,
+   "hl": [
+    [
+     "FIN",
+     "blue"
+    ],
+    [
+     "SWE",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "card": "Analyst: the new bases could eventually bring tens of thousands more Russian troops to the area",
+   "sources": "Reuters · Forces News",
+   "text": "He says it would cross the border *quick enough*. Russia's defence ministry didn't comment. But analysts say the new bases could one day hold *tens of thousands* more troops."
+  }
+ ],
+ "outro": "So, is a NATO force waiting in Sweden *close enough*, or *too far away*? Tell me in the comments, and follow for more maps like this."
+}
