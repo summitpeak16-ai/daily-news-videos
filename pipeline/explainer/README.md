@@ -82,6 +82,8 @@ Change shots every 1–2 sentences (roughly every 8–15 s). Preview the busiest
 | `justices` | high-court bench: nine generic robed justices before a drape, lawyer at the lectern; the asker raises a hand | `asks` [{text, seat 0-8, at}] (bubbles, each fades when the next starts), `reply` + `reply_at`, `label` |
 | `two_forms` | voter registration forms on a desk: FEDERAL FORM (pen ticks "I swear I am a U.S. citizen") vs STATE FORM (birth certificate clipped on, PROOF OF CITIZENSHIP tag) | `mode` both/federal/state, `x` (single-form position), `check_at`, `attach_at`, `doc`, `stamp` + `stamp_at`, `label_l`/`label_r` |
 | `voter_rolls` | voter-roll ledger: magnifier scans rows, flagged rows struck out in red; QUIET PERIOD band + padlock drops, "DAYS BEFORE / 90" calendar | `scan_at`, `strike_at`, `quiet_at`, `quiet_label`, `days`, `cal_head`, `x`, `cal_x` |
+| `vote_threshold` | paper tally board: YES / NO bars rise with ticking counters, optional dashed "60 NEEDED" line, PASSED/FAILED stamp | `yes`, `no`, `seats` (100; 435 for the House), `need` (0 = no line), `count_at`, `stamp` + `stamp_at`, `stamp_color` (teal/brick...), `stamp_y`, `label`, `x` |
+| `funding_pipe` | war-funding pipeline: coins flow from a domed legislature along a pipe that forks to OFFENSIVE OPERATIONS (target) and DEFENSE (shield); a valve shuts the offensive branch (red X); supply crates stack up | `valve_at`, `crates_at`, `top`, `bottom`, `crates` (default "MUNITIONS") |
 | `debate` | balance scale, supporter/critic figures, point cards (auto from `debate`) | — |
 | `closing` | sunrise hilltop, question, comment/subscribe buttons (auto from `closing`) | — |
 

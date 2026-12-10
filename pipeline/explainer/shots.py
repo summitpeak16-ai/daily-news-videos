@@ -2010,7 +2010,127 @@ def voter_rolls_shot(ctx, S):
         calendar(ctx, 0, 0, 1.3, S.p.get("cal_head", "DAYS BEFORE"), S.p.get("days", "90"), c=P["brick"]); ctx.restore()
 
 
+# =============================== VOTES & WAR FUNDING (Dec 10, 2026) ===============================
+def vote_threshold_shot(ctx, S):
+    """Vote tally gauge on a paper board: a YES bar and a NO bar rise (counters tick up) from p['count_at'] to p['yes'] / p['no']
+    out of p['seats'] (default 100). Optional dashed threshold line p['need'] (e.g. 60) labelled "<need> NEEDED" (0 = none).
+    At p['stamp_at'] a stamp p['stamp'] (e.g. "FAILED", "PASSED") lands, colour p['stamp_color'] (default brick).
+    p['label'] header (e.g. "SENATE TEST VOTE"), p['x'] board centre (default 1150)."""
+    frect(ctx, -300, -300, W + 600, H + 600, P["paper"])
+    layer(ctx, S, 0.3, lambda: [line(ctx, -300, y, W + 300, y, P["cream"], 18) for y in range(0, H, 60)])
+    yes, no = S.p.get("yes", 45), S.p.get("no", 50); seats = S.p.get("seats", 100); need = S.p.get("need", 0)
+    ca = S.bt(S.p.get("count_at", 0.2)); sa = S.bt(S.p.get("stamp_at", 1e6)); cx = S.p.get("x", 1150)
+    top, base = 390, 900; hmax = base - top
+    def m():
+        frect(ctx, cx - 430 + 12, 150 + 14, 860, 880, P["shadow"], 0.2, r=10)
+        frect(ctx, cx - 430, 150, 860, 880, P["white"], r=10)
+        frect(ctx, cx - 430, 150, 860, 96, P["navy2"], r=10); frect(ctx, cx - 430, 226, 860, 20, P["navy2"])
+        text(ctx, S.p.get("label", "THE VOTE"), cx, 214, 46, P["white"], align="center", family="Gelasio")
+        line(ctx, cx - 360, base, cx + 360, base, P["ink"], 6)
+        for i, (lab, v, c, d) in enumerate((("YES", yes, P["teal"], 0.0), ("NO", no, P["brick"], 0.35))):
+            x = cx - 170 + i * 340
+            u = eo(prog(S.lt, ca + d, 2.2))
+            hgt = hmax * (v / seats) * u
+            frect(ctx, x - 100, base - hgt, 200, hgt, c, r=6)
+            frect(ctx, x - 100, base - hgt, 200, min(hgt, 16), shade(c, 1.2), r=6)
+            text(ctx, lab, x, base + 60, 44, P["grey2"], align="center")
+        if need:
+            kn = ss(prog(S.lt, ca + 0.6, 0.8))
+            if kn > 0:
+                yn = base - hmax * need / seats
+                ctx.save(); ctx.set_dash([26, 16]); line(ctx, cx - 380, yn, cx - 380 + 760 * kn, yn, P["ochre2"], 7, cap=cairo.LINE_CAP_BUTT); ctx.restore()
+                ctx.new_path()
+                frect(ctx, cx - 390, yn - 74, 180, 50, P["ochre"], kn, r=6)
+                text(ctx, f"{need} NEEDED", cx - 300, yn - 37, 30, P["ink"], align="center", a=kn)
+        for i, (v, c, d) in enumerate(((yes, P["teal"], 0.0), (no, P["brick"], 0.35))):  # counters drawn above the line
+            x = cx - 170 + i * 340; u = eo(prog(S.lt, ca + d, 2.2)); hgt = hmax * (v / seats) * u
+            frect(ctx, x - 80, base - hgt - 86, 160, 74, P["white"], 0.92, r=10)
+            text(ctx, str(int(round(v * u))), x, base - hgt - 22, 76, c, align="center", family="Gelasio")
+        k = back(prog(S.lt, sa, 0.45))
+        if k > 0:
+            ctx.save(); ctx.translate(cx, S.p.get("stamp_y", 320)); ctx.scale(1 + 1.2 * (1 - k), 1 + 1.2 * (1 - k))
+            stamp_mark(ctx, 0, 0, 1.25, S.p.get("stamp", "FAILED"), c=P[S.p.get("stamp_color", "brick")], a=min(1, k * 1.4))
+            ctx.restore()
+    layer(ctx, S, 1.0, m, push=0.05)
+
+
+def _shield(ctx, x, y, s, c):
+    ctx.move_to(x, y - 60 * s); ctx.curve_to(x + 40 * s, y - 40 * s, x + 56 * s, y - 50 * s, x + 56 * s, y - 50 * s)
+    ctx.curve_to(x + 60 * s, y + 10 * s, x + 30 * s, y + 50 * s, x, y + 66 * s)
+    ctx.curve_to(x - 30 * s, y + 50 * s, x - 60 * s, y + 10 * s, x - 56 * s, y - 50 * s)
+    ctx.curve_to(x - 56 * s, y - 50 * s, x - 40 * s, y - 40 * s, x, y - 60 * s); ctx.close_path(); col(ctx, c); ctx.fill()
+
+
+def funding_pipe_shot(ctx, S):
+    """War-funding pipeline: coins flow from a small domed legislature (left) along a pipe that forks into two branches.
+    Top branch p['top'] (default "OFFENSIVE OPERATIONS", arrow/target icon), bottom branch p['bottom'] (default "DEFENSE", shield
+    icon). At p['valve_at'] a valve on the top branch turns shut, its coins stop and a red X appears; the bottom keeps flowing.
+    At p['crates_at'] supply crates labelled p['crates'] (default "MUNITIONS") stack up beside the bottom branch."""
+    sky(ctx, P["sky"], P["sky2"])
+    va = S.bt(S.p.get("valve_at", 1e6)); cra = S.bt(S.p.get("crates_at", 1e6))
+    layer(ctx, S, 0.2, lambda: (drift_clouds(ctx, S, 150, 4, seed=8), hills(ctx, 760, 40, P["hill"], 3, 0.8)))
+    def m():
+        ground(ctx, 860, P["sage"])
+        capitol(ctx, 300, 860, 0.62, t=S.t)
+        # pipes
+        x0, y0, xf = 470, 700, 900
+        ytop, ybot, xe = 420, 700, 1560
+        pc = P["grey2"]
+        line(ctx, x0, y0, xf, y0, pc, 46, cap=cairo.LINE_CAP_BUTT)
+        line(ctx, xf, y0, xf, ytop, pc, 46); line(ctx, xf - 23, ytop, xe, ytop, pc, 46, cap=cairo.LINE_CAP_BUTT)
+        line(ctx, xf, y0, xe, ybot, pc, 46, cap=cairo.LINE_CAP_BUTT)
+        for (yy) in (ytop, ybot): line(ctx, xf - 23, yy - 14, xe, yy - 14, shade(pc, 1.35), 6, a=0.6)
+        line(ctx, x0, y0 - 14, xf, y0 - 14, shade(pc, 1.35), 6, a=0.6)
+        closed = ss(prog(S.lt, va, 0.9))
+        # coins along the path
+        L1 = xf - x0; L2t = (y0 - ytop) + (xe - xf); L2b = xe - xf
+        for k in range(14):
+            d = (S.t * 150 + k * 95) % (L1 + L2t)
+            if d < L1: coin(ctx, x0 + d, y0, 15); continue
+            d2 = d - L1
+            if k % 2 == 0:  # top branch
+                if d2 < (y0 - ytop): x, y = xf, y0 - d2
+                else: x, y = xf + d2 - (y0 - ytop), ytop
+                vx = 1160
+                if closed > 0.5 and (x > vx - 30 or y == ytop and x > vx - 30): continue
+                coin(ctx, x, y, 15, a=1 - 0.7 * closed if x > vx else 1)
+            else:
+                if d2 < L2b: coin(ctx, xf + d2, ybot, 15)
+        # destinations
+        frect(ctx, xe, ytop - 110, 300, 240, P["white"], r=12); frect(ctx, xe, ybot - 110, 300, 240, P["white"], r=12)
+        cxT, cxB = xe + 150, xe + 150
+        for r_, c in ((54, P["brick"]), (38, P["white"]), (22, P["brick"])): circle(ctx, cxT, ytop - 38, r_, c)
+        _shield(ctx, cxB, ybot - 38, 0.75, P["teal"]); check_mark(ctx, cxB, ybot - 38, 0.4, c=P["white"])
+        for (lab, yy) in ((S.p.get("top", "OFFENSIVE OPERATIONS"), ytop), (S.p.get("bottom", "DEFENSE"), ybot)):
+            ls = wrap(ctx, lab, 26, 280)
+            for j, ln in enumerate(ls): text(ctx, ln, xe + 150, yy + 54 + j * 32, 26, P["ink"], align="center")
+        # valve on the top branch
+        vx = 1160
+        frect(ctx, vx - 34, ytop - 40, 68, 80, P["navy2"], r=8)
+        ctx.save(); ctx.translate(vx, ytop - 74); ctx.rotate(closed * math.pi / 2)
+        line(ctx, -60, 0, 60, 0, P["brick2"] if closed > 0.5 else P["navy"], 18); circle(ctx, 0, 0, 16, P["ink"]); ctx.restore()
+        line(ctx, vx, ytop - 40, vx, ytop - 74, P["ink"], 10)
+        kx = back(prog(S.lt, va + 0.7, 0.4))
+        if kx > 0:
+            ctx.save(); ctx.translate(cxT, ytop - 38); ctx.scale(kx, kx)
+            line(ctx, -70, -70, 70, 70, P["brick2"], 22); line(ctx, -70, 70, 70, -70, P["brick2"], 22); ctx.restore()
+        # crates
+        for j in range(5):
+            kc = back(prog(S.lt, cra + j * 0.25, 0.4))
+            if kc <= 0: continue
+            bx, byy = 940 + j * 125, 860
+            ctx.save(); ctx.translate(bx + 60, byy); ctx.scale(kc, kc)
+            frect(ctx, -60, -96, 120, 96, P["wood"], r=4); frect(ctx, -60, -96, 120, 12, P["wood2"])
+            line(ctx, -52, -84, 52, -8, P["wood2"], 6); ctx.restore()
+        kl = ss(prog(S.lt, cra + 0.8, 0.5))
+        if kl > 0:
+            lab = S.p.get("crates", "MUNITIONS"); w = text_w(ctx, lab, 30) + 40
+            frect(ctx, 1250 - w / 2, 880, w, 50, P["ochre"], kl, r=6); text(ctx, lab, 1250, 916, 30, P["ink"], align="center", a=kl)
+    layer(ctx, S, 1.0, m, push=0.05)
+
+
 SHOTS = {
+    "vote_threshold": vote_threshold_shot, "funding_pipe": funding_pipe_shot,
     "justices": justices_shot, "two_forms": two_forms_shot, "voter_rolls": voter_rolls_shot,
     "capitol": capitol_shot, "us_map": us_map_shot, "wind_farm": wind_farm_shot, "river_gate": river_gate_shot,
     "datacenter": datacenter_shot, "both_ways": both_ways_shot, "signing": signing_shot, "chamber": chamber_shot,

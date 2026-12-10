@@ -1,0 +1,539 @@
+{
+  "date": "2026-12-10",
+  "slug": "2026-12-10-house-passes-stopgap-senate-vote-fails",
+  "tag": "POLITICS",
+  "title": "House Passes a Stopgap, the Senate Stalls",
+  "subtitle": "Two days before a possible shutdown, the two chambers are on different paths",
+  "title_caption": "Daily Political Briefing  |  December 10, 2026",
+  "title_narration": "Welcome to today's political briefing. Government funding runs out at midnight on Friday. On Wednesday, the House passed a short-term funding bill by a wide margin. Hours later, the Senate's much bigger year-end package failed its first test vote. Here is where things stand, and what could happen next.",
+  "title_shots": [
+    {
+      "type": "shutdown",
+      "at": 0,
+      "close_at": 99,
+      "clock_label": "FRIDAY"
+    },
+    {
+      "type": "vote_threshold",
+      "at": 2,
+      "label": "HOUSE VOTE",
+      "seats": 435,
+      "yes": 344,
+      "no": 74,
+      "count_at": 2.1,
+      "stamp": "PASSED",
+      "stamp_color": "teal",
+      "stamp_at": 2.7
+    },
+    {
+      "type": "vote_threshold",
+      "at": 3,
+      "label": "SENATE TEST VOTE",
+      "yes": 45,
+      "no": 50,
+      "need": 60,
+      "count_at": 3.05,
+      "stamp": "FAILED",
+      "stamp_at": 3.6
+    }
+  ],
+  "thumb_line1": "SHUTDOWN?",
+  "thumb_line2": "SENATE STALLS",
+  "thumb": {
+    "unit": 3,
+    "t": 9.0
+  },
+  "slides": [
+    {
+      "title": "The House Votes",
+      "bullets": [
+        "House passed a stopgap 344-74 on Wednesday, Dec. 9",
+        "24 Republicans and 50 Democrats voted no",
+        "Funds most of the government at current levels through March 19",
+        "Full-year funding for military construction, veterans programs and Congress"
+      ],
+      "caption": "Sources: CBS News, The Hill, Bloomberg, Al Jazeera, The Fiscal Times",
+      "narration": "On Wednesday, the House passed a stopgap funding bill, three hundred forty four to seventy four. Twenty four Republicans and fifty Democrats voted no. The bill keeps most of the government funded at current levels through March nineteenth. It also gives full year funding to military construction, veterans programs and Congress itself. It leaves out the defense policy bill, the farm bill and any limits on the war with Iran. Speaker Mike Johnson said the House wanted to leave the Senate something it could seize upon to avoid a shutdown.",
+      "shots": [
+        {
+          "type": "vote_threshold",
+          "at": 0,
+          "label": "HOUSE VOTE",
+          "seats": 435,
+          "yes": 344,
+          "no": 74,
+          "count_at": 0.2,
+          "stamp": "PASSED",
+          "stamp_color": "teal",
+          "stamp_at": 1.4
+        },
+        {
+          "type": "two_bills",
+          "at": 2,
+          "mode": "house",
+          "slim_at": 2.05,
+          "slim_tag": "THROUGH MARCH 19",
+          "tabs": [
+            {
+              "label": "MILITARY CONSTRUCTION",
+              "at": 3.1
+            },
+            {
+              "label": "VETERANS",
+              "at": 3.35
+            },
+            {
+              "label": "CONGRESS",
+              "at": 3.6
+            }
+          ]
+        },
+        {
+          "type": "capitol",
+          "at": 5,
+          "mood": "day"
+        }
+      ],
+      "facts": [
+        {
+          "text": "House vote: 344 to 74",
+          "sub": "Wednesday, December 9",
+          "at": 0,
+          "delay": 1.0
+        },
+        {
+          "text": "Funds most agencies through March 19",
+          "at": 2.1,
+          "color": "2f6f73"
+        }
+      ],
+      "facts_pos": "bl"
+    },
+    {
+      "title": "The Senate's Bigger Plan",
+      "bullets": [
+        "Thune's package: the stopgap plus a five-year farm bill and the defense bill",
+        "Also health provisions and an extension of a surveillance program",
+        "Extra Pentagon money for weapons and munitions",
+        "Johnson: the House would consider a Senate bill depending on what it looks like"
+      ],
+      "caption": "Sources: CBS News, LiveNOW from FOX, The Fiscal Times, Al Jazeera",
+      "narration": "Senate Majority Leader John Thune wants much more. His plan would pair the same stopgap with a five year farm bill, the annual defense policy bill, health provisions, an extension of a key surveillance program, and extra Pentagon money for weapons and munitions. Thune argued that these priorities should not be kicked down the road into next year. Johnson said that if senators could work it all out, the House would consider it, depending on what it looks like.",
+      "shots": [
+        {
+          "type": "two_bills",
+          "at": 0,
+          "mode": "senate",
+          "label_l": "SENATE PLAN",
+          "blocks": [
+            {
+              "label": "STOPGAP",
+              "at": 0.35
+            },
+            {
+              "label": "FARM BILL",
+              "at": 0.5
+            },
+            {
+              "label": "DEFENSE BILL",
+              "at": 0.6
+            },
+            {
+              "label": "HEALTH",
+              "at": 0.7
+            },
+            {
+              "label": "SURVEILLANCE",
+              "at": 0.8
+            },
+            {
+              "label": "MUNITIONS",
+              "at": 0.9
+            }
+          ]
+        },
+        {
+          "type": "capitol",
+          "at": 1,
+          "mood": "dusk",
+          "calendar": [
+            "NOT UNTIL",
+            "2027?"
+          ],
+          "calendar_at": 1.2
+        },
+        {
+          "type": "two_bills",
+          "at": 2,
+          "mode": "both",
+          "slim_at": 0,
+          "slim_tag": "THROUGH MARCH 19",
+          "quote": "WE'LL CONSIDER THAT",
+          "quote_at": 2.3,
+          "blocks": [
+            {
+              "label": "STOPGAP",
+              "at": 0
+            },
+            {
+              "label": "FARM BILL",
+              "at": 0
+            },
+            {
+              "label": "DEFENSE BILL",
+              "at": 0
+            },
+            {
+              "label": "HEALTH",
+              "at": 0
+            },
+            {
+              "label": "MUNITIONS",
+              "at": 0
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "text": "Senate: one big year-end package",
+          "sub": "Funding, farm, defense and health in one bill",
+          "at": 0,
+          "delay": 1.0
+        }
+      ],
+      "facts_pos": "tr"
+    },
+    {
+      "title": "The Test Vote Fails",
+      "bullets": [
+        "Wednesday evening procedural vote failed 45-50",
+        "60 votes were needed to move forward",
+        "Democrats would not proceed while key details were unresolved",
+        "Thune did not commit to taking up the House bill"
+      ],
+      "caption": "Sources: LiveNOW from FOX (AP, Reuters), The Fiscal Times, Bloomberg, CBS News",
+      "narration": "On Wednesday evening, Thune brought his package to a procedural vote. It failed, forty five to fifty, well short of the sixty votes needed to move forward. Democrats had said they would not vote to begin work on a bill while key details were still unresolved and the text was not finished. Afterward, Thune left the door open to more talks. But he did not say whether the Senate would take up the House bill.",
+      "shots": [
+        {
+          "type": "vote_threshold",
+          "at": 0,
+          "label": "SENATE TEST VOTE",
+          "yes": 45,
+          "no": 50,
+          "need": 60,
+          "count_at": 0.4,
+          "stamp": "FAILED",
+          "stamp_at": 1.55
+        },
+        {
+          "type": "two_bills",
+          "at": 2,
+          "mode": "senate",
+          "label_l": "TEXT NOT FINISHED",
+          "blocks": [
+            {
+              "label": "STOPGAP",
+              "at": 2
+            },
+            {
+              "label": "FARM BILL",
+              "at": 2
+            },
+            {
+              "label": "DEFENSE BILL",
+              "at": 2
+            },
+            {
+              "label": "?",
+              "at": 2.4
+            },
+            {
+              "label": "?",
+              "at": 2.6
+            }
+          ]
+        },
+        {
+          "type": "capitol",
+          "at": 3,
+          "mood": "night",
+          "calendar": [
+            "NEXT STEP",
+            "?"
+          ],
+          "calendar_at": 3.3
+        }
+      ],
+      "facts": [
+        {
+          "text": "Senate test vote failed 45 to 50",
+          "sub": "60 votes were needed to advance",
+          "at": 1,
+          "delay": 0.6
+        }
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "The Iran Question",
+      "bullets": [
+        "Democrats want limits on funding for the war with Iran",
+        "Duckworth and Kaine negotiating with the White House",
+        "Ban on offensive operations; defense, citizens and allies still covered",
+        "In return: more money to rebuild munitions"
+      ],
+      "caption": "Sources: Talking Points Memo, Bloomberg, Al Jazeera, CBS News, The Fiscal Times",
+      "narration": "The biggest open question is the war with Iran. Democratic Senators Tammy Duckworth and Tim Kaine have been negotiating with the White House over a provision to limit war funding. It would block money for offensive operations against Iran. The military could still defend against attacks, protect American citizens and support allies. In return, the package would add Pentagon money to rebuild munitions.",
+      "shots": [
+        {
+          "type": "world_map",
+          "at": 0,
+          "view": [
+            40,
+            32,
+            14
+          ],
+          "view_to": [
+            52,
+            32,
+            17
+          ],
+          "highlight": [
+            {
+              "iso": [
+                "IRN"
+              ],
+              "color": "brick",
+              "at": 0.3
+            }
+          ],
+          "pins": [
+            {
+              "text": "IRAN",
+              "lonlat": [
+                53.5,
+                32.5
+              ],
+              "at": 0.5
+            }
+          ]
+        },
+        {
+          "type": "funding_pipe",
+          "at": 1,
+          "valve_at": 2.2,
+          "crates_at": 4.2
+        }
+      ],
+      "facts": [
+        {
+          "text": "Proposal: no money for offensive strikes",
+          "sub": "Defense, citizens and allies still covered",
+          "at": 2.1
+        },
+        {
+          "text": "More money to rebuild munitions",
+          "at": 4.1,
+          "color": "2f6f73"
+        }
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "The Stakes",
+      "bullets": [
+        "Trump threatened to cut foreign aid, including to Ukraine",
+        "He also threatened to move troops out of Europe, Asia and Africa",
+        "A shutdown halts non-essential work and delays federal pay",
+        "It would be the fourth shutdown of this Congress"
+      ],
+      "caption": "Sources: NBC News, Al Jazeera, Yahoo News, The Fiscal Times",
+      "narration": "President Trump has raised the pressure. He has threatened to cut off foreign aid, including to Ukraine, and to move American troops out of Europe, Asia and Africa if there is a shutdown. A shutdown would halt services that are not essential and delay pay for federal workers. It would be the fourth shutdown of this Congress.",
+      "shots": [
+        {
+          "type": "world_map",
+          "at": 0,
+          "view": [
+            10,
+            35,
+            4.2
+          ],
+          "view_to": [
+            30,
+            35,
+            4.8
+          ],
+          "pins": [
+            {
+              "text": "UKRAINE",
+              "lonlat": [
+                32,
+                49
+              ],
+              "at": 0.5
+            },
+            {
+              "text": "EUROPE",
+              "lonlat": [
+                2,
+                46
+              ],
+              "at": 0.7
+            },
+            {
+              "text": "ASIA",
+              "lonlat": [
+                100,
+                35
+              ],
+              "at": 0.8
+            },
+            {
+              "text": "AFRICA",
+              "lonlat": [
+                20,
+                5
+              ],
+              "at": 0.9
+            }
+          ],
+          "highlight": [
+            {
+              "iso": [
+                "UKR"
+              ],
+              "color": "ochre2",
+              "at": 0.4
+            }
+          ]
+        },
+        {
+          "type": "shutdown",
+          "at": 2,
+          "close_at": 2.2,
+          "essential_at": 2.6,
+          "essential": "NO PAY",
+          "clock_label": "FRIDAY"
+        }
+      ],
+      "facts": [
+        {
+          "text": "Would be the 4th shutdown of this Congress",
+          "at": 3,
+          "delay": 0.4
+        }
+      ],
+      "facts_pos": "tr"
+    },
+    {
+      "title": "What Happens Next",
+      "bullets": [
+        "Funding expires at midnight Friday",
+        "The Senate can take up the House bill or revive its package",
+        "Any bill must pass both chambers and be signed by the president",
+        "Democrats take control of both chambers in January"
+      ],
+      "caption": "Sources: CBS News, The Hill, Bloomberg, Al Jazeera",
+      "narration": "Funding runs out at midnight on Friday. The Senate could take up the House bill, revive its larger package, or try something else. Any bill must pass both chambers and be signed by the president. And the clock matters for another reason. In January, Democrats take control of both the House and the Senate after winning the midterm elections.",
+      "shots": [
+        {
+          "type": "shutdown",
+          "at": 0,
+          "close_at": 99,
+          "clock_label": "FRIDAY",
+          "calendar": [
+            "FUNDING ENDS",
+            "FRI"
+          ],
+          "calendar_at": 0.3
+        },
+        {
+          "type": "two_bills",
+          "at": 1,
+          "mode": "both",
+          "slim_at": 1.0,
+          "slim_tag": "HOUSE-PASSED",
+          "blocks": [
+            {
+              "label": "STOPGAP",
+              "at": 1.05
+            },
+            {
+              "label": "FARM BILL",
+              "at": 1.1500000000000001
+            },
+            {
+              "label": "DEFENSE BILL",
+              "at": 1.25
+            },
+            {
+              "label": "HEALTH",
+              "at": 1.35
+            }
+          ]
+        },
+        {
+          "type": "capitol",
+          "at": 3,
+          "mood": "dusk",
+          "calendar": [
+            "NEW CONGRESS",
+            "JAN"
+          ],
+          "calendar_at": 4.2
+        }
+      ],
+      "facts": [
+        {
+          "text": "Deadline: midnight Friday",
+          "at": 0,
+          "delay": 1.0
+        },
+        {
+          "text": "Democrats take both chambers in January",
+          "at": 4.1,
+          "color": "2f6f73"
+        }
+      ],
+      "facts_pos": "tl"
+    }
+  ],
+  "debate": {
+    "title": "Two Paths",
+    "left_head": "STOPGAP FIRST",
+    "left": [
+      "Keep the government open now",
+      "Easier to pass both chambers",
+      "Avoid a holiday shutdown"
+    ],
+    "right_head": "ONE BIG PACKAGE",
+    "right": [
+      "Finish the year's work",
+      "Don't push it into next year",
+      "Farm and defense bills ready"
+    ],
+    "caption": "Sources: CBS News, The Hill, LiveNOW from FOX, The Fiscal Times",
+    "narration": "Supporters of the House approach, including Speaker Johnson and Appropriations Chairman Tom Cole, argue that a simple stopgap keeps the government open, is easier to pass, and avoids a shutdown over the holidays. Supporters of the Senate approach, including Leader Thune, argue that the farm bill, the defense bill and other priorities are important enough to finish now, rather than kicking them into next year. Many Democrats, meanwhile, want any larger deal to include limits on the war with Iran.",
+    "left_at": 0,
+    "right_at": 1
+  },
+  "closing": {
+    "question": "Should Congress pass a simple stopgap now, or hold out for one big package?",
+    "caption": "Next: the Senate's move before the midnight Friday deadline",
+    "narration": "So what do you think? Should Congress pass a simple stopgap now, or hold out for one big package that finishes the year's work? Let us know in the comments, and subscribe for a balanced political briefing every day.",
+    "question_at": 1
+  },
+  "sources": [
+    "CBS News - House passes short-term government funding bill as Senate pursues broader plan (Dec. 9, 2026) https://www.cbsnews.com/news/government-shutdown-house-vote-continuing-resolution-march-19/",
+    "CBS News - House and Senate push ahead with different plans to avoid government shutdown (Dec. 9, 2026) https://www.cbsnews.com/news/government-shutdown-house-senate-bills/",
+    "The Hill (via Yahoo News) - House passes stopgap to prevent shutdown, fund government through March 19 (Dec. 9, 2026) https://www.yahoo.com/news/politics/articles/house-passes-stopgap-prevent-shutdown-184012082.html",
+    "Bloomberg (via Yahoo Finance) - House Passes Shutdown Stopgap While Iran War Fight Stalls Senate (Dec. 9, 2026) https://finance.yahoo.com/economy/policy/articles/house-passes-shutdown-stopgap-while-183850873.html",
+    "The Fiscal Times (via Yahoo Finance) - House Passes Bill to Avert Shutdown as Senate Megabill Fails to Advance (Dec. 9, 2026) https://finance.yahoo.com/economy/policy/articles/house-passes-bill-avert-shutdown-003833080.html",
+    "LiveNOW from FOX (via Yahoo News) - Senate rejects short-term government funding bill days before looming shutdown (Dec. 9, 2026) https://www.yahoo.com/news/politics/articles/senate-rejects-short-term-government-005637079.html",
+    "Al Jazeera - US House passes stopgap funding bill as government shutdown looms (Dec. 9, 2026) https://www.aljazeera.com/news/2026/12/9/us-house-passes-stopgap-funding-bill-as-government-shutdown-looms",
+    "Talking Points Memo (via Yahoo News) - Senate Dems Are Pushing To Block Funding for Iran War Offensive Operations (Dec. 8, 2026) https://www.yahoo.com/news/politics/articles/senate-dems-pushing-block-funding-183841759.html",
+    "NBC News - Live updates (Dec. 9, 2026) https://www.nbcnews.com/politics/trump-administration/live-blog/trump-supreme-court-deportations-congress-shutdown-live-updates-rcna613652",
+    "Yahoo News - Government shutdown live updates (Dec. 9, 2026) https://www.yahoo.com/news/politics/live/government-shutdown-live-updates-congress-struggles-to-reach-a-deal-with-2-days-left-before-funding-lapses-170327490.html"
+  ]
+}
