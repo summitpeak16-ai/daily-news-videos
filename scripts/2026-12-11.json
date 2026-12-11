@@ -1,0 +1,543 @@
+{
+  "date": "2026-12-11",
+  "slug": "2026-12-11-senate-drops-big-package-turns-to-stopgap",
+  "tag": "POLITICS",
+  "title": "The Senate Drops Its Big Plan",
+  "subtitle": "With hours to go, the Senate turns to the House's short-term funding bill",
+  "title_caption": "Daily Political Briefing  |  December 11, 2026",
+  "title_narration": "Welcome to today's political briefing. Government funding runs out at midnight on Friday, and the Senate has changed course. Majority Leader John Thune has set aside his big year-end package. Instead, the Senate is expected to vote on Friday on the short-term bill the House passed this week. Here is what changed, what was left behind, and what comes next.",
+  "title_shots": [
+    {
+      "type": "capitol",
+      "mood": "dusk",
+      "at": 0
+    },
+    {
+      "type": "shutdown",
+      "at": 1,
+      "close_at": 99,
+      "clock_label": "MIDNIGHT FRIDAY"
+    },
+    {
+      "type": "package_split",
+      "at": 2,
+      "split_at": 2.35,
+      "keep_at": 3.2,
+      "keep_tag": "VOTE FRIDAY",
+      "blocks": [
+        "STOPGAP",
+        "FARM BILL",
+        "DEFENSE BILL",
+        "SURVEILLANCE",
+        "MUNITIONS"
+      ]
+    }
+  ],
+  "thumb_line1": "SHUTDOWN?",
+  "thumb_line2": "BIG PLAN DROPPED",
+  "thumb": {
+    "unit": 0,
+    "t": 6.5
+  },
+  "slides": [
+    {
+      "title": "A Change of Course",
+      "bullets": [
+        "Thune set up a Friday Senate vote on the House-passed stopgap",
+        "The vote is expected hours before the midnight Friday deadline",
+        "Thune had pushed for a much larger year-end package",
+        "Thune: \"we play the hand we're dealt, and we're going to keep the government open\""
+      ],
+      "caption": "Sources: AP, The Hill, ABC News, Yahoo News",
+      "narration": "On Thursday, Senate Majority Leader John Thune set up a vote for Friday on the stopgap funding bill the House passed on Wednesday. The vote is expected just hours before the deadline. For weeks, Thune had pushed for a much larger year-end package instead. Now he is moving the House bill as it is. Thune told reporters, it's unfortunate we are where we are, but we play the hand we're dealt, and we're going to keep the government open.",
+      "shots": [
+        {
+          "type": "capitol",
+          "mood": "day",
+          "at": 0,
+          "calendar": [
+            "SENATE VOTE",
+            "FRIDAY"
+          ],
+          "calendar_at": 0.6
+        },
+        {
+          "type": "two_bills",
+          "at": 2,
+          "mode": "senate",
+          "label_l": "SENATE PLAN",
+          "blocks": [
+            {
+              "label": "STOPGAP",
+              "at": 2.05
+            },
+            {
+              "label": "FARM BILL",
+              "at": 2.2
+            },
+            {
+              "label": "DEFENSE BILL",
+              "at": 2.35
+            },
+            {
+              "label": "SURVEILLANCE",
+              "at": 2.5
+            },
+            {
+              "label": "MUNITIONS",
+              "at": 2.65
+            }
+          ]
+        },
+        {
+          "type": "two_bills",
+          "at": 3,
+          "mode": "house",
+          "slim_at": 3.0,
+          "slim_tag": "AS PASSED"
+        },
+        {
+          "type": "shutdown",
+          "at": 4,
+          "clock_label": "MIDNIGHT FRIDAY",
+          "stay_open": true
+        }
+      ],
+      "facts": [
+        {
+          "text": "Senate vote set for Friday",
+          "sub": "On the stopgap the House passed Wednesday",
+          "at": 0,
+          "delay": 1.2
+        },
+        {
+          "text": "Thune: “We play the hand we’re dealt”",
+          "at": 4.2,
+          "color": "2f6f73"
+        }
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "Why the Big Plan Fell Apart",
+      "bullets": [
+        "Thune's package: funding, five-year farm bill, defense bill, surveillance renewal, munitions money",
+        "House passed a narrower stopgap 344-74 on Wednesday",
+        "Senate Democrats blocked the procedural vote on the bigger package",
+        "Schumer: no bipartisan agreement on \"its scope, substance, or path forward\""
+      ],
+      "caption": "Sources: AP, The Hill, ABC News, Yahoo News",
+      "narration": "Thune's plan would have paired government funding with a five year farm bill, the annual defense policy bill, a renewal of a key surveillance program, and extra Pentagon money for weapons and munitions. But on Wednesday, the House passed a narrower bill instead, three hundred forty four to seventy four. That same day, Senate Democrats blocked the procedural vote Thune needed to start work on his larger package. Democratic Leader Chuck Schumer said there was no bipartisan agreement on its scope, substance, or path forward.",
+      "shots": [
+        {
+          "type": "two_bills",
+          "at": 0,
+          "mode": "senate",
+          "label_l": "SENATE PLAN",
+          "blocks": [
+            {
+              "label": "STOPGAP",
+              "at": 0.08
+            },
+            {
+              "label": "FARM BILL",
+              "at": 0.25
+            },
+            {
+              "label": "DEFENSE BILL",
+              "at": 0.42
+            },
+            {
+              "label": "SURVEILLANCE",
+              "at": 0.6
+            },
+            {
+              "label": "MUNITIONS",
+              "at": 0.78
+            }
+          ]
+        },
+        {
+          "type": "vote_threshold",
+          "at": 1,
+          "label": "HOUSE VOTE",
+          "seats": 435,
+          "yes": 344,
+          "no": 74,
+          "count_at": 1.1,
+          "stamp": "PASSED",
+          "stamp_color": "teal",
+          "stamp_at": 1.7
+        },
+        {
+          "type": "package_split",
+          "at": 2,
+          "split_at": 2.45,
+          "door": "",
+          "blocks": [
+            "STOPGAP",
+            "FARM BILL",
+            "DEFENSE BILL",
+            "SURVEILLANCE",
+            "MUNITIONS"
+          ],
+          "later": "BLOCKED"
+        }
+      ],
+      "facts": [
+        {
+          "text": "House vote: 344 to 74",
+          "sub": "A narrower stopgap, Wednesday",
+          "at": 1,
+          "delay": 0.8
+        },
+        {
+          "text": "Senate Democrats blocked the big package",
+          "at": 2.4,
+          "color": "2f6f73"
+        }
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "What the Stopgap Does",
+      "bullets": [
+        "Funds most of the government at current levels through March 19",
+        "Full-year funding for veterans programs, military construction and Congress",
+        "Leaves out the extra Pentagon money for weapons and munitions",
+        "Leaves out new limits on funding for the war with Iran"
+      ],
+      "caption": "Sources: AP, The Hill, Bloomberg Government, Yahoo News",
+      "narration": "The House bill keeps most of the government funded at current levels through March nineteenth. It also gives full year funding to veterans programs, military construction projects and Congress itself. It does not include the extra Pentagon money for weapons and munitions that the White House had requested. And it leaves out new limits on funding for the war with Iran, which a number of Democrats had pushed for.",
+      "shots": [
+        {
+          "type": "two_bills",
+          "at": 0,
+          "mode": "house",
+          "slim_at": 0.02,
+          "slim_tag": "THROUGH MARCH 19",
+          "tabs": [
+            {
+              "label": "VETERANS",
+              "at": 1.15
+            },
+            {
+              "label": "MILITARY CONSTRUCTION",
+              "at": 1.4
+            },
+            {
+              "label": "CONGRESS",
+              "at": 1.7
+            }
+          ]
+        },
+        {
+          "type": "package_split",
+          "at": 2,
+          "split_at": 2.3,
+          "door": "",
+          "blocks": [
+            "STOPGAP",
+            "PENTAGON MONEY",
+            "IRAN LIMITS"
+          ],
+          "later": "LEFT OUT"
+        },
+        {
+          "type": "world_map",
+          "at": 3,
+          "view": [
+            40,
+            32,
+            14
+          ],
+          "view_to": [
+            52,
+            32,
+            17
+          ],
+          "highlight": [
+            {
+              "iso": [
+                "IRN"
+              ],
+              "color": "brick",
+              "at": 3.2
+            }
+          ],
+          "pins": [
+            {
+              "text": "IRAN",
+              "lonlat": [
+                53.5,
+                32.5
+              ],
+              "at": 3.35
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "text": "Funds most agencies through March 19",
+          "at": 0,
+          "delay": 1.4
+        },
+        {
+          "text": "Left out: munitions money, Iran limits",
+          "at": 2.5,
+          "color": "2f6f73"
+        }
+      ],
+      "facts_pos": "tr"
+    },
+    {
+      "title": "Left on the Table",
+      "bullets": [
+        "The other year-end priorities must now move on their own",
+        "House Democrats helped advance the bipartisan farm bill",
+        "Some Republicans joined Democrats to block the defense bill and surveillance renewal",
+        "Thune: those priorities will be handled \"separately, if at all\""
+      ],
+      "caption": "Sources: AP, The Hill, ABC News, Yahoo News",
+      "narration": "The rest of the year-end agenda now has to move on its own. On Thursday, House Democrats helped Republican leaders advance the bipartisan farm bill, which would delay a requirement for states to pay more of the cost of food stamps. But a group of Republicans joined Democrats to block the annual defense bill and the surveillance renewal from moving forward. Thune said those priorities will now have to be handled separately, if at all, because of the time left.",
+      "shots": [
+        {
+          "type": "package_split",
+          "at": 0,
+          "split_at": 0.3,
+          "keep": "",
+          "door": "",
+          "later": "ON THEIR OWN",
+          "blocks": [
+            "FARM BILL",
+            "DEFENSE BILL",
+            "SURVEILLANCE",
+            "MUNITIONS"
+          ]
+        },
+        {
+          "type": "farm",
+          "at": 1,
+          "bag_at": 1.55,
+          "bag": "SNAP"
+        },
+        {
+          "type": "two_bills",
+          "at": 2,
+          "mode": "senate",
+          "label_l": "BLOCKED",
+          "blocks": [
+            {
+              "label": "DEFENSE BILL",
+              "at": 2.15
+            },
+            {
+              "label": "SURVEILLANCE",
+              "at": 2.4
+            }
+          ]
+        },
+        {
+          "type": "capitol",
+          "mood": "dusk",
+          "at": 3,
+          "calendar": [
+            "IF AT ALL",
+            "?"
+          ],
+          "calendar_at": 3.3
+        }
+      ],
+      "facts": [
+        {
+          "text": "Farm bill advances in the House",
+          "sub": "Democrats helped Republican leaders",
+          "at": 1,
+          "delay": 0.8
+        },
+        {
+          "text": "Defense, surveillance blocked",
+          "at": 2.3,
+          "color": "2f6f73"
+        }
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "Where the Leaders Stand",
+      "bullets": [
+        "Trump: the House version is \"very simple\" and \"maybe that'll have to be used\"",
+        "Schumer backed the House bill weeks before Democrats take the majority",
+        "Schumer urged the House to pass the farm bill quickly",
+        "Thune: \"There's still things we've got to try and get done\""
+      ],
+      "caption": "Sources: AP, The Hill, ABC News, Yahoo News",
+      "narration": "President Trump signaled he could accept the House approach. He called the House version very simple, an extension, and said maybe that'll have to be used. Schumer backed the House bill as a way to avoid a shutdown just weeks before Democrats take the majority. He also urged the House to pass the farm bill quickly and send it to the Senate. Thune, for his part, said there are still things lawmakers have to try to get done.",
+      "shots": [
+        {
+          "type": "announcement",
+          "at": 0,
+          "flash_at": 0.3,
+          "quote": "VERY SIMPLE",
+          "quote_at": 1.3
+        },
+        {
+          "type": "capitol",
+          "mood": "day",
+          "at": 2,
+          "calendar": [
+            "NEW MAJORITY",
+            "JAN 3"
+          ],
+          "calendar_at": 2.5
+        },
+        {
+          "type": "farm",
+          "at": 3,
+          "bag_at": 3.3,
+          "bag": "SNAP"
+        },
+        {
+          "type": "two_bills",
+          "at": 4,
+          "mode": "senate",
+          "label_l": "STILL TO DO",
+          "blocks": [
+            {
+              "label": "FARM BILL",
+              "at": 4.05
+            },
+            {
+              "label": "DEFENSE BILL",
+              "at": 4.2
+            },
+            {
+              "label": "SURVEILLANCE",
+              "at": 4.35
+            },
+            {
+              "label": "MUNITIONS",
+              "at": 4.5
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "text": "Trump: House bill is “very simple”",
+          "at": 1,
+          "delay": 0.6
+        },
+        {
+          "text": "Schumer backs the House bill",
+          "at": 2,
+          "delay": 0.6,
+          "color": "2f6f73"
+        }
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "What Happens Next",
+      "bullets": [
+        "Final Senate vote expected Friday, hours before the midnight deadline",
+        "If it passes, the bill goes to the president",
+        "Democrats take control of both chambers on January 3",
+        "Senate Republicans want to confirm nominees, including judges, before then"
+      ],
+      "caption": "Sources: AP, ABC News, The Hill, Yahoo News",
+      "narration": "The Senate is expected to hold its final vote on Friday, hours before funding runs out at midnight. If it passes, the bill goes to the president's desk. Then the calendar turns to January. On January third, Democrats take control of both the House and the Senate. Before then, Senate Republicans want to confirm a long list of the president's nominees, including judges.",
+      "shots": [
+        {
+          "type": "shutdown",
+          "at": 0,
+          "close_at": 99,
+          "clock_label": "MIDNIGHT FRIDAY",
+          "calendar": [
+            "FINAL VOTE",
+            "FRI"
+          ],
+          "calendar_at": 0.4
+        },
+        {
+          "type": "package_split",
+          "at": 1,
+          "tied": false,
+          "split_at": 1.0,
+          "keep_at": 1.05,
+          "door": "PRESIDENT",
+          "keep_tag": "IF IT PASSES",
+          "blocks": [
+            "STOPGAP"
+          ],
+          "later": ""
+        },
+        {
+          "type": "capitol",
+          "mood": "dusk",
+          "at": 2,
+          "calendar": [
+            "NEW CONGRESS",
+            "JAN 3"
+          ],
+          "calendar_at": 2.3
+        },
+        {
+          "type": "open_seat",
+          "at": 4,
+          "label": "NOMINEES",
+          "queue_at": 4.1,
+          "n": 4
+        }
+      ],
+      "facts": [
+        {
+          "text": "Final Senate vote expected Friday",
+          "at": 0,
+          "delay": 1.2
+        },
+        {
+          "text": "Democrats take control January 3",
+          "at": 3,
+          "delay": 0.4,
+          "color": "2f6f73"
+        }
+      ],
+      "facts_pos": "tl"
+    }
+  ],
+  "debate": {
+    "title": "Two Views",
+    "left_head": "STOPGAP BACKERS SAY",
+    "left": [
+      "Keeps the government open",
+      "A simple bill that can pass now",
+      "Comes weeks before a new Congress"
+    ],
+    "right_head": "CRITICS SAY",
+    "right": [
+      "Farm and defense bills left undone",
+      "No new money for munitions",
+      "No limits on Iran war funding"
+    ],
+    "caption": "Sources: AP, The Hill, ABC News, Bloomberg Government, Yahoo News",
+    "narration": "Backers of the stopgap, including Schumer and most House members, say it keeps the government open with a simple bill that can pass right away, just weeks before a new Congress takes over. Critics come from different directions. Thune says priorities like the farm bill, the defense bill and money for munitions may now be delayed, or never finished at all. And some Democrats had wanted limits on the war with Iran, which the bill leaves out.",
+    "left_at": 0,
+    "right_at": 1
+  },
+  "closing": {
+    "question": "Was a simple stopgap the right call, or should Congress have passed one big package?",
+    "caption": "Next: the Senate's final vote, hours before the midnight Friday deadline",
+    "narration": "Next, watch the Senate's final vote on Friday, and whether the farm bill and other leftover priorities get done before the holidays. So what do you think? Was a simple stopgap the right call, or should Congress have passed one big package? Let us know in the comments, and subscribe for a balanced political briefing every day.",
+    "question_at": 1
+  },
+  "sources": [
+    "AP (via Yahoo News) - Senate poised to pass bill to avoid shutdown before midnight Friday deadline (Dec. 10, 2026) https://www.yahoo.com/news/politics/articles/senate-poised-pass-bill-avoid-200246640.html",
+    "The Hill - Thune prepares to vote on House-passed stopgap to avoid shutdown (Dec. 10, 2026) https://thehill.com/homenews/senate/6271842-senate-set-vote-shutdown/",
+    "The Hill - Live updates: House blocks NDAA rule, backs farm bill; Senate eyes 'skinny' stopgap to avert shutdown (Dec. 10, 2026) https://thehill.com/homenews/administration/6270681-live-updates-trump-congress-government-shutdown-nvidia-huang/",
+    "ABC News (via ABC7) - Senate Majority Leader John Thune signals government shutdown is all but averted (Dec. 10, 2026) https://abc7.com/story/senate-majority-leader-john-thune-signals-government-shutdown-is-averted/20143750/",
+    "Yahoo News - Government shutdown live updates (Dec. 9-10, 2026) https://www.yahoo.com/news/politics/live/government-shutdown-live-updates-congress-struggles-to-reach-a-deal-with-2-days-left-before-funding-lapses-170327490.html",
+    "Bloomberg Government - House GOP Offers Stopgap to Avert Shutdown, Omits Iran War Limit https://news.bgov.com/bloomberg-government-news/house-gop-offers-stopgap-to-avert-shutdown-omits-iran-war-limit"
+  ]
+}

@@ -1608,9 +1608,9 @@ def shutdown_shot(ctx, S):
     """Federal office building at night: a big clock ticks toward midnight; at p['close_at'] the windows go dark one by one,
     a CLOSED sign swings down over the door and workers walk out carrying boxes. p['essential_at'] adds a uniformed essential
     worker who stays at the door with a small tag p['essential'] (default "NO PAY"). Optional p['calendar'] ["SATURDAY","DEC 12"]
-    + p['calendar_at']; p['clock_label'] under the clock."""
+    + p['calendar_at']; p['clock_label'] under the clock. p['stay_open'] true = the lights never go out."""
     sky(ctx, P["navy"], P["navy2"])
-    ca = S.bt(S.p.get("close_at", 1))
+    ca = S.bt(S.p.get("close_at", 1)) if not S.p.get("stay_open") else 1e6
     def far():
         rng = random.Random(4)
         for k in range(40):
@@ -2129,7 +2129,100 @@ def funding_pipe_shot(ctx, S):
     layer(ctx, S, 1.0, m, push=0.05)
 
 
+# =============================== THE PACKAGE SPLITS (Dec 11, 2026) ===============================
+def package_split_shot(ctx, S):
+    """A year-end package comes apart. A stack of binders p['blocks'] (labels, bottom first) sits tied with a red ribbon and a
+    tag p['tag'] (default "YEAR-END PACKAGE"). At p['split_at'] the ribbon snaps, the stack wobbles and every binder except
+    p['keep'] (default the first label) flies one by one into a tray on the left labelled p['later'] (default "LATER?").
+    At p['keep_at'] the kept binder slides right toward a flagged door p['door'] (default "SENATE FLOOR") and a tag
+    p['keep_tag'] (e.g. "VOTE FRIDAY") pops above it. p['keep'] "" = every binder flies to the tray; p['later'] "" hides the tray; p['door'] "" hides the
+    door; p['tied'] false starts without the ribbon."""
+    frect(ctx, -300, -300, W + 600, H + 600, P["paper"])
+    layer(ctx, S, 0.3, lambda: [line(ctx, -300, y, W + 300, y, P["cream"], 18) for y in range(0, H, 60)])
+    blocks = S.p.get("blocks", ["STOPGAP", "FARM BILL", "DEFENSE BILL", "SURVEILLANCE", "MUNITIONS"])
+    keep = S.p.get("keep", blocks[0])
+    sa = S.bt(S.p.get("split_at", 1)); ka = S.bt(S.p.get("keep_at", 1e6))
+    cols = [P["navy2"], P["teal"], P["sage2"], P["ochre2"], P["brick2"], P["grey2"]]
+    cx, desk_y, bh = 900, 930, 96
+    def m():
+        frect(ctx, -300, desk_y, W + 600, 400, P["wood"]); frect(ctx, -300, desk_y, W + 600, 14, P["wood2"])
+        # tray on the left
+        tx, tw = 330, 470
+        lab = S.p.get("later", "LATER?")
+        if lab:
+          frect(ctx, tx - tw / 2 + 8, desk_y - 70 + 10, tw, 70, P["shadow"], 0.2, r=8)
+          frect(ctx, tx - tw / 2, desk_y - 70, tw, 70, P["grey2"], r=8); frect(ctx, tx - tw / 2 + 14, desk_y - 70, tw - 28, 16, shade(P["grey2"], 1.25), r=4)
+          w = text_w(ctx, lab, 34) + 44
+          frect(ctx, tx - w / 2, desk_y + 12, w, 56, P["ochre"], r=8); text(ctx, lab, tx, desk_y + 52, 34, P["ink"], align="center")
+        # door on the right
+        dx = 1580; dl = S.p.get("door", "SENATE FLOOR")
+        if dl:
+          frect(ctx, dx - 130, desk_y - 420, 260, 420, P["wood2"], r=10); frect(ctx, dx - 110, desk_y - 400, 220, 400, shade(P["wood"], 1.1), r=8)
+          circle(ctx, dx + 80, desk_y - 200, 10, P["gold"])
+          kd = ss(prog(S.lt, ka, 1.0))
+          frect(ctx, dx - 110, desk_y - 400, 220, 400, P["gold"], 0.25 * kd, r=8)
+          w = text_w(ctx, dl, 30) + 40
+          frect(ctx, dx - w / 2, desk_y - 490, w, 54, P["navy2"], r=8); text(ctx, dl, dx, desk_y - 452, 30, P["white"], align="center")
+          flag(ctx, dx + 165, desk_y - 560, 0.5, S.t, pole_h=560)
+        # binders
+        others = [i for i, b in enumerate(blocks) if b != keep]
+        wob = (0.02 * math.sin(S.t * 9) * math.exp(-max(0, S.lt - sa) * 1.2)) if S.lt > sa else 0.006 * math.sin(S.t * 2)
+        stack_h = len(blocks) * 104
+        ki = blocks.index(keep) if keep in blocks else -1
+        for i, b in enumerate(blocks):
+            x0, y0 = (i % 2) * 14 - 7 + cx, desk_y - 55 - i * 104
+            bw = 500 - i * 8
+            x, y, rot = x0, y0, wob
+            if i != ki:
+                j = others.index(i); t0 = sa + 0.35 + (len(others) - 1 - j) * 0.3   # top binder leaves first
+                u = ss(prog(S.lt, t0, 0.8))
+                if u > 0:
+                    slot = len(others) - 1 - j
+                    xt, yt = tx + (slot % 2) * 12 - 6, desk_y - 70 - 50 - slot * 100
+                    x = lerp(x0, xt, u); y = lerp(y0, yt, u) - math.sin(u * math.pi) * 220
+                    rot = lerp(wob, -0.03 + 0.06 * (slot % 2), u) + math.sin(u * math.pi) * -0.6
+                    bw = lerp(bw, 420, u)
+            else:
+                # the kept binder settles onto the desk once the others are gone, then slides to the door
+                gone = sa + 0.35 + len(others) * 0.3 + 0.6
+                ud = ss(prog(S.lt, gone, 0.6))
+                y = lerp(y0, desk_y - 55, ud)
+                us = ss(prog(S.lt, ka, 1.2))
+                x = lerp(x0, dx - 420, us)
+            ctx.save(); ctx.translate(x, y); ctx.rotate(rot)
+            _block(ctx, 0, 0, bw, bh, cols[i % len(cols)], b); ctx.restore()
+        # ribbon + tag around the stack until it snaps
+        kr = prog(S.lt, sa, 0.5)
+        top_y = desk_y - stack_h
+        if kr < 1 and S.p.get("tied", True):
+            a = 1 - kr
+            rx_ = cx + 175
+            line(ctx, rx_ - kr * 160, desk_y, rx_ - kr * 160, top_y - 10 + kr * 200, P["brick"], 22, a=a)
+            line(ctx, rx_ + 4 + kr * 160, desk_y, rx_ + 4 + kr * 160, top_y - 10 + kr * 200, P["brick"], 8, a=a * 0.6)
+            for sgn in (-1, 1):
+                ctx.save(); ctx.translate(rx_ + sgn * 6, top_y - 20 - kr * 80); ctx.rotate(sgn * (0.5 + kr * 2))
+                poly(ctx, [(0, 0), (sgn * 70, -40), (sgn * 70, 40)], P["brick2"], a); ctx.restore()
+            tg = S.p.get("tag", "YEAR-END PACKAGE"); w = text_w(ctx, tg, 32) + 40
+            ctx.save(); ctx.translate(cx + 380, top_y + 40 + kr * 300); ctx.rotate(0.12 + kr)
+            frect(ctx, -w / 2, -30, w, 58, P["white"], a, r=6); circle(ctx, -w / 2 + 18, -1, 7, P["grey"], a)
+            text(ctx, tg, 8, 10, 32, P["ink"], align="center", a=a); ctx.restore()
+        if S.lt > sa and S.lt < sa + 0.6 and S.p.get("tied", True):  # snap flash
+            g = 1 - prog(S.lt, sa, 0.6)
+            for k in range(8):
+                an = k * math.pi / 4
+                line(ctx, cx + 175 + math.cos(an) * 40, top_y + math.sin(an) * 40, cx + 175 + math.cos(an) * (40 + 90 * (1 - g)), top_y + math.sin(an) * (40 + 90 * (1 - g)), P["gold"], 8, a=g)
+        kt = S.p.get("keep_tag")
+        if kt:
+            kk = back(prog(S.lt, ka + 0.9, 0.5))
+            if kk > 0:
+                ctx.save(); ctx.translate(dx - 420, desk_y - 200); ctx.scale(kk, kk); ctx.rotate(-0.04)
+                w = text_w(ctx, kt, 40) + 50
+                frect(ctx, -w / 2, -40, w, 72, P["teal"], r=10); text(ctx, kt, 0, 10, 40, P["white"], align="center"); ctx.restore()
+    layer(ctx, S, 1.0, m, push=0.05)
+
+
 SHOTS = {
+    "package_split": package_split_shot,
     "vote_threshold": vote_threshold_shot, "funding_pipe": funding_pipe_shot,
     "justices": justices_shot, "two_forms": two_forms_shot, "voter_rolls": voter_rolls_shot,
     "capitol": capitol_shot, "us_map": us_map_shot, "wind_farm": wind_farm_shot, "river_gate": river_gate_shot,
