@@ -1,0 +1,214 @@
+{
+ "date": "2026-12-11",
+ "slug": "2026-12-11-geo",
+ "format": "explainer",
+ "brand": [
+  "DONBRER",
+  "GEOPOLITICS"
+ ],
+ "handle": "@DonBrerStudios",
+ "tagline": "ONE MAP. ONE STORY. EVERY DAY.",
+ "arcs": false,
+ "hook": [
+  "A RADAR OUT",
+  "HERE? WHY?"
+ ],
+ "title": "Why Japan Wants a Radar on an Island 600 Miles From Tokyo 🇯🇵🇨🇳",
+ "question": "Is a radar on Chichijima a shield, or a target?",
+ "intro": "Japan wants a military *radar* on a tiny island about *600 miles* from Tokyo, an island with no airport and a ferry about *once a week*. Why there?",
+ "stories": [
+  {
+   "country": "JAPAN",
+   "place": "CHICHIJIMA",
+   "lat": 27.07,
+   "lon": 142.21,
+   "zoom": 2400,
+   "hl": [
+    [
+     "JPN",
+     "blue"
+    ]
+   ],
+   "pins": [
+    [
+     35.68,
+     139.69,
+     "TOKYO"
+    ]
+   ],
+   "measure": [
+    {
+     "a": [
+      35.68,
+      139.69
+     ],
+     "b": [
+      27.07,
+      142.21
+     ],
+     "label": "≈600 MILES"
+    }
+   ],
+   "text": "Look at the map. This is *Tokyo*, and this is *Chichijima*, in the *Ogasawara* islands. About *2,000* people live here, and most of the island is a *national park*."
+  },
+  {
+   "country": "JAPAN",
+   "place": "CHICHIJIMA",
+   "lat": 27.07,
+   "lon": 142.21,
+   "zoom": 9000,
+   "hl": [
+    [
+     "JPN",
+     "blue"
+    ]
+   ],
+   "card": "Defense ministry studying a radar site to monitor Chinese military moves; no final decision yet",
+   "sources": "Reuters · Asahi Shimbun",
+   "text": "Japan's defense ministry is studying a *radar site* here, to watch *Chinese* warships and planes. Tokyo says nothing is final, and an *environmental survey* is under way."
+  },
+  {
+   "country": "FIRST & SECOND ISLAND CHAINS",
+   "place": "OKINAWA · FIRST CHAIN",
+   "lat": 26.4,
+   "lon": 128.0,
+   "zoom": 1500,
+   "hl": [
+    [
+     "CHN",
+     "red"
+    ],
+    [
+     "JPN",
+     "blue"
+    ],
+    [
+     "TWN",
+     "blue"
+    ],
+    [
+     "PHL",
+     "blue"
+    ]
+   ],
+   "pins": [
+    [
+     23.7,
+     121.0,
+     "TAIWAN"
+    ],
+    [
+     27.07,
+     142.21,
+     "CHICHIJIMA"
+    ]
+   ],
+   "text": "Japan and the U.S. already guard the *first island chain*, from Japan through *Taiwan* to the *Philippines*. Chichijima sits on the *second chain*, far to the east, and it's *lightly defended*."
+  },
+  {
+   "country": "JAPAN",
+   "place": "IWO JIMA",
+   "lat": 24.78,
+   "lon": 141.32,
+   "zoom": 4500,
+   "year": "2025",
+   "hl": [
+    [
+     "JPN",
+     "blue"
+    ]
+   ],
+   "pins": [
+    [
+     27.07,
+     142.21,
+     "CHICHIJIMA"
+    ]
+   ],
+   "measure": [
+    {
+     "a": [
+      27.07,
+      142.21
+     ],
+     "b": [
+      24.78,
+      141.32
+     ],
+     "label": "≈170 MILES"
+    }
+   ],
+   "card": "Japan's Joint Staff: first time the carrier Liaoning was confirmed operating east of Iwo Jima",
+   "sources": "Reuters · Stars and Stripes",
+   "text": "China is already probing out here. In *2025*, Japan said China's carrier *Liaoning* sailed east of *Iwo Jima* for the first time, about *170 miles* from Chichijima."
+  },
+  {
+   "country": "JAPAN",
+   "place": "IWO JIMA",
+   "lat": 24.78,
+   "lon": 141.32,
+   "zoom": 6000,
+   "year": "1945",
+   "hl": [
+    [
+     "JPN",
+     "blue"
+    ]
+   ],
+   "text": "These waters know war. In *1945*, U.S. Marines fought for about *five weeks* to take *Iwo Jima*, one of the bloodiest battles of the Pacific."
+  },
+  {
+   "country": "JAPAN",
+   "place": "CHICHIJIMA",
+   "lat": 27.07,
+   "lon": 142.21,
+   "zoom": 6000,
+   "year": "1944",
+   "hl": [
+    [
+     "JPN",
+     "blue"
+    ]
+   ],
+   "text": "And in *1944*, a young Navy pilot named *George H.W. Bush* was shot down over Chichijima, and rescued at sea. Rusting guns and bunkers still sit on its hills."
+  },
+  {
+   "country": "JAPAN",
+   "place": "CHICHIJIMA",
+   "lat": 27.07,
+   "lon": 142.21,
+   "zoom": 5000,
+   "year": "1968",
+   "hl": [
+    [
+     "JPN",
+     "blue"
+    ]
+   ],
+   "card": "Koizumi: \"Large swaths of the Pacific side are effectively a vacuum in our defenses\"",
+   "sources": "Reuters · Asahi Shimbun",
+   "text": "But here's the strangest part. America ran these islands until *1968*. Today, Japan's defense minister says much of its Pacific side is *a vacuum* in its defenses."
+  },
+  {
+   "country": "JAPAN · CHINA",
+   "place": "CHICHIJIMA",
+   "lat": 27.07,
+   "lon": 142.21,
+   "zoom": 2400,
+   "hl": [
+    [
+     "JPN",
+     "blue"
+    ],
+    [
+     "CHN",
+     "red"
+    ]
+   ],
+   "card": "Mayor: radar could be 'among the first targets'; Beijing: Tokyo 'seeking excuses' for military expansion",
+   "sources": "Reuters",
+   "text": "Ogasawara's mayor warns a radar could make the island *among the first targets* in a war. *Beijing* says Tokyo is *seeking excuses* for its own military expansion."
+  }
+ ],
+ "outro": "So, is a radar on Chichijima a *shield*, or a *target*? Tell me in the comments, and follow for more maps like this."
+}
