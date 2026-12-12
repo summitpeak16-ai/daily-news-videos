@@ -1,0 +1,509 @@
+{
+  "date": "2026-12-12",
+  "slug": "2026-12-12-senate-passes-stopgap-shutdown-averted",
+  "tag": "POLITICS",
+  "title": "Shutdown Averted, With Hours to Spare",
+  "subtitle": "The Senate passes a stopgap that funds most of the government through March 19",
+  "title_caption": "Daily Political Briefing  |  December 12, 2026",
+  "title_narration": "Welcome to today's political briefing. The government will stay open. Late on Friday night, with only hours to spare, the Senate passed a short-term funding bill and sent it to President Trump, who has indicated he will sign it. Here is what passed, what held it up, and what comes next.",
+  "title_shots": [
+    {
+      "type": "capitol",
+      "mood": "night",
+      "at": 0
+    },
+    {
+      "type": "shutdown",
+      "at": 1,
+      "stay_open": true,
+      "clock_label": "MIDNIGHT FRIDAY"
+    },
+    {
+      "type": "bridge",
+      "at": 3,
+      "build_at": 3.0,
+      "cross_at": 99
+    }
+  ],
+  "thumb_line1": "SHUTDOWN",
+  "thumb_line2": "AVERTED 82-14",
+  "thumb": {
+    "unit": 2,
+    "t": 6.8
+  },
+  "slides": [
+    {
+      "title": "Hours to Spare",
+      "bullets": [
+        "Senate passed the House stopgap 82-14 on Friday night, Dec. 11",
+        "Earlier Friday, a procedural vote succeeded 85-14",
+        "The House passed the same bill 344-74 on Wednesday",
+        "The bill goes to President Trump, who has indicated he will sign it"
+      ],
+      "caption": "Sources: AP, NPR, CNBC, ABC News, Fox News",
+      "narration": "On Friday night, the Senate voted eighty two to fourteen to pass the stopgap bill. Funding had been set to run out at midnight. Earlier in the day, senators cleared a key procedural vote, eighty five to fourteen. The House had already passed the same bill on Wednesday, three hundred forty four to seventy four. So the bill now goes to the president's desk.",
+      "shots": [
+        {
+          "type": "vote_threshold",
+          "at": 0,
+          "label": "SENATE VOTE",
+          "seats": 100,
+          "yes": 82,
+          "no": 14,
+          "count_at": 0.2,
+          "stamp": "PASSED",
+          "stamp_color": "teal",
+          "stamp_at": 0.8,
+          "x": 720
+        },
+        {
+          "type": "shutdown",
+          "at": 1,
+          "stay_open": true,
+          "clock_label": "MIDNIGHT FRIDAY"
+        },
+        {
+          "type": "vote_threshold",
+          "at": 2,
+          "label": "PROCEDURAL VOTE",
+          "seats": 100,
+          "yes": 85,
+          "no": 14,
+          "need": 60,
+          "count_at": 2.1,
+          "stamp": "ADVANCED",
+          "stamp_color": "teal",
+          "stamp_at": 2.7,
+          "x": 720
+        },
+        {
+          "type": "vote_threshold",
+          "at": 3,
+          "label": "HOUSE VOTE",
+          "seats": 435,
+          "yes": 344,
+          "no": 74,
+          "count_at": 3.05,
+          "stamp": "PASSED",
+          "stamp_color": "teal",
+          "stamp_at": 3.7,
+          "x": 720
+        },
+        {
+          "type": "package_split",
+          "at": 4,
+          "tied": false,
+          "split_at": 4.0,
+          "keep_at": 4.05,
+          "door": "PRESIDENT",
+          "keep_tag": "TO SIGN",
+          "blocks": [
+            "STOPGAP"
+          ],
+          "later": ""
+        }
+      ],
+      "facts": [
+        {
+          "text": "Senate vote: 82 to 14",
+          "sub": "Final passage, Friday night",
+          "at": 0,
+          "delay": 1.0
+        },
+        {
+          "text": "House vote: 344 to 74",
+          "sub": "Wednesday",
+          "at": 3,
+          "delay": 0.8,
+          "color": "2f6f73"
+        }
+      ],
+      "facts_pos": "tr"
+    },
+    {
+      "title": "What the Bill Does",
+      "bullets": [
+        "Keeps most of the government funded at current levels through March 19, 2027",
+        "Full-year funding for Veterans Affairs, military construction and the legislative branch",
+        "Without it, the government would have shut down at least briefly",
+        "A temporary bridge that does not settle the broader budget fight"
+      ],
+      "caption": "Sources: AP, NPR, CNBC, Government Executive, The National Desk",
+      "narration": "Think of the bill as a temporary bridge. It keeps most of the government funded at current levels through March nineteenth. It also gives full year funding to veterans programs, military construction and Congress itself. Without it, the government would have shut down, at least for a short time.",
+      "shots": [
+        {
+          "type": "bridge",
+          "at": 0,
+          "build_at": 0.1,
+          "cross_at": 1.1
+        },
+        {
+          "type": "two_bills",
+          "at": 2,
+          "mode": "house",
+          "slim_at": 2.0,
+          "slim": "STOPGAP",
+          "slim_tag": "THROUGH MARCH 19",
+          "label_r": "WHAT PASSED",
+          "tabs": [
+            {
+              "label": "VETERANS",
+              "at": 2.2
+            },
+            {
+              "label": "MILITARY CONSTRUCTION",
+              "at": 2.45
+            },
+            {
+              "label": "CONGRESS",
+              "at": 2.7
+            }
+          ]
+        },
+        {
+          "type": "shutdown",
+          "at": 3,
+          "close_at": 3.2,
+          "clock_label": "WITHOUT IT"
+        }
+      ],
+      "facts": [
+        {
+          "text": "Funds most agencies through March 19",
+          "at": 1,
+          "delay": 0.4
+        },
+        {
+          "text": "Full-year money: VA, military construction",
+          "sub": "and the legislative branch",
+          "at": 2,
+          "delay": 0.8,
+          "color": "2f6f73"
+        }
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "A Late Hold",
+      "bullets": [
+        "Sen. Rick Scott (R-Fla.) held up the final vote for hours",
+        "He sought a vote on making daylight saving time permanent",
+        "Trump backed Scott's bill but said it should not stop the Senate from keeping the government open",
+        "Scott lifted his hold Friday evening and expects a vote on his bill before year's end"
+      ],
+      "caption": "Sources: AP, CNBC, Fox News",
+      "narration": "The final vote was delayed for hours. Republican Senator Rick Scott of Florida held it up. He wanted a vote on his bill to make daylight saving time permanent. On Friday afternoon, President Trump posted that he supported Scott's bill, but did not want it to get in the way of keeping the government open. Scott then lifted his hold. His office said he still expects a vote on his bill before the end of the year.",
+      "shots": [
+        {
+          "type": "senate_hold",
+          "at": 0,
+          "hold_at": 0.6,
+          "topic_at": 2.0,
+          "lift_at": 4.0,
+          "clock_label": "HOURS PASS"
+        },
+        {
+          "type": "capitol",
+          "mood": "dusk",
+          "at": 5,
+          "calendar": [
+            "SCOTT'S BILL",
+            "VOTE?"
+          ],
+          "calendar_at": 5.2
+        }
+      ],
+      "facts": [
+        {
+          "text": "Hold over daylight saving time",
+          "sub": "Sen. Rick Scott, Republican of Florida",
+          "at": 1,
+          "delay": 0.6
+        },
+        {
+          "text": "Hold lifted Friday evening",
+          "at": 4,
+          "delay": 0.8,
+          "color": "2f6f73"
+        }
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "What Was Left Out",
+      "bullets": [
+        "Thune's larger package would have added the defense policy bill (NDAA), a farm bill and a FISA surveillance renewal",
+        "That broader Senate plan failed a procedural vote on Wednesday",
+        "Thune: \"I'm disappointed that we're not doing more today\"",
+        "The House passed a bipartisan farm bill on Friday; Thune says the Senate will take it up"
+      ],
+      "caption": "Sources: AP, NPR, CNBC, ABC News, Government Executive",
+      "narration": "The bill is much narrower than Majority Leader John Thune wanted. His larger package would have added the annual defense policy bill, a new farm bill, and a renewal of a surveillance program. That plan failed a procedural vote on Wednesday. Thune said, I'm disappointed that we're not doing more today. Then on Friday, the House passed a bipartisan farm bill on its own, and Thune said the Senate will take it up.",
+      "shots": [
+        {
+          "type": "package_split",
+          "at": 0,
+          "split_at": 1.3,
+          "door": "",
+          "later": "LEFT OUT",
+          "blocks": [
+            "STOPGAP",
+            "DEFENSE BILL",
+            "FARM BILL",
+            "SURVEILLANCE"
+          ]
+        },
+        {
+          "type": "two_bills",
+          "at": 2,
+          "mode": "senate",
+          "label_l": "SENATE PLAN",
+          "blocks": [
+            {
+              "label": "STOPGAP",
+              "at": 2.0
+            },
+            {
+              "label": "DEFENSE BILL",
+              "at": 2.1
+            },
+            {
+              "label": "FARM BILL",
+              "at": 2.2
+            },
+            {
+              "label": "SURVEILLANCE",
+              "at": 2.3
+            }
+          ],
+          "quote": "NOT ENOUGH VOTES",
+          "quote_at": 2.5
+        },
+        {
+          "type": "farm",
+          "at": 4,
+          "bag_at": 99
+        }
+      ],
+      "facts": [
+        {
+          "text": "Thune: “disappointed” not to do more",
+          "at": 3,
+          "delay": 0.4
+        },
+        {
+          "text": "House passes farm bill Friday",
+          "at": 4,
+          "delay": 0.8,
+          "color": "2f6f73"
+        }
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "The Iran War Dispute",
+      "bullets": [
+        "Some Democrats wanted to cut off funding for offensive military operations in Iran",
+        "Sen. Tammy Duckworth (D-Ill.) tried to force a vote; Republicans blocked it",
+        "Ten Democrats and four Republicans voted against advancing the bill",
+        "Schumer backed the stopgap weeks before Democrats take the majority on Jan. 3"
+      ],
+      "caption": "Sources: AP, CNBC, Fox News, The Fiscal Times, The National Desk",
+      "narration": "Some Democrats wanted the bill to cut off money for offensive military operations in Iran. Senator Tammy Duckworth of Illinois tried to force a vote on that change, but Republicans blocked it. Ten Democrats and four Republicans voted against moving the bill forward. Still, Democratic Leader Chuck Schumer supported the stopgap, as a way to avoid a shutdown just weeks before Democrats take the majority.",
+      "shots": [
+        {
+          "type": "world_map",
+          "at": 0,
+          "view": [
+            40,
+            32,
+            14
+          ],
+          "view_to": [
+            52,
+            32,
+            17
+          ],
+          "highlight": [
+            {
+              "iso": [
+                "IRN"
+              ],
+              "color": "brick",
+              "at": 0.3
+            }
+          ],
+          "pins": [
+            {
+              "text": "IRAN",
+              "lonlat": [
+                53.5,
+                32.5
+              ],
+              "at": 0.5
+            }
+          ]
+        },
+        {
+          "type": "funding_pipe",
+          "at": 1,
+          "valve_at": 99,
+          "crates_at": 99
+        },
+        {
+          "type": "vote_threshold",
+          "at": 2,
+          "label": "NO VOTES: 10 D + 4 R",
+          "seats": 100,
+          "yes": 85,
+          "no": 14,
+          "need": 60,
+          "count_at": 2.05,
+          "stamp": "ADVANCED",
+          "stamp_color": "teal",
+          "stamp_at": 2.6,
+          "x": 1340
+        },
+        {
+          "type": "capitol",
+          "mood": "day",
+          "at": 3,
+          "calendar": [
+            "NEW MAJORITY",
+            "JAN 3"
+          ],
+          "calendar_at": 3.4
+        }
+      ],
+      "facts": [
+        {
+          "text": "Vote on Iran war funding blocked",
+          "sub": "Sought by Sen. Tammy Duckworth, D-Ill.",
+          "at": 1,
+          "delay": 1.0
+        },
+        {
+          "text": "Schumer backed the stopgap",
+          "at": 3,
+          "delay": 0.6,
+          "color": "2f6f73"
+        }
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "What Comes Next",
+      "bullets": [
+        "New funding deadline: March 19, 2027",
+        "Democrats take control of both chambers on January 3",
+        "Agencies could face another funding lapse if there is no deal by March 19",
+        "The defense policy bill and farm bill are still pending this month"
+      ],
+      "caption": "Sources: AP, ABC News, CNBC, Government Executive, The National Desk",
+      "narration": "The new deadline is March nineteenth. By then, Democrats will control both the House and the Senate, which they take over on January third. If there is no new deal by March, agencies could face another funding lapse. In the meantime, the defense policy bill and the farm bill are still waiting for final votes.",
+      "shots": [
+        {
+          "type": "bridge",
+          "at": 0,
+          "build_at": 0,
+          "cross_at": 99,
+          "left": [
+            "STOPGAP ENDS",
+            "MAR 19"
+          ],
+          "right": [
+            "NEXT BUDGET",
+            "?"
+          ],
+          "label": "",
+          "wobble": true,
+          "wagon": false
+        },
+        {
+          "type": "capitol",
+          "mood": "dusk",
+          "at": 1,
+          "calendar": [
+            "NEW CONGRESS",
+            "JAN 3"
+          ],
+          "calendar_at": 1.3
+        },
+        {
+          "type": "shutdown",
+          "at": 2,
+          "close_at": 99,
+          "clock_label": "MARCH 19",
+          "calendar": [
+            "NEXT DEADLINE",
+            "MAR 19"
+          ],
+          "calendar_at": 2.2
+        },
+        {
+          "type": "package_split",
+          "at": 3,
+          "tied": false,
+          "split_at": 3.05,
+          "keep": "",
+          "door": "",
+          "later": "STILL PENDING",
+          "blocks": [
+            "FARM BILL",
+            "DEFENSE BILL"
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "text": "Next deadline: March 19, 2027",
+          "at": 0,
+          "delay": 0.8
+        },
+        {
+          "text": "Democrats take control January 3",
+          "at": 1,
+          "delay": 0.8,
+          "color": "2f6f73"
+        }
+      ],
+      "facts_pos": "tl"
+    }
+  ],
+  "debate": {
+    "title": "Supporters vs Critics",
+    "left_head": "SUPPORTERS SAY",
+    "left": [
+      "Keeps the government open",
+      "Big bipartisan votes",
+      "A bridge to the new Congress"
+    ],
+    "right_head": "CRITICS SAY",
+    "right": [
+      "Another stopgap, not a budget",
+      "No new limits on Iran war money",
+      "Farm and defense bills undone"
+    ],
+    "caption": "Sources: AP, CNBC, The Hill, Fox News, NPR",
+    "narration": "Supporters, including leaders of both parties, say the bill does the most important job. It keeps the government open with large bipartisan votes, and bridges the gap until the new Congress arrives. Critics come from different directions. Republican Senator Rick Scott said relying on another stopgap is a failure, and voted against it. Some Democrats objected to continuing war funding without new limits. And Thune said he was disappointed that more was not done.",
+    "left_at": 0,
+    "right_at": 2
+  },
+  "closing": {
+    "question": "Should Congress keep using short-term stopgaps, or hold out for full-year budgets?",
+    "caption": "Next: the president's signature, and the farm and defense bills",
+    "narration": "Next, watch for the president's signature, and whether the farm bill and defense bill get done before the holidays. So what do you think? Should Congress keep using short-term stopgaps, or hold out for full-year budgets? Let us know in the comments, and subscribe for a balanced political briefing every day.",
+    "question_at": 1
+  },
+  "sources": [
+    "AP (via Federal News Network) - Senate passes stopgap bill to keep government open and avert a shutdown, sending to President Trump (Dec. 11, 2026) https://federalnewsnetwork.com/government-shutdown/2026/12/senators-are-on-the-clock-as-they-try-to-avert-a-possible-government-shutdown-2/",
+    "NPR (via KPBS) - Senate passes stopgap bill to extend government funding, averting a shutdown (Dec. 11, 2026) https://www.kpbs.org/news/politics/2026/12/11/senate-passes-stopgap-bill-to-extend-government-funding-averting-a-shutdown",
+    "CNBC - Senate passes funding bill, averting government shutdown with hours to spare (Dec. 11, 2026) https://www.cnbc.com/2026/12/11/government-shutdown-senate.html",
+    "ABC News - Senate passes funding bill to avert shutdown, sending measure to Trump (Dec. 11, 2026) https://abcnews.com/Politics/senate-tees-friday-test-vote-funding-bill-avoid/story?id=138836823",
+    "Fox News - Government shutdown averted as funding measure heads to Trump's desk (Dec. 11, 2026) https://www.foxnews.com/live-news/senate-house-votes-avoid-government-shutdown-midnight-deadline-12-11-26",
+    "Government Executive - Stopgap funding bill to avert government shutdown clears early Senate vote (Dec. 11, 2026) https://www.govexec.com/management/2026/12/stopgap-funding-bill-avert-government-shutdown-clears-early-senate-vote/417736/",
+    "The Hill - Live updates: Senate passes bill to avoid government shutdown (Dec. 11, 2026) https://thehill.com/homenews/administration/6273717-live-updates-trump-congress-government-shutdown/",
+    "The Fiscal Times - Senate Passes 3-Month Funding Bill to Avert Shutdown (Dec. 11, 2026) https://www.thefiscaltimes.com/2026/12/11/Senate-Passes-3-Month-Funding-Bill-Avert-Shutdown",
+    "The National Desk (via WGME) - Shutdown averted for now: What the Senate's funding deal means for Americans (Dec. 11, 2026) https://wgme.com/news/nation-world/shutdown-averted-for-now-what-the-senates-funding-deal-means-for-americans"
+  ]
+}

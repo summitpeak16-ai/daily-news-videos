@@ -2221,7 +2221,166 @@ def package_split_shot(ctx, S):
     layer(ctx, S, 1.0, m, push=0.05)
 
 
+# =============================== STOPGAP PASSES (Dec 12, 2026) ===============================
+def bridge_shot(ctx, S):
+    """A stopgap as a temporary bridge. Two cliffs over a river gorge: the left cliff carries a calendar p['left']
+    (default ["FUNDING ENDS","DEC 12"]), the right one p['right'] (default ["NEW DEADLINE","MAR 19"]). From p['build_at'] wooden
+    planks drop in one by one and rope rails draw across; a banner p['label'] (default "STOPGAP") swings up in the middle.
+    At p['cross_at'] a small columned office building on a wagon rolls across from left to right. p['wobble'] true makes
+    the planks sway (a fragile bridge). p['wagon'] false hides the parked wagon until cross_at."""
+    sky(ctx, P["sky"], P["sky2"])
+    layer(ctx, S, 0.15, lambda: (sun(ctx, 1500, 190, 70), drift_clouds(ctx, S, 150, 4, seed=3)))
+    layer(ctx, S, 0.35, lambda: hills(ctx, 640, 60, P["hill"], 3, 0.8))
+    ba = S.bt(S.p.get("build_at", 0.2)); ca = S.bt(S.p.get("cross_at", 1e6))
+    L, R, Y = 560, 1360, 690
+    def m():
+        # shadowed gorge + river at the bottom
+        poly(ctx, [(L - 60, Y), (R + 60, Y), (R + 20, 920), (L - 20, 920)], shade(P["hill2"], 0.62))
+        poly(ctx, [(L - 60, Y), (R + 60, Y), (R + 40, 800), (L - 40, 800)], shade(P["hill2"], 0.5), 0.5)
+        frect(ctx, L - 40, 900, R - L + 80, 300, P["water"])
+        waves(ctx, 930, S.t, shade(P["water"], 1.15), amp=8)
+        # cliffs
+        for side in (-1, 1):
+            if side < 0: pts = [(-300, Y), (L, Y), (L - 40, 820), (L - 90, 1000), (L - 60, 1300), (-300, 1300)]
+            else: pts = [(R, Y), (W + 300, Y), (W + 300, 1300), (R + 60, 1300), (R + 90, 1000), (R + 40, 820)]
+            poly(ctx, pts, P["hill2"])
+            poly(ctx, [(p[0], p[1] + (0 if p[1] <= Y else 0)) for p in pts[:2]] + [(pts[1][0], Y + 40), (pts[0][0], Y + 40)], P["sage2"])
+        for x in (110, 280, 1680, 1830): tree(ctx, x, Y, 0.9, kind=x % 2)
+        # calendars on posts
+        for (x, cal, c) in ((420, S.p.get("left", ["FUNDING ENDS", "DEC 12"]), P["brick"]),
+                            (1520, S.p.get("right", ["NEW DEADLINE", "MAR 19"]), P["teal"])):
+            line(ctx, x, Y, x, Y - 100, P["wood2"], 12)
+            calendar(ctx, x, Y - 310, 1.0, cal[0], cal[1], c=c)
+        # planks
+        n = 14; pw = (R - L) / n
+        wob = S.p.get("wobble", False)
+        built = 0
+        for k in range(n):
+            u = prog(S.lt, ba + k * 0.11, 0.35)
+            if u <= 0: continue
+            built = k + 1
+            sag = math.sin((k + 0.5) / n * math.pi) * 40
+            sway = (math.sin(S.t * 3 + k * 0.7) * 6) if wob else 0
+            y = lerp(Y - 400, Y + sag + sway, eo(u))
+            frect(ctx, L + k * pw + 3, y, pw - 6, 22, P["wood"], r=3)
+            line(ctx, L + k * pw + 10, y + 11, L + (k + 1) * pw - 10, y + 11, P["wood2"], 3)
+        # ropes
+        fr = prog(S.lt, ba + 0.4, n * 0.11 + 0.4)
+        if fr > 0:
+            for dy in (0, -90):
+                ctx.save(); col(ctx, P["wood2"]); ctx.set_line_width(6)
+                steps = 30
+                for i in range(int(steps * fr) + 1):
+                    xx = L + (R - L) * i / steps
+                    yy = Y + dy + 12 + math.sin(i / steps * math.pi) * (40 if dy == 0 else 55)
+                    (ctx.move_to if i == 0 else ctx.line_to)(xx, yy)
+                ctx.stroke(); ctx.restore()
+            for x in (L, R):
+                line(ctx, x, Y + 10, x, Y - 110, P["wood2"], 14)
+        # banner
+        lab = S.p.get("label", "STOPGAP")
+        kb = back(prog(S.lt, ba + n * 0.11 + 0.3, 0.6))
+        if kb > 0 and lab:
+            w = text_w(ctx, lab, 46) + 60
+            ctx.save(); ctx.translate((L + R) / 2, Y - 170); ctx.scale(kb, kb); ctx.rotate(0.03 * math.sin(S.t * 1.5))
+            line(ctx, -w / 2 + 20, 30, -w / 2 + 20, 120, P["wood2"], 6); line(ctx, w / 2 - 20, 30, w / 2 - 20, 120, P["wood2"], 6)
+            frect(ctx, -w / 2 + 6, -40 + 8, w, 76, P["shadow"], 0.2, r=8)
+            frect(ctx, -w / 2, -40, w, 76, P["ochre"], r=8); text(ctx, lab, 0, 16, 46, P["ink"], align="center")
+            ctx.restore()
+        # wagon with an office building
+        u = ss(prog(S.lt, ca, 4.5))
+        x = lerp(170, 1790, u) if S.lt >= ca else 170
+        if S.lt >= ca or S.p.get("wagon", True):
+            on = L < x < R
+            sag = math.sin(clamp((x - L) / (R - L)) * math.pi) * 40 if on else 0
+            by = Y + sag - 26
+            frect(ctx, x - 130, by - 40, 260, 34, P["wood2"], r=6)
+            columns_facade(ctx, x, by - 40, 200, 120, 0.6, 5, c=P["stone"], door=True)
+            poly(ctx, [(x - 120, by - 40 - 7 - 120), (x + 120, by - 40 - 7 - 120), (x, by - 40 - 7 - 175)], P["stone"])
+            for wx in (-85, 85):
+                ctx.save(); ctx.translate(x + wx, by + 4); ctx.rotate(x / 34)
+                circle(ctx, 0, 0, 30, P["ink"]); circle(ctx, 0, 0, 20, P["wood"])
+                line(ctx, -20, 0, 20, 0, P["ink"], 4); line(ctx, 0, -20, 0, 20, P["ink"], 4); ctx.restore()
+    layer(ctx, S, 1.0, m, push=0.05, focus=(960, 620))
+
+
+def senate_hold_shot(ctx, S):
+    """A senator's hold stalls a vote. Chamber interior: wood-panelled wall, a big wall clock whose hands race (hours pass),
+    rows of desks with seated generic lawmakers. A lawmaker at the front desk rises at p['hold_at'] and raises a red sign
+    p['sign'] (default "HOLD"). A card p['topic'] (default "DAYLIGHT TIME", sun/moon icon) pops beside him at p['topic_at'].
+    At p['lift_at'] the sign lowers and a teal badge p['lift_label'] (default "HOLD LIFTED") pops up; the clock slows."""
+    frect(ctx, -300, -300, W + 600, H + 600, shade(P["cream"], 0.95))
+    ha = S.bt(S.p.get("hold_at", 0.1)); ta = S.bt(S.p.get("topic_at", 1e6)); la = S.bt(S.p.get("lift_at", 1e6))
+    def back_():
+        for k in range(-2, 12):
+            frect(ctx, k * 190, 0, 170, 640, shade(P["wood"], 1.25), r=6)
+            frect(ctx, k * 190 + 20, 40, 130, 260, shade(P["wood"], 1.35), r=4)
+        frect(ctx, -300, 620, W + 600, 40, P["wood2"])
+        # drape + plain emblem-free banner
+        frect(ctx, 760, 40, 400, 220, P["navy2"], r=8); frect(ctx, 780, 60, 360, 180, P["navy"], r=6)
+        for k in range(5): circle(ctx, 860 + k * 50, 150, 10, P["gold"])
+    layer(ctx, S, 0.3, back_)
+    def m():
+        frect(ctx, -300, 660, W + 600, 700, P["wood2"]); frect(ctx, -300, 660, W + 600, 10, shade(P["wood2"], 1.2))
+        # clock (hands race while the hold lasts)
+        speed = 6.0 if S.lt < la else 0.5
+        tt = (min(S.lt, la) - ha) * 6.0 + max(0, S.lt - la) * 0.5 if S.lt > ha else 0
+        clock(ctx, 1640, 250, 130, tt, 1.0)
+        text(ctx, S.p.get("clock_label", "WAITING..."), 1640, 440, 34, P["ink"], align="center")
+        # seated lawmakers in two rows
+        for row, (yb, s) in enumerate(((800, 0.75), (990, 0.95))):
+            for j in range(6):
+                x = 140 + j * 300 + row * 120
+                if (row == 1 and j == 2) or (row == 0 and j == 2): continue
+                suit = [P["navy2"], P["brick2"], P["grey2"], P["teal"], P["navy"], P["ochre2"]][(j + row * 3) % 6]
+                person(ctx, x, yb, s, suit=suit, t=S.t, seed=j + row * 7, legs=False, la=(0.1, 0.2), ra=(0.1, 0.2),
+                       head_tilt=0.15 * math.sin(S.t * 0.7 + j), skirt=(j + row) % 3 == 0, hairstyle=(j + row) % 2)
+                frect(ctx, x - 110 * s, yb - 70 * s, 220 * s, 90 * s, P["wood"], r=6)
+                frect(ctx, x - 110 * s, yb - 70 * s, 220 * s, 14 * s, shade(P["wood"], 1.2), r=4)
+        # standing lawmaker with the HOLD sign
+        x0, yb = 780, 1100
+        up = ss(prog(S.lt, ha, 0.8)) * (1 - ss(prog(S.lt, la, 0.8)))
+        hb, hf = person(ctx, x0, yb, 1.35, suit=P["navy2"], t=S.t, seed=11, facing=1,
+                        ra=(lerp(0.2, 2.9, up), lerp(0.3, 0.1, up)), la=(0.15, 0.3))
+        if up > 0.02:
+            sg = S.p.get("sign", "HOLD")
+            w = text_w(ctx, sg, 64) + 60
+            ctx.save(); ctx.translate(hf[0], hf[1]); ctx.rotate(0.04 * math.sin(S.t * 2))
+            line(ctx, 0, 30, 0, -60, P["wood"], 8)
+            frect(ctx, -w / 2, -60 - 110 * up, w, 110 * up, P["brick"], r=10)
+            if up > 0.6: text(ctx, sg, 0, -60 - 110 * up + 80, 64, P["white"], align="center", a=ss((up - 0.6) / 0.4))
+            ctx.restore()
+        frect(ctx, x0 - 170, yb - 120, 340, 140, P["wood"], r=8); frect(ctx, x0 - 170, yb - 120, 340, 16, shade(P["wood"], 1.2), r=6)
+        # topic card with sun / moon
+        kt = back(prog(S.lt, ta, 0.6)) * (1 - ss(prog(S.lt, la + 0.5, 0.5)) * 0.0)
+        if kt > 0:
+            tp = S.p.get("topic", "DAYLIGHT TIME")
+            w = max(300, text_w(ctx, tp, 38) + 60)
+            ctx.save(); ctx.translate(1180, 420); ctx.scale(kt, kt); ctx.rotate(-0.03)
+            frect(ctx, -w / 2 + 8, -150 + 10, w, 250, P["shadow"], 0.2, r=10)
+            frect(ctx, -w / 2, -150, w, 250, P["white"], r=10)
+            ang = S.t * 0.8
+            circle(ctx, -55, -50, 42, P["gold"])
+            for k in range(8):
+                a = ang + k * math.pi / 4
+                line(ctx, -55 + math.cos(a) * 52, -50 + math.sin(a) * 52, -55 + math.cos(a) * 66, -50 + math.sin(a) * 66, P["gold"], 6)
+            circle(ctx, 60, -50, 40, P["navy2"]); circle(ctx, 78, -64, 36, P["white"])
+            text(ctx, tp, 0, 70, 38, P["ink"], align="center")
+            ctx.restore()
+        kl = back(prog(S.lt, la + 0.5, 0.6))
+        if kl > 0:
+            lb = S.p.get("lift_label", "HOLD LIFTED")
+            w = text_w(ctx, lb, 48) + 120
+            ctx.save(); ctx.translate(x0 + 40, 560); ctx.scale(kl, kl); ctx.rotate(-0.04)
+            frect(ctx, -w / 2 + 8, -44 + 10, w, 88, P["shadow"], 0.2, r=12)
+            frect(ctx, -w / 2, -44, w, 88, P["teal"], r=12)
+            check_mark(ctx, -w / 2 + 50, 0, 0.6, P["white"])
+            text(ctx, lb, 30, 17, 48, P["white"], align="center"); ctx.restore()
+    layer(ctx, S, 1.0, m, push=0.05, focus=(900, 600))
+
+
 SHOTS = {
+    "bridge": bridge_shot, "senate_hold": senate_hold_shot,
     "package_split": package_split_shot,
     "vote_threshold": vote_threshold_shot, "funding_pipe": funding_pipe_shot,
     "justices": justices_shot, "two_forms": two_forms_shot, "voter_rolls": voter_rolls_shot,
