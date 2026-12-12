@@ -1,0 +1,267 @@
+{
+ "date": "2026-12-12",
+ "slug": "2026-12-12-geo",
+ "format": "explainer",
+ "brand": [
+  "DONBRER",
+  "GEOPOLITICS"
+ ],
+ "handle": "@DonBrerStudios",
+ "tagline": "ONE MAP. ONE STORY. EVERY DAY.",
+ "arcs": false,
+ "hook": [
+  "PUTIN'S FORTRESS",
+  "VS A 40-MILE GAP"
+ ],
+ "title": "The 40-Mile Gap Where a NATO–Russia War Could Start 🇷🇺🇵🇱",
+ "question": "Can NATO hold the Suwałki Gap, or is it the alliance's weakest link?",
+ "intro": "On Thursday, Putin vowed new weapons for *Kaliningrad*, a piece of Russia that doesn't touch Russia. And it sits next to a gap NATO has feared for years.",
+ "stories": [
+  {
+   "country": "RUSSIA · NATO",
+   "place": "KALININGRAD",
+   "lat": 54.71,
+   "lon": 20.51,
+   "zoom": 2400,
+   "hl": [
+    [
+     "RUS",
+     "red"
+    ],
+    [
+     "BLR",
+     "red"
+    ],
+    [
+     "POL",
+     "blue"
+    ],
+    [
+     "LTU",
+     "blue"
+    ]
+   ],
+   "pins": [
+    [
+     55.75,
+     37.62,
+     "MOSCOW"
+    ]
+   ],
+   "text": "Look at the map. This is *Kaliningrad*, and this is the rest of *Russia*. In between sit NATO members *Lithuania* and *Poland*. Moscow is about *675 miles* away."
+  },
+  {
+   "country": "EAST PRUSSIA",
+   "place": "KÖNIGSBERG",
+   "lat": 54.71,
+   "lon": 20.51,
+   "zoom": 6500,
+   "year": "1945",
+   "hl": [
+    [
+     "RUS",
+     "red"
+    ],
+    [
+     "POL",
+     "blue"
+    ],
+    [
+     "LTU",
+     "blue"
+    ]
+   ],
+   "card": "The Red Army stormed German Königsberg in April 1945; it became Soviet Kaliningrad in 1946",
+   "sources": "Britannica · BBC",
+   "text": "This was the German city of *Königsberg*, until the *Red Army* stormed it in *1945*. Stalin kept it and made it home to the *Baltic Fleet*."
+  },
+  {
+   "country": "POLAND · LITHUANIA",
+   "place": "LITHUANIA",
+   "lat": 54.47,
+   "lon": 23.35,
+   "zoom": 25000,
+   "hl": [
+    [
+     "RUS",
+     "red"
+    ],
+    [
+     "BLR",
+     "red"
+    ],
+    [
+     "POL",
+     "blue"
+    ],
+    [
+     "LTU",
+     "blue"
+    ]
+   ],
+   "measure": [
+    {
+     "a": [
+      54.363,
+      22.792
+     ],
+     "b": [
+      53.952,
+      23.515
+     ],
+     "label": "≈40 MILES"
+    }
+   ],
+   "text": "Now look here. Between Kaliningrad and *Belarus*, Russia's closest ally, the Polish–Lithuanian border is only about *40 miles* long. That's the *Suwalki Gap*, less than an hour's drive."
+  },
+  {
+   "country": "NATO",
+   "place": "ORZYSZ",
+   "lat": 53.81,
+   "lon": 21.95,
+   "zoom": 4200,
+   "hl": [
+    [
+     "EST",
+     "blue"
+    ],
+    [
+     "LVA",
+     "blue"
+    ],
+    [
+     "LTU",
+     "blue"
+    ],
+    [
+     "POL",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ],
+    [
+     "BLR",
+     "red"
+    ]
+   ],
+   "card": "NATO's forward battlegroup in Poland is led by the United States",
+   "sources": "NATO · U.S. Army",
+   "text": "Close it, and *Estonia, Latvia and Lithuania* are cut off by land from NATO. That's one reason *American soldiers* lead NATO's battlegroup in northeast Poland, right next door."
+  },
+  {
+   "country": "LITHUANIA",
+   "place": "KYBARTAI RAIL CROSSING",
+   "lat": 54.64,
+   "lon": 22.76,
+   "zoom": 9000,
+   "year": "2022",
+   "hl": [
+    [
+     "LTU",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "card": "Lithuania banned rail transit of EU-sanctioned goods; Kaliningrad's governor demanded tit-for-tat measures",
+   "sources": "Al Jazeera · RFE/RL",
+   "text": "It has flared before. In *2022*, Lithuania blocked sanctioned goods on the railway into Kaliningrad, and Russian officials demanded *retaliation*."
+  },
+  {
+   "country": "UK · FRANCE · RUSSIA",
+   "place": "LONDON",
+   "lat": 51.51,
+   "lon": -0.13,
+   "zoom": 2000,
+   "hl": [
+    [
+     "GBR",
+     "blue"
+    ],
+    [
+     "FRA",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "pins": [
+    [
+     48.86,
+     2.35,
+     "PARIS"
+    ]
+   ],
+   "card": "Paris calls the transcript 'a crude forgery'; the Kremlin says it has 'no doubt' it is real",
+   "sources": "Newsweek · LRT",
+   "text": "But here's the strangest part. This month began with a *phone call that never happened*: a transcript claiming Britain and France planned to *blockade* Kaliningrad. Moscow summoned both ambassadors. London and Paris call it *fake*."
+  },
+  {
+   "country": "RUSSIA",
+   "place": "KALININGRAD",
+   "lat": 54.71,
+   "lon": 20.51,
+   "zoom": 5200,
+   "hl": [
+    [
+     "RUS",
+     "red"
+    ],
+    [
+     "POL",
+     "blue"
+    ],
+    [
+     "LTU",
+     "blue"
+    ]
+   ],
+   "card": "Putin: 'We will strengthen our military posture for the defence of Kaliningrad'",
+   "sources": "Al Jazeera · Euronews",
+   "text": "Now Putin says he'll deploy *new assets* there so no one even thinks of taking it. Ukraine's president claims Moscow plans an army of over *40,000 troops*, up from about *3,000*. That can't be verified."
+  },
+  {
+   "country": "NATO · RUSSIA",
+   "place": "SUWAŁKI GAP",
+   "lat": 54.16,
+   "lon": 23.15,
+   "zoom": 4800,
+   "hl": [
+    [
+     "POL",
+     "blue"
+    ],
+    [
+     "LTU",
+     "blue"
+    ],
+    [
+     "LVA",
+     "blue"
+    ],
+    [
+     "EST",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ],
+    [
+     "BLR",
+     "red"
+    ]
+   ],
+   "card": "Article 5: an armed attack on one NATO member is an attack on all",
+   "sources": "NATO · AP",
+   "text": "Putin says Russia has *no plans* to attack Europe. Lithuania's president calls the blockade story *Russian paranoia*. But an attack here could bring NATO's *Article 5*, with American troops next door."
+  }
+ ],
+ "outro": "So, can NATO hold the Suwalki Gap, or is it the alliance's *weakest link*? Tell me in the comments, and subscribe for a new map every day."
+}
