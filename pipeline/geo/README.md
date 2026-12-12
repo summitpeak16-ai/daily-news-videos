@@ -12,6 +12,21 @@ Free tools only (Kokoro TTS, numpy/Pillow, ffmpeg). Channel: Don Brer Politics, 
   Their losers (1–5k): plain news recaps without a geographic puzzle ("How the US Navy Is Blockading Iran", "Iran Just Deleted Its Missile Limit").
 - We copy the FORMULA, never their topics, scripts, maps or wording. Check their recent titles and pick a different angle.
 
+## CAMPAIGN Dec 12–18, 2026: "Russia vs Europe, the war nobody wants" (7 Shorts; goal: first Short past 10k views)
+The user asked for 7 Shorts in a row that play on the audience's fear of a wider war between Russia and Europe/NATO (a "World War 3" scenario).
+From 2026-12-19, go back to the normal mix of regions and report whether any campaign Short passed 10k views.
+- **Topic each day:** Russia vs NATO/EU/Ukraine only: flashpoints (Suwałki Gap, Kaliningrad, Narva, the Baltic Sea cables, the Finnish border, Moldova/Transnistria, the Black Sea, Belarus), drones or missiles landing on NATO soil, sabotage, war plans, troop build-ups, nuclear threats, Article 5.
+  Always pegged to news from the last 7 days. Don't repeat a flashpoint within the campaign unless there is a major new development.
+- **Tone: tense, high-stakes, ominous.** The question every Short answers is "how could this spiral into a war between Russia and NATO, and how close are we?"
+  Titles like "The 40-Mile Gap Where a NATO–Russia War Could Start", "What Happens If a Russian Drone Kills Someone in Poland?", "How Fast Could Russian Tanks Reach…".
+  Hooks are short and alarming ("ONE MISTAKE / AND IT'S ARTICLE 5"). Use the pressure of the clock and the map (minutes of missile flight, miles to the border, hours to reinforce), and include the US stakes (US troops in Europe, Article 5 obligations).
+- **Fear must come from real facts, never from invention.** This is a hard line, because one debunked claim costs the channel the trust of exactly this audience, and YouTube limits misleading content.
+  - Say "World War 3" or "war with NATO" only as the risk or question ("could this be how it starts?"), or when quoting a named official or expert who warned of it. Never state that war is coming or likely in our own voice.
+  - Attribute every threat and warning (Rutte, Medvedev, Kremlin, a defence ministry, a think tank). Report Russia's denials. Include the deterrent side in one beat (NATO troops, Article 5, what has kept the peace).
+  - No invented scenarios presented as news, no fake numbers, no stock nuclear-blast imagery, no fake "breaking" framing.
+- **Closing question** stays genuinely open and on the stakes ("Is NATO ready for this, or is the gap its weak spot?").
+- **Description** keeps the factual sentences. Don't add claims that aren't in the video.
+
 ## Who is watching (YouTube Studio, last 28 days to 2026-12-12; "All" tab, which is mostly Shorts views)
 - **95% male, 76% aged 45+, 57% aged 55+ (65+ is the biggest group at 33.5%).** Under 25 is about 1%.
 - **60% United States**, then UK 4.6%, Canada 3.5%, India 3.0%, Australia 2.4%, so about 70% from English-speaking countries.
@@ -47,7 +62,7 @@ Free tools only (Kokoro TTS, numpy/Pillow, ffmpeg). Channel: Don Brer Politics, 
      "Tell me in the comments, and subscribe for a new map every day."
 4. **Description:** 2–3 factual sentences with the key numbers, blank line, the binary question + "Tell me in the comments 👇",
    blank line, 6–9 hashtags ending with #Geopolitics #Maps #Shorts.
-5. **Post once a day, 12:30 AM Pacific** (user schedule since 2026-12-05), category 22 (People & Blogs), on time, never re-uploaded.
+5. **Post once a day, 5:30 AM Pacific** (8:30 AM Eastern; user schedule since 2026-12-12, moved from 12:30 AM to when the audience is awake), category 22 (People & Blogs), on time, never re-uploaded.
 
 ## Visual grammar (geo_engine.py)
 - Hook card = the title question in 2 lines (`hook`, each ≤ 18 chars). `arcs: false` (no route lines between beats).
@@ -84,5 +99,5 @@ title, question, intro (cold open), stories [6–9 beats: country, place, lat, l
 
 ## Publish (YouTube via Zapier, connection 02e459c1-e152-8432-b55a-660eeedf01c2 = Don Brer Politics)
 title (as above), privacy public, category_id 22, made_for_kids false, notify_subscribers true, default_language/default_audio_language "en",
-12–15 tags (places and actors first, then geopolitics, maps, world news), description (as above). Post at 12:30 AM PT; if not ready by then,
+12–15 tags (places and actors first, then geopolitics, maps, world news), description (as above). Post at 5:30 AM PT; if not ready by then,
 post as soon as ready the same day; never post a script older than 36 h, never delete and re-upload.
