@@ -12,6 +12,25 @@ Free tools only (Kokoro TTS, numpy/Pillow, ffmpeg). Channel: Don Brer Politics, 
   Their losers (1–5k): plain news recaps without a geographic puzzle ("How the US Navy Is Blockading Iran", "Iran Just Deleted Its Missile Limit").
 - We copy the FORMULA, never their topics, scripts, maps or wording. Check their recent titles and pick a different angle.
 
+## Who is watching (YouTube Studio, last 28 days to 2026-12-12; "All" tab, which is mostly Shorts views)
+- **95% male, 76% aged 45+, 57% aged 55+ (65+ is the biggest group at 33.5%).** Under 25 is about 1%.
+- **60% United States**, then UK 4.6%, Canada 3.5%, India 3.0%, Australia 2.4%, so about 70% from English-speaking countries.
+- **99.5% of watch time is from non-subscribers.** Views come almost entirely from the Shorts feed, so turning viewers into subscribers is the weak spot.
+- 79% mobile, 7% tablet, 6.5% TV. 97% watch with no subtitles or CC, so the voice and the burned-in captions carry the story.
+- Viewers are active through the US daytime and evening (about 5 AM–9 PM PT). The overnight hours are the quietest.
+- Best performer so far: "Why NATO Defends Finland From a Base in Sweden" (2.1k views in 2 days, 41 likes, 8 comments; the others had 0–2 comments).
+  It had a paradox anyone can get from two country names, Russia vs NATO, and a simple closing question that people could argue about.
+
+**What this means for every script:**
+1. **Pick stories with US stakes or a Russia-vs-the-West angle**, such as US bases, the US Navy, NATO, oil prices, Iran or China vs America.
+   When a story is about Asia or the Middle East, show why it matters to America.
+2. **Use Cold War and WWII history** for the year-stamp flashbacks (1945, 1962, the Berlin Wall, the Soviet Union). This audience lived through them or grew up on them.
+3. **Use American units and reference points:** miles, and comparisons like "about the distance from New York to Washington" or "about as wide as Long Island Sound".
+4. **Keep the hook plain**, a paradox understood from two place names ("DEFEND FINLAND / FROM SWEDEN?"). Avoid slang, memes and Gen-Z phrasing.
+5. **End with a closing question an older man has an opinion on** ("close enough, or too far?", "should the US…?") and ask for comments in plain words. Comments drove the Finland Short.
+6. **Ask for the subscribe in YouTube words, not TikTok words.** The outro ends with "Tell me in the comments, and subscribe for a new map every day." ("follow" is TikTok language).
+7. Keep the captions large and high-contrast for older eyes, and don't rush the voice. If the full video runs under 100 s, try `--speed 1.10`.
+
 ## What makes it work (apply every day)
 1. **One story, one map.** A current news event (last ~1–7 days) that has a GEOGRAPHIC PUZZLE: a chokepoint, strait, gap, enclave, island,
    border river, buffer zone, distance, pipeline, base, "why can't X just…". Russia/NATO, Iran/Gulf, Israel, China/Taiwan/Japan, Arctic do best.
@@ -25,7 +44,7 @@ Free tools only (Kokoro TTS, numpy/Pillow, ffmpeg). Channel: Don Brer Politics, 
    - "But here's the strangest part…" twist.
    - Back to today: what each side says, attributed, with the latest development.
    - Close with the binary question that echoes the title ("So, is this gulf Russia's lifeline, or its trap?"), then
-     "Tell me in the comments, and follow for more maps like this."
+     "Tell me in the comments, and subscribe for a new map every day."
 4. **Description:** 2–3 factual sentences with the key numbers, blank line, the binary question + "Tell me in the comments 👇",
    blank line, 6–9 hashtags ending with #Geopolitics #Maps #Shorts.
 5. **Post once a day, 12:30 AM Pacific** (user schedule since 2026-12-05), category 22 (People & Blogs), on time, never re-uploaded.
