@@ -1,0 +1,237 @@
+{
+ "date": "2026-12-13",
+ "slug": "2026-12-13-geo",
+ "format": "explainer",
+ "brand": [
+  "DONBRER",
+  "GEOPOLITICS"
+ ],
+ "handle": "@DonBrerStudios",
+ "tagline": "ONE MAP. ONE STORY. EVERY DAY.",
+ "arcs": false,
+ "hook": [
+  "SHIPS SINKING",
+  "OFF NATO'S COAST"
+ ],
+ "title": "Why NATO Watches Ships Sink Off Its Own Coast 🇷🇴🇷🇺",
+ "question": "Should NATO start shooting beyond the 14-mile line, or would that drag America into the war?",
+ "intro": "At least *40 sailors* have been killed in the *Black Sea* this year, some just off a *NATO* coast. And NATO's jets are holding their fire.",
+ "stories": [
+  {
+   "country": "ROMANIA · RUSSIA",
+   "place": "SEVASTOPOL",
+   "lat": 44.62,
+   "lon": 33.52,
+   "zoom": 3000,
+   "hl": [
+    [
+     "ROU",
+     "blue"
+    ],
+    [
+     "BGR",
+     "blue"
+    ],
+    [
+     "TUR",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "measure": [
+    {
+     "a": [
+      44.62,
+      33.52
+     ],
+     "b": [
+      45.155,
+      29.653
+     ],
+     "label": "≈190 MILES"
+    }
+   ],
+   "text": "Look at the map. This is *Romania*, a NATO member, and this is *Crimea*, home of Russia's *Black Sea Fleet*. Sevastopol to the mouth of the *Danube*: about *190 miles*, roughly Boston to New York."
+  },
+  {
+   "country": "ROMANIA",
+   "place": "SULINA",
+   "lat": 45.155,
+   "lon": 29.653,
+   "zoom": 70000,
+   "hl": [
+    [
+     "ROU",
+     "blue"
+    ],
+    [
+     "UKR",
+     "blue"
+    ]
+   ],
+   "measure": [
+    {
+     "a": [
+      45.155,
+      29.7
+     ],
+     "b": [
+      45.155,
+      29.99
+     ],
+     "label": "12 NAUTICAL MI ≈ 14 MILES"
+    }
+   ],
+   "card": "NATO has avoided shooting down drones outside allied territorial waters",
+   "sources": "NYT · Adevărul",
+   "text": "A country's waters end *12 nautical miles* out, about *14 miles*. Inside that line, NATO jets have shot drones down. Beyond it, NATO has avoided firing."
+  },
+  {
+   "country": "ROMANIA",
+   "place": "WINE TRADER",
+   "lat": 45.0,
+   "lon": 29.87,
+   "zoom": 55000,
+   "hl": [
+    [
+     "ROU",
+     "blue"
+    ]
+   ],
+   "pins": [
+    [
+     45.155,
+     29.653,
+     "SULINA"
+    ]
+   ],
+   "card": "Wine Trader hit about 15 miles off Sulina, Oct. 15: seven sailors missing",
+   "sources": "AP · Reuters",
+   "text": "And that edge is where ships get hit. In *October*, drones set the tanker *Wine Trader* ablaze about *15 miles* off Sulina. *Seven sailors* went missing."
+  },
+  {
+   "country": "ROMANIA",
+   "place": "CONSTANȚA",
+   "lat": 44.173,
+   "lon": 28.638,
+   "zoom": 45000,
+   "hl": [
+    [
+     "ROU",
+     "blue"
+    ],
+    [
+     "BGR",
+     "blue"
+    ]
+   ],
+   "pins": [
+    [
+     44.173,
+     28.916,
+     "KHORYV SANK"
+    ]
+   ],
+   "card": "Khoryv sank just outside Romania's waters; Bucharest blamed Russia. NATO: 40 civilians killed, 440+ ships attacked in 2026",
+   "sources": "Al Jazeera · Newsweek · NYT",
+   "text": "A week later, a freighter sank just outside Romania's waters, and Bucharest blamed *Russia*. NATO counts over *440 attacks* on ships this year. Russia and Ukraine *both* admit hitting ships."
+  },
+  {
+   "country": "USSR · USA",
+   "place": "CRIMEA",
+   "lat": 44.5,
+   "lon": 33.7,
+   "zoom": 6500,
+   "year": "1988",
+   "hl": [
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "card": "Soviet warships rammed USS Yorktown and USS Caron off Crimea, Feb. 12, 1988",
+   "sources": "AP · Business Insider",
+   "text": "This line has been tested before. In *1988*, Soviet warships deliberately *rammed* two American warships off *Crimea*."
+  },
+  {
+   "country": "TURKEY",
+   "place": "BOSPORUS",
+   "lat": 41.12,
+   "lon": 29.07,
+   "zoom": 6000,
+   "year": "1936",
+   "hl": [
+    [
+     "TUR",
+     "blue"
+    ],
+    [
+     "ROU",
+     "blue"
+    ],
+    [
+     "BGR",
+     "blue"
+    ]
+   ],
+   "card": "Montreux Convention: warships of non-Black Sea nations may stay at most 21 days",
+   "sources": "Britannica · NYT",
+   "text": "But here's the strangest part. Under a *1936* treaty, American warships can stay in the Black Sea for only *21 days* at a time, which makes escorts hard."
+  },
+  {
+   "country": "RUSSIA · NATO",
+   "place": "VIENNA",
+   "lat": 48.21,
+   "lon": 16.37,
+   "zoom": 2400,
+   "hl": [
+    [
+     "AUT",
+     "blue"
+    ],
+    [
+     "ROU",
+     "blue"
+    ],
+    [
+     "POL",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "card": "Russian envoy: US and NATO should withdraw forces from Central and Eastern Europe. Romania: 'unacceptable'",
+   "sources": "Al Jazeera · Spotmedia",
+   "text": "And last Sunday, a Russian envoy said the *US and NATO* should pull their forces out of *Eastern Europe*. Romania said *unacceptable*. NATO's chief says it *will not happen*. Russia denies responsibility for the drones."
+  },
+  {
+   "country": "ROMANIA · USA",
+   "place": "MIHAIL KOGĂLNICEANU AIR BASE",
+   "lat": 44.362,
+   "lon": 28.488,
+   "zoom": 40000,
+   "hl": [
+    [
+     "ROU",
+     "blue"
+    ]
+   ],
+   "pins": [
+    [
+     44.173,
+     28.638,
+     "CONSTANȚA"
+    ]
+   ],
+   "card": "Romanian Rear Adm. Nicu Chirea: 'The Black Sea is a dangerous zone for NATO right now'",
+   "sources": "NYT · ABC News",
+   "text": "About a *thousand American troops* are still in Romania, at bases like this one, *15 miles* from the coast. A strike inside the line could test *Article 5*."
+  }
+ ],
+ "outro": "So, should NATO start shooting beyond the 14-mile line, or would that *drag America* into the war? Tell me in the comments, and subscribe for a new map every day."
+}
