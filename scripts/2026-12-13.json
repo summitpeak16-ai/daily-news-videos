@@ -1,0 +1,416 @@
+{
+  "date": "2026-12-13",
+  "slug": "2026-12-13-defense-bill-streak-in-doubt",
+  "tag": "NATIONAL SECURITY",
+  "title": "The Defense Bill's 65-Year Streak in Doubt",
+  "subtitle": "A failed House vote, a surveillance fight and the Iran war leave the NDAA stuck with days to go",
+  "title_caption": "Daily Political Briefing  |  December 13, 2026",
+  "title_narration": "Welcome to today's political briefing. For sixty five years in a row, Congress has passed its annual defense bill. This year, that streak is in doubt. A key House vote failed on Thursday, and lawmakers have only days left before a new Congress takes over. Here is what is in the bill, what is holding it up, and what could happen next.",
+  "title_shots": [
+    {
+      "type": "capitol",
+      "mood": "dusk",
+      "at": 0
+    },
+    {
+      "type": "streak",
+      "at": 1,
+      "count_at": 1.05,
+      "doubt_at": 2.0
+    },
+    {
+      "type": "vote_threshold",
+      "at": 3,
+      "label": "HOUSE RULE VOTE",
+      "seats": 435,
+      "yes": 197,
+      "no": 224,
+      "count_at": 3.05,
+      "stamp": "FAILED",
+      "stamp_at": 3.5,
+      "x": 960
+    },
+    {
+      "type": "crossroads",
+      "at": 4,
+      "roll_at": 4.0,
+      "ask_at": 4.6
+    }
+  ],
+  "thumb_line1": "DEFENSE BILL",
+  "thumb_line2": "65-YEAR STREAK?",
+  "thumb": {
+    "unit": 0,
+    "t": 9.0
+  },
+  "slides": [
+    {
+      "title": "What the Defense Bill Does",
+      "bullets": [
+        "The National Defense Authorization Act sets Pentagon policy",
+        "This year's version authorizes about $1.15 trillion in military spending",
+        "It has been enacted every year for 65 consecutive years",
+        "The House and Senate released competing versions earlier this week"
+      ],
+      "caption": "Sources: Reuters, Washington Post, Stars and Stripes, The Hill, Axios",
+      "narration": "The bill is called the National Defense Authorization Act. It sets policy for the Pentagon, and this year's version authorizes about one point one five trillion dollars in military spending. It has become law every year for more than six decades. But earlier this week, the House and the Senate released their own, competing versions of the bill. That threw the final talks into disarray.",
+      "shots": [
+        {
+          "type": "defense_binder",
+          "at": 0,
+          "tabs_at": 0.3,
+          "tabs": [
+            "PENTAGON POLICY",
+            "MILITARY SPENDING"
+          ],
+          "tag_at": 1.4,
+          "tag": "$1.15 TRILLION"
+        },
+        {
+          "type": "streak",
+          "at": 2,
+          "count_at": 2.05
+        },
+        {
+          "type": "defense_binder",
+          "at": 3,
+          "split_at": 3.15,
+          "tag_at": 99
+        }
+      ],
+      "facts": [
+        {
+          "text": "About $1.15 trillion for the military",
+          "sub": "This year's defense authorization bill",
+          "at": 1,
+          "delay": 1.2
+        },
+        {
+          "text": "Law 65 years in a row",
+          "sub": "Every year for more than six decades",
+          "at": 2,
+          "delay": 1.0,
+          "color": "2f6f73"
+        }
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "A Failed Vote",
+      "bullets": [
+        "Thursday, Dec. 10: a House procedural rule for the NDAA and a FISA Section 702 renewal failed 197-224",
+        "Fourteen Republicans joined Democrats to defeat it",
+        "Conservative holdouts demanded chances to amend the bills",
+        "Speaker Johnson offered concessions; the House plans to try again next week"
+      ],
+      "caption": "Sources: Reuters, Stars and Stripes, The Hill, Axios",
+      "narration": "On Thursday, the House tried to bring the defense bill to the floor, tied together with a separate bill renewing a government surveillance program. That procedural vote failed, two hundred twenty four to one hundred ninety seven. Fourteen Republicans joined Democrats to block it. Conservative holdouts wanted more chances to amend the bills before they reached the floor. Speaker Mike Johnson then offered them concessions, and the House plans to try again next week.",
+      "shots": [
+        {
+          "type": "defense_binder",
+          "at": 0,
+          "x": 1260,
+          "pair": "SURVEILLANCE",
+          "pair_at": 0.6,
+          "pair_tag": "ONE HOUSE VOTE",
+          "tag_at": 99
+        },
+        {
+          "type": "vote_threshold",
+          "at": 1,
+          "label": "HOUSE RULE VOTE",
+          "seats": 435,
+          "yes": 197,
+          "no": 224,
+          "count_at": 1.1,
+          "stamp": "FAILED",
+          "stamp_at": 1.7,
+          "x": 1250
+        },
+        {
+          "type": "vote_threshold",
+          "at": 2,
+          "label": "14 REPUBLICANS VOTED NO",
+          "seats": 435,
+          "yes": 197,
+          "no": 224,
+          "count_at": 0,
+          "stamp": "FAILED",
+          "stamp_at": 0,
+          "x": 1250
+        },
+        {
+          "type": "senate_hold",
+          "at": 3,
+          "hold_at": 3.15,
+          "sign": "LET US AMEND",
+          "topic_at": 99,
+          "lift_at": 99,
+          "clock_label": ""
+        },
+        {
+          "type": "capitol",
+          "mood": "day",
+          "at": 4,
+          "calendar": [
+            "TRY AGAIN",
+            "NEXT WEEK"
+          ],
+          "calendar_at": 4.4
+        }
+      ],
+      "facts": [
+        {
+          "text": "House rule vote failed, 197 to 224",
+          "sub": "Thursday, Dec. 10",
+          "at": 1,
+          "delay": 1.0
+        },
+        {
+          "text": "14 Republicans joined Democrats",
+          "at": 2,
+          "delay": 0.6,
+          "color": "2f6f73"
+        }
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "The Surveillance Fight",
+      "bullets": [
+        "FISA Section 702 allows warrantless collection of foreigners' communications abroad, including with Americans",
+        "The Trump administration has urged Congress to renew it",
+        "Critics in both parties want more protections; some Republicans want a warrant requirement",
+        "A secret court ruled collection can continue until March without congressional action"
+      ],
+      "caption": "Sources: Washington Post, Reuters, The Hill, Fox News",
+      "narration": "The surveillance program is known as Section seven oh two. It lets intelligence agencies collect the communications of foreigners abroad without a warrant, even when an American is on the other end. The Trump administration has urged Congress to renew it. But critics in both parties want stronger protections, and some Republicans are demanding a warrant requirement before agents search for Americans' information. A secret court has ruled that collection can continue until March, even without action from Congress.",
+      "shots": [
+        {
+          "type": "listening_post",
+          "at": 0,
+          "american_at": 1.5
+        },
+        {
+          "type": "statements",
+          "at": 2,
+          "left_head": "ADMINISTRATION",
+          "left": "RENEW IT",
+          "left_at": 2.1,
+          "right_head": "CRITICS",
+          "right": "ADD A WARRANT",
+          "right_at": 3.1,
+          "drop": 150
+        },
+        {
+          "type": "courthouse",
+          "at": 4,
+          "days": 0,
+          "calendar": [
+            "COLLECTION UNTIL",
+            "MARCH"
+          ],
+          "calendar_at": 4.4
+        }
+      ],
+      "facts": [
+        {
+          "text": "Section 702: foreign intelligence",
+          "sub": "Collected without a warrant",
+          "at": 0,
+          "delay": 1.5
+        },
+        {
+          "text": "Court: collection can go on until March",
+          "at": 4,
+          "delay": 1.0,
+          "color": "2f6f73"
+        }
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "The Iran War Dispute",
+      "bullets": [
+        "Democrats want limits on offensive operations in Iran in exchange for extra money to replenish weapons",
+        "Republicans released near-final NDAA text without those limits, and talks stalled",
+        "Sen. Tim Kaine (D-Va.), a lead negotiator, says he is making progress on a bipartisan deal",
+        "Some Democrats oppose any war funding without restrictions"
+      ],
+      "caption": "Sources: Washington Post, MS NOW, Axios, The Hill",
+      "narration": "There is also a fight over the war with Iran. Democrats have pushed to add limits on offensive military operations in Iran, in exchange for extra money to replenish weapons the Pentagon has used. Republicans released near final text of the defense bill without those limits, and the talks stalled. Democratic Senator Tim Kaine of Virginia, a leading negotiator, says he is still making progress on a bipartisan deal.",
+      "shots": [
+        {
+          "type": "world_map",
+          "at": 0,
+          "view": [
+            40,
+            32,
+            14
+          ],
+          "view_to": [
+            52,
+            32,
+            17
+          ],
+          "highlight": [
+            {
+              "iso": [
+                "IRN"
+              ],
+              "color": "brick",
+              "at": 0.3
+            }
+          ],
+          "pins": [
+            {
+              "text": "IRAN",
+              "lonlat": [
+                53.5,
+                32.5
+              ],
+              "at": 0.5
+            }
+          ]
+        },
+        {
+          "type": "funding_pipe",
+          "at": 1,
+          "valve_at": 1.35,
+          "crates_at": 1.7,
+          "crates": "REPLENISH WEAPONS"
+        },
+        {
+          "type": "defense_binder",
+          "at": 2,
+          "note_at": 2.3,
+          "note": "NO IRAN LIMITS",
+          "tag_at": 99
+        },
+        {
+          "type": "capitol",
+          "mood": "dusk",
+          "at": 3,
+          "calendar": [
+            "IRAN TALKS",
+            "GO ON"
+          ],
+          "calendar_at": 3.4
+        }
+      ],
+      "facts": [
+        {
+          "text": "Democrats seek limits on Iran war",
+          "sub": "In exchange for money to replenish weapons",
+          "at": 1,
+          "delay": 0.5
+        },
+        {
+          "text": "Sen. Tim Kaine: making progress",
+          "sub": "Democrat of Virginia, leading the talks",
+          "at": 3,
+          "delay": 0.8,
+          "color": "2f6f73"
+        }
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "Running Out of Time",
+      "bullets": [
+        "Republicans control Congress until Jan. 3, when Democrats take majorities in both chambers",
+        "Thune said he was disappointed Congress had not done more",
+        "GOP leaders hope to pass the NDAA next week",
+        "Otherwise the NDAA and FISA renewal could slip to the new Congress"
+      ],
+      "caption": "Sources: Washington Post, Reuters, The Hill, Axios, AP",
+      "narration": "Time is the biggest problem. Republicans control Congress only until January third, when Democrats take majorities in both chambers. Senate Majority Leader John Thune said he was disappointed that Congress had not done more. Republican leaders still hope to pass the bill next week. If they cannot, the defense bill and the surveillance renewal could slip into the new Congress.",
+      "shots": [
+        {
+          "type": "capitol",
+          "mood": "dusk",
+          "at": 0,
+          "calendar": [
+            "NEW MAJORITY",
+            "JAN 3"
+          ],
+          "calendar_at": 1.3
+        },
+        {
+          "type": "package_split",
+          "at": 2,
+          "tied": false,
+          "split_at": 2.2,
+          "keep": "",
+          "door": "",
+          "later": "NOT DONE YET",
+          "blocks": [
+            "SURVEILLANCE",
+            "DEFENSE BILL"
+          ]
+        },
+        {
+          "type": "crossroads",
+          "at": 3,
+          "roll_at": 3.0,
+          "ask_at": 3.7,
+          "left": "NEXT WEEK",
+          "right": "NEW CONGRESS",
+          "right_cal": [
+            "DEMOCRATS LEAD",
+            "JAN 3"
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "text": "Democrats take majorities January 3",
+          "at": 1,
+          "delay": 0.8
+        },
+        {
+          "text": "House plans another try next week",
+          "at": 3,
+          "delay": 0.6,
+          "color": "2f6f73"
+        }
+      ],
+      "facts_pos": "tl"
+    }
+  ],
+  "debate": {
+    "title": "Supporters vs Critics",
+    "left_head": "PASS IT NOW",
+    "left": [
+      "Keep the 65-year streak",
+      "Act before the majority flips",
+      "Renew surveillance in time"
+    ],
+    "right_head": "CRITICS SAY",
+    "right": [
+      "Limit the Iran war first",
+      "Require warrants on searches",
+      "Write it in January"
+    ],
+    "caption": "Sources: Washington Post, The Hill, Axios, Reuters, MS NOW",
+    "narration": "Supporters of passing the bill now, including Republican leaders and the White House, say the sixty five year streak should not end, and that the surveillance program should be renewed before it lapses. Critics come from two directions. Democrats say any defense bill must restrict the Iran war, and some are willing to wait until January, when they will hold majorities. And some conservative Republicans say surveillance searches of Americans should require a warrant.",
+    "left_at": 0,
+    "right_at": 1
+  },
+  "closing": {
+    "question": "Should Congress pass the defense bill now, or wait for the new Congress in January?",
+    "caption": "Next: the House's second attempt and the Senate's final week",
+    "narration": "Next, watch for the House's second attempt next week, and whether the Senate takes up the bill before the holidays. So what do you think? Should Congress pass the defense bill now, or wait for the new Congress in January? Let us know in the comments, and subscribe for a balanced political briefing every day.",
+    "question_at": 1
+  },
+  "sources": [
+    "The Washington Post (via The Spokesman-Review) - Congress faces a national security logjam with days left this year (Dec. 12, 2026) https://www.spokesman.com/stories/2026/dec/12/congress-faces-a-national-security-logjam-with-day/",
+    "Reuters (via Quartz) - U.S. House blocks procedural rule for defense bill and surveillance renewal (Dec. 10, 2026) https://qz.com/house-blocks-rule-defense-policy-bill-fisa-renewal-121026",
+    "Stars and Stripes - House Republicans tank a procedural vote, putting defense policy bill in jeopardy (Dec. 10, 2026) https://www.stripes.com/theaters/us/2026-12-10/house-defense-policy-bill-in-jeopardy-23723760.html",
+    "Axios - GOP revolt stymies Mike Johnson's final legislative push (Dec. 10, 2026) https://www.axios.com/2026/12/10/mike-johnson-house-republicans-revolt-college-sports-fisa",
+    "The Hill - Turbulent day in Congress leaves chunks of Trump agenda in limbo (Dec. 11, 2026) https://thehill.com/homenews/administration/6273549-gop-trump-agenda-limbo-ndaa-farm-bill/",
+    "The Hill - Jeffries says defense bill is dead this year without tough Iran limits (Dec. 11, 2026) https://thehill.com/homenews/house/6275285-gop-scrambles-pass-ndaa-spying-bill/",
+    "MS NOW - Democrats thought they had leverage to stop the Iran war. Then the megabill fell apart. (Dec. 11, 2026) https://www.ms.now/news/democrats-leverage-stop-iran-war-then-megabill-fell-apart",
+    "ABC News - 'No shutdown': Trump signs funding bill to keep government open (Dec. 12, 2026) https://abcnews.com/Politics/senate-tees-friday-test-vote-funding-bill-avoid/story?id=138836823"
+  ]
+}

@@ -2379,7 +2379,290 @@ def senate_hold_shot(ctx, S):
     layer(ctx, S, 1.0, m, push=0.05, focus=(900, 600))
 
 
+# =============================== DEFENSE BILL LOGJAM (Dec 13, 2026) ===============================
+def _at(S, key, default=None):
+    """beat time for an optional trigger; missing or >= 90 means never (beat_time clamps big beats to the unit's end)"""
+    v = S.p.get(key, default)
+    return 1e9 if v is None or v >= 90 else S.bt(v)
+
+def streak_shot(ctx, S):
+    """A long winning streak on a paper board: p['n'] (default 65) small tiles pop in one by one with green checks from
+    p['count_at'] while a big counter ticks up to n and a caption p['label'] (default "YEARS IN A ROW") appears. At p['doubt_at']
+    a larger final tile p['last'] (default "THIS YEAR") drops in with a pulsing "?"; at p['crack_at'] a red crack splits it.
+    p['heading'] (default "DEFENSE BILL BECOMES LAW") sits on the board header."""
+    frect(ctx, -300, -300, W + 600, H + 600, P["paper"])
+    layer(ctx, S, 0.3, lambda: [line(ctx, -300, y, W + 300, y, P["cream"], 18) for y in range(0, H, 60)])
+    n = S.p.get("n", 65); ca = S.bt(S.p.get("count_at", 0.1)); da = _at(S, "doubt_at"); kr = _at(S, "crack_at")
+    bx, by, bw, bh = 640, 150, 1200, 800
+    def m():
+        frect(ctx, bx + 12, by + 14, bw, bh, P["shadow"], 0.2, r=10)
+        frect(ctx, bx, by, bw, bh, P["white"], r=10)
+        frect(ctx, bx, by, bw, 96, P["navy2"], r=10); frect(ctx, bx, by + 76, bw, 20, P["navy2"])
+        text(ctx, S.p.get("heading", "DEFENSE BILL BECOMES LAW"), bx + bw / 2, by + 64, 44, P["white"], align="center", family="Gelasio")
+        cols_ = 13; tw, th, gap = 64, 54, 14
+        gx = bx + 60; gy = by + 140
+        dur = 3.2
+        shown = 0
+        for i in range(n):
+            k = back(prog(S.lt, ca + dur * i / n, 0.35))
+            if k <= 0: continue
+            shown = i + 1
+            r_, c_ = divmod(i, cols_)
+            x = gx + c_ * (tw + gap) + tw / 2; y = gy + r_ * (th + gap) + th / 2
+            ctx.save(); ctx.translate(x, y); ctx.scale(k, k)
+            frect(ctx, -tw / 2, -th / 2, tw, th, P["teal"] if i % 2 else P["teal2"], r=6)
+            check_mark(ctx, 0, 2, 0.32, c=P["white"])
+            ctx.restore()
+        # counter
+        u = eo(prog(S.lt, ca, dur))
+        cx = bx + 60 + (cols_ * (tw + gap)) / 2
+        frect(ctx, cx - 250, by + bh - 190, 500, 130, P["cream"], r=12)
+        text(ctx, str(int(round(n * u))), cx - 120, by + bh - 92, 96, P["teal"], align="center", family="Gelasio")
+        kl = ss(prog(S.lt, ca + 0.5, 0.6))
+        text(ctx, S.p.get("label", "YEARS IN A ROW"), cx + 60, by + bh - 110, 30, P["ink"], align="center", a=kl)
+        text(ctx, "AND COUNTING?" if S.lt >= da else "", cx + 60, by + bh - 74, 26, P["brick"], align="center", a=kl)
+        # final tile
+        kd = back(prog(S.lt, da, 0.5))
+        if kd > 0:
+            fx, fy = bx + bw - 140, by + bh - 150
+            ctx.save(); ctx.translate(fx, fy - 40 * (1 - kd)); ctx.scale(kd, kd)
+            frect(ctx, -95 + 6, -110 + 8, 190, 220, P["shadow"], 0.2, r=10)
+            frect(ctx, -95, -110, 190, 220, P["ochre"], r=10)
+            text(ctx, S.p.get("last", "THIS YEAR"), 0, -70, 28, P["ink"], align="center")
+            pul = 1 + 0.08 * math.sin(S.t * 6)
+            ctx.save(); ctx.scale(pul, pul); text(ctx, "?", 0, 70, 130, P["brick2"], align="center", family="Gelasio"); ctx.restore()
+            kc = ss(prog(S.lt, kr, 0.5))
+            if kc > 0:
+                pts = [(-10, -110), (12, -60), (-14, -20), (16, 30), (-6, 70), (8, 110)]
+                m_ = max(2, int(len(pts) * kc))
+                ctx.move_to(*pts[0])
+                for p_ in pts[1:m_]: ctx.line_to(*p_)
+                ctx.set_line_width(9); col(ctx, P["brick2"]); ctx.stroke()
+            ctx.restore()
+    layer(ctx, S, 1.0, m, push=0.05, focus=(1240, 560))
+
+
+def _binder(ctx, x, y, w, h, c, title, sub=""):
+    frect(ctx, x - w / 2 + 10, y - h / 2 + 12, w, h, P["shadow"], 0.22, r=12)
+    frect(ctx, x - w / 2, y - h / 2, w, h, c, r=12)
+    frect(ctx, x - w / 2, y - h / 2, 46, h, shade(c, 0.8), r=12)
+    for k in (-0.3, 0.3): circle(ctx, x - w / 2 + 23, y + k * h, 9, P["grey"])
+    frect(ctx, x - w / 2 + 80, y - h / 2 + 70, w - 130, 120 if sub else 90, P["white"], r=8)
+    fs = 46
+    while text_w(ctx, title, fs, family="Gelasio") > w - 180 and fs > 20: fs -= 2
+    text(ctx, title, x + 23, y - h / 2 + 132, fs, P["ink"], align="center", family="Gelasio")
+    if sub: text(ctx, sub, x + 23, y - h / 2 + 172, 26, P["grey2"], align="center")
+
+
+def defense_binder_shot(ctx, S):
+    """The annual defense bill as a thick navy binder on a desk, labelled p['title'] (default "DEFENSE BILL").
+    At p['tag_at'] a gold price tag p['tag'] (e.g. "$1.15 TRILLION") swings down beside it; from p['tabs_at'] coloured tabs
+    p['tabs'] (e.g. ["TROOP PAY","WEAPONS","BASES"]) slide out of the side one by one. At p['split_at'] the binder splits into
+    two copies that slide apart, labelled p['left'] / p['right'] (default "HOUSE VERSION" / "SENATE VERSION"), with red
+    jagged lines flashing between them. At p['note_at'] a sticky note p['note'] (e.g. "NO IRAN LIMITS") slaps onto the
+    binder. p['pair'] (e.g. "SURVEILLANCE") adds a second teal binder behind it on the left; at p['pair_at'] a red ribbon
+    ties the two together and a tag p['pair_tag'] (default "TIED TOGETHER") pops. p['x'] centre (default 1180)."""
+    frect(ctx, -300, -300, W + 600, H + 600, P["cream"])
+    layer(ctx, S, 0.3, lambda: [frect(ctx, x, -300, 90, H + 600, P["paper"], 0.6) for x in range(-300, W + 300, 180)])
+    cx = S.p.get("x", 1180)
+    ta = _at(S, "tag_at"); tb = _at(S, "tabs_at"); sa = _at(S, "split_at")
+    na = _at(S, "note_at")
+    def m():
+        frect(ctx, -300, 880, W + 600, 400, P["wood"]); frect(ctx, -300, 880, W + 600, 18, P["wood2"])
+        u = ss(prog(S.lt, sa, 1.2))
+        w, h = 520, 640; y = 880 - h / 2 - 10
+        tabs = S.p.get("tabs", [])
+        tcols = [P["teal"], P["ochre"], P["brick"], P["sage2"], P["navy"]]
+        if u <= 0:
+            for j, lab in enumerate(tabs):
+                k = eo(prog(S.lt, tb + j * 0.35, 0.5))
+                if k <= 0: continue
+                tw_ = text_w(ctx, lab, 28) + 50
+                ty = y - h / 2 + 260 + j * 92
+                frect(ctx, cx + w / 2 - 40, ty, 40 + (tw_ + 10) * k, 66, tcols[j % 5], r=8)
+                if k > 0.6: text(ctx, lab, cx + w / 2 + 12, ty + 44, 28, P["white"])
+            if S.p.get("pair"):
+                ctx.save(); ctx.translate(cx - 500, y + 40); ctx.rotate(-0.04)
+                _binder(ctx, 0, 0, 440, 560, P["teal"], S.p["pair"]); ctx.restore()
+            _binder(ctx, cx, y, w, h, P["navy2"], S.p.get("title", "DEFENSE BILL"), S.p.get("sub", ""))
+            pa = _at(S, "pair_at"); kp = ss(prog(S.lt, pa, 0.8))
+            if S.p.get("pair") and kp > 0:
+                yy = y + 60
+                line(ctx, cx - 740, yy, lerp(cx - 740, cx + w / 2 + 10, kp), yy, P["brick"], 26, cap=cairo.LINE_CAP_BUTT)
+                kt = back(prog(S.lt, pa + 0.7, 0.5))
+                if kt > 0:
+                    lab = S.p.get("pair_tag", "TIED TOGETHER"); tw_ = text_w(ctx, lab, 36) + 50
+                    ctx.save(); ctx.translate(cx - 250, yy + 120); ctx.rotate(0.05); ctx.scale(kt, kt)
+                    frect(ctx, -tw_ / 2 + 6, -36, tw_, 76, P["shadow"], 0.2, r=8)
+                    frect(ctx, -tw_ / 2, -42, tw_, 76, P["white"], r=8); circle(ctx, -tw_ / 2 + 18, -4, 7, P["grey"])
+                    text(ctx, lab, 10, 10, 36, P["ink"], align="center"); ctx.restore()
+        else:
+            d = 330 * u
+            for sgn, lab, c in ((-1, S.p.get("left", "HOUSE VERSION"), P["navy2"]), (1, S.p.get("right", "SENATE VERSION"), P["teal"])):
+                xx = cx + sgn * d; rot = sgn * 0.05 * u
+                ctx.save(); ctx.translate(xx, y); ctx.rotate(rot); ctx.scale(lerp(1, 0.78, u), lerp(1, 0.78, u))
+                _binder(ctx, 0, 0, w, h, c, S.p.get("title", "DEFENSE BILL"), lab)
+                ctx.restore()
+            if u > 0.6:
+                fl = 0.5 + 0.5 * math.sin(S.t * 14)
+                for j in range(3):
+                    yy = y - 120 + j * 120
+                    pts = [(cx - 50, yy), (cx - 15, yy - 30), (cx + 10, yy + 20), (cx + 50, yy - 10)]
+                    ctx.move_to(*pts[0]); [ctx.line_to(*p_) for p_ in pts[1:]]
+                    ctx.set_line_width(8); col(ctx, P["brick"], 0.5 + 0.5 * fl); ctx.stroke()
+        k = back(prog(S.lt, ta, 0.6))
+        if k > 0:
+            lab = S.p.get("tag", "$1.15 TRILLION"); tw_ = text_w(ctx, lab, 40) + 60
+            tx = cx - w / 2 - 60 - tw_ / 2 if u <= 0 else cx
+            ty = 240 if u <= 0 else 170
+            sw = 0.12 * math.sin(S.t * 2.2) * (1 - 0.5 * k)
+            ctx.save(); ctx.translate(tx, ty - 120); ctx.rotate(sw)
+            line(ctx, 0, 0, 0, 120 * k, P["ink"], 4)
+            ctx.translate(0, 120 * k)
+            frect(ctx, -tw_ / 2 + 6, 8, tw_, 86, P["shadow"], 0.2, r=10)
+            frect(ctx, -tw_ / 2, 0, tw_, 86, P["gold"], r=10); circle(ctx, 0, 18, 8, P["white"])
+            text(ctx, lab, 0, 68, 40, P["ink"], align="center")
+            ctx.restore()
+        kn = back(prog(S.lt, na, 0.45))
+        if kn > 0:
+            lab = S.p.get("note", "NOTE"); ls = wrap(ctx, lab, 34, 230)
+            ctx.save(); ctx.translate(cx + 40, y + 120); ctx.rotate(-0.08); ctx.scale(1 + 0.6 * (1 - kn), 1 + 0.6 * (1 - kn))
+            frect(ctx, -140 + 6, -90 + 8, 280, 200, P["shadow"], 0.2 * kn)
+            frect(ctx, -140, -90, 280, 200, P["rose"], min(1, kn * 1.3))
+            for j, ln in enumerate(ls): text(ctx, ln, 0, -20 + j * 44, 34, P["ink"], align="center", a=min(1, kn * 1.3))
+            ctx.restore()
+    layer(ctx, S, 1.0, m, push=0.05, focus=(cx, 560))
+
+
+def listening_post_shot(ctx, S):
+    """How foreign-intelligence collection works, drawn generically. Left: an island town across the sea labelled p['abroad']
+    (default "ABROAD") where a figure talks on a phone; right: a house labelled p['home'] (default "UNITED STATES") with a
+    second caller. Signal waves travel across the water both ways; a big dish antenna in the middle sways and catches them,
+    and message envelopes drop into a filing box p['box'] (default "COLLECTED"). At p['american_at'] the right-hand caller
+    is highlighted with a tag p['tag'] (default "AN AMERICAN"); at p['warrant_at'] a stamp-like tag p['warrant'] (default
+    "WARRANT?") pops above the box."""
+    sky(ctx, P["dusk2"], P["sky2"])
+    aa = _at(S, "american_at"); wa = _at(S, "warrant_at")
+    layer(ctx, S, 0.15, lambda: drift_clouds(ctx, S, 140, 4, seed=21))
+    def m():
+        frect(ctx, -300, 760, W + 600, 600, P["water"]); waves(ctx, 790, S.t, amp=8)
+        # left island
+        poly(ctx, [(-300, 760), (520, 760), (460, 700), (-300, 690)], P["hill2"])
+        for j, x in enumerate((90, 230, 360)): house(ctx, x, 700, 0.6 + 0.08 * (j % 2), roof=P["ochre2"])
+        person(ctx, 450, 760, 0.75, suit=P["teal"], t=S.t, seed=31, ra=(2.4, 1.9), la=(0.1, 0.2), facing=1)
+        # right shore
+        poly(ctx, [(1420, 690), (W + 300, 680), (W + 300, 760), (1380, 760)], P["sage"])
+        house(ctx, 1640, 690, 0.8, roof=P["brick2"])
+        hl = ss(prog(S.lt, aa, 0.5))
+        if hl > 0: circle(ctx, 1490, 650, 110, P["gold"], 0.25 * hl + 0.08 * hl * math.sin(S.t * 5))
+        person(ctx, 1490, 760, 0.75, suit=P["navy"], t=S.t, seed=32, ra=(2.4, 1.9), la=(0.1, 0.2), facing=-1)
+        for lab, x in ((S.p.get("abroad", "ABROAD"), 230), (S.p.get("home", "UNITED STATES"), 1640)):
+            w = text_w(ctx, lab, 28) + 36; frect(ctx, x - w / 2, 470, w, 46, P["ink"], 0.8, r=23)
+            text(ctx, lab, x, 503, 28, P["white"], align="center")
+        # signal waves between callers
+        for k in range(6):
+            ph = (S.t * 0.45 + k / 6) % 1.0
+            x = lerp(500, 1440, ph) if k % 2 == 0 else lerp(1440, 500, ph)
+            yy = 560 - math.sin(ph * math.pi) * 170
+            for r_ in (14, 26, 38):
+                ctx.new_sub_path()
+                ctx.arc(x, yy, r_, -0.9, 0.9) if k % 2 == 0 else ctx.arc(x, yy, r_, math.pi - 0.9, math.pi + 0.9)
+                ctx.set_line_width(5); col(ctx, P["white"], 0.85); ctx.stroke()
+        # dish antenna on a rock in the middle
+        poly(ctx, [(840, 780), (1320, 780), (1290, 730), (1040, 720), (880, 715)], P["grey2"])
+        line(ctx, 960, 720, 960, 560, P["grey2"], 16)
+        ang = -0.35 + 0.12 * math.sin(S.t * 0.9)
+        ctx.save(); ctx.translate(960, 560); ctx.rotate(ang)
+        ctx.arc(0, 0, 120, 0, math.pi); ctx.close_path(); col(ctx, P["white"]); ctx.fill()
+        ctx.arc(0, 0, 120, 0, math.pi); ctx.set_line_width(8); col(ctx, P["grey"]); ctx.stroke()
+        line(ctx, 0, 0, 0, -110, P["grey2"], 6); circle(ctx, 0, -116, 12, P["brick"])
+        ctx.restore()
+        # envelopes dropping into a box
+        bxx, byy = 1180, 700
+        for k in range(4):
+            ph = (S.t * 0.5 + k / 4) % 1.0
+            ex = lerp(990, bxx, ph); ey = lerp(560, byy - 70, ph) - math.sin(ph * math.pi) * 60
+            envelope(ctx, ex, ey, 0.55, a=min(1, (1 - ph) * 4))
+        frect(ctx, bxx - 120, byy - 60, 240, 140, P["wood"], r=8); frect(ctx, bxx - 130, byy - 70, 260, 24, P["wood2"], r=6)
+        text(ctx, S.p.get("box", "COLLECTED"), bxx, byy + 30, 30, P["white"], align="center")
+        kt = back(prog(S.lt, aa + 0.3, 0.5))
+        if kt > 0:
+            lab = S.p.get("tag", "AN AMERICAN"); w = text_w(ctx, lab, 30) + 40
+            ctx.save(); ctx.translate(1490, 840); ctx.scale(kt, kt)
+            frect(ctx, -w / 2, -28, w, 56, P["gold"], r=10); text(ctx, lab, 0, 12, 30, P["ink"], align="center"); ctx.restore()
+        kw = back(prog(S.lt, wa, 0.5))
+        if kw > 0:
+            ctx.save(); ctx.translate(bxx, byy - 150); ctx.scale(1 + 0.8 * (1 - kw), 1 + 0.8 * (1 - kw))
+            frect(ctx, -140, -44, 280, 74, P["white"], min(1, kw * 1.4), r=8)
+            stamp_mark(ctx, 0, 0, 1.0, S.p.get("warrant", "WARRANT?"), c=P["brick"], a=min(1, kw * 1.4), rot=-0.05)
+            ctx.restore()
+    layer(ctx, S, 1.0, m, push=0.06, focus=(960, 600))
+
+
+def crossroads_shot(ctx, S):
+    """A choice of paths. A road climbs from the bottom and forks; signposts point left p['left'] (default "PASS IT NOW")
+    and right p['right'] (default "NEW CONGRESS"), each with an optional small calendar p['left_cal'] / p['right_cal']
+    (["HEADER","BIG"]). From p['roll_at'] a wagon carrying a binder p['cargo'] (default "DEFENSE BILL") rolls up the road and
+    stops at the fork; at p['ask_at'] a pulsing "?" bubble pops above it. p['go'] "left"/"right" + p['go_at'] sends the wagon
+    down one branch (omit to leave it waiting)."""
+    sky(ctx, P["sky"], P["sky2"])
+    layer(ctx, S, 0.15, lambda: (sun(ctx, 1560, 200, 70), drift_clouds(ctx, S, 150, 4, seed=12)))
+    layer(ctx, S, 0.35, lambda: hills(ctx, 560, 70, P["hill"], 9, 0.7))
+    ra = S.bt(S.p.get("roll_at", 0.1)); qa = _at(S, "ask_at"); ga = _at(S, "go_at"); go = S.p.get("go")
+    fx, fy = 960, 640
+    def m():
+        ground(ctx, 600, P["sage"])
+        poly(ctx, [(840, H + 20), (1080, H + 20), (990, fy), (930, fy)], P["stone"])
+        poly(ctx, [(930, fy + 6), (990, fy + 6), (520, 600), (420, 600)], P["stone"])
+        poly(ctx, [(930, fy + 6), (990, fy + 6), (1500, 600), (1400, 600)], P["stone"])
+        for k in range(8): frect(ctx, 955, 720 + k * 50, 10, 26, P["white"], 0.7)
+        # signposts
+        for sgn, key in ((-1, "left"), (1, "right")):
+            lab = S.p.get(key, "PASS IT NOW" if key == "left" else "NEW CONGRESS")
+            px = fx + sgn * 260; py = 560
+            line(ctx, px, py + 150, px, py - 40, P["wood2"], 14)
+            sw = 0.03 * math.sin(S.t * 1.5 + sgn)
+            ctx.save(); ctx.translate(px, py - 40); ctx.rotate(sw)
+            w = text_w(ctx, lab, 34) + 70
+            pts = [(0, -40), (sgn * w, -40), (sgn * (w + 40), 0), (sgn * w, 40), (0, 40)]
+            poly(ctx, pts, P["wood"]); text(ctx, lab, sgn * (w / 2 + 10), 12, 34, P["white"], align="center")
+            ctx.restore()
+            cal = S.p.get(key + "_cal")
+            if cal:
+                kc = back(prog(S.lt, ra + 0.6, 0.5))
+                if kc > 0:
+                    ctx.save(); ctx.translate(px + sgn * 300, 300); ctx.scale(kc, kc); calendar(ctx, 0, 0, 0.8, cal[0], cal[1]); ctx.restore()
+        # wagon
+        u = ss(prog(S.lt, ra, 3.0))
+        x, y = fx, lerp(1180, fy + 150, u); s = lerp(1.15, 0.85, u)
+        if go and S.lt >= ga:
+            g = ss(prog(S.lt, ga, 3.0)); tx = 470 if go == "left" else 1450
+            x = lerp(fx, tx, g); y = lerp(fy + 150, 640, g); s = lerp(0.85, 0.55, g)
+        ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
+        frect(ctx, -150, -40, 300, 40, P["wood2"], r=6)
+        _binder(ctx, 0, -160, 220, 240, P["navy2"], "", "")
+        lab = S.p.get("cargo", "DEFENSE BILL"); ls = lab.split(" ") if len(lab) > 8 else [lab]; fs = 40
+        while max(text_w(ctx, l_, fs) for l_ in ls) > 160 and fs > 16: fs -= 2
+        frect(ctx, -75, -250, 190, 40 + 46 * len(ls), P["white"], r=6)
+        for j, l_ in enumerate(ls): text(ctx, l_, 20, -212 + j * 46, fs, P["ink"], align="center")
+        rot = (S.t * 3) if (0 < prog(S.lt, ra, 3.0) < 1 or (go and S.lt >= ga)) else 0
+        for wx in (-100, 100):
+            ctx.save(); ctx.translate(wx, 6); ctx.rotate(rot)
+            circle(ctx, 0, 0, 38, P["ink"]); circle(ctx, 0, 0, 26, P["wood"])
+            line(ctx, -26, 0, 26, 0, P["ink"], 5); line(ctx, 0, -26, 0, 26, P["ink"], 5); ctx.restore()
+        ctx.restore()
+        kq = back(prog(S.lt, qa, 0.5))
+        if kq > 0 and not (go and S.lt >= ga + 0.5):
+            pul = 1 + 0.07 * math.sin(S.t * 6)
+            ctx.save(); ctx.translate(x, y - 330 * s); ctx.scale(kq * pul, kq * pul)
+            circle(ctx, 0, 0, 62, P["white"]); poly(ctx, [(-14, 52), (14, 52), (0, 86)], P["white"])
+            text(ctx, "?", 0, 34, 96, P["brick"], align="center", family="Gelasio"); ctx.restore()
+    layer(ctx, S, 1.0, m, push=0.05, focus=(960, 640))
+
+
 SHOTS = {
+    "streak": streak_shot, "defense_binder": defense_binder_shot, "listening_post": listening_post_shot,
+    "crossroads": crossroads_shot,
     "bridge": bridge_shot, "senate_hold": senate_hold_shot,
     "package_split": package_split_shot,
     "vote_threshold": vote_threshold_shot, "funding_pipe": funding_pipe_shot,
