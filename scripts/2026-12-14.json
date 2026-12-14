@@ -1,0 +1,548 @@
+{
+  "date": "2026-12-14",
+  "slug": "2026-12-14-g20-summit-at-doral",
+  "tag": "POLITICS",
+  "title": "The G20 Summit Comes to Doral",
+  "subtitle": "The first G20 hosted by the United States since 2009 opens at the president's resort near Miami",
+  "title_caption": "Daily Political Briefing  |  December 14, 2026",
+  "title_narration": "Welcome to today's political briefing. Today and tomorrow, leaders of many of the world's largest economies are meeting in Doral, Florida, just outside Miami, at a golf resort owned by President Trump. It is the first Group of Twenty summit hosted by the United States since two thousand nine, when leaders met in Pittsburgh. Here is who is coming, who is not, and what is on the table.",
+  "title_shots": [
+    {
+      "type": "resort",
+      "at": 0,
+      "mood": "day",
+      "flags_at": 0.9,
+      "checkpoint_at": 1.0,
+      "arrive_at": 1.4
+    },
+    {
+      "type": "timeline",
+      "at": 2,
+      "y": 560,
+      "nodes": [
+        {
+          "year": "2009",
+          "label": "PITTSBURGH",
+          "at": 2.15
+        },
+        {
+          "year": "2026",
+          "label": "DORAL, FLORIDA",
+          "at": 2.6
+        }
+      ]
+    },
+    {
+      "type": "summit_table",
+      "at": 3,
+      "fill_at": 3.0,
+      "count": 0,
+      "empty": [
+        {
+          "seat": 2,
+          "label": "?",
+          "at": 3.3
+        },
+        {
+          "seat": 7,
+          "label": "?",
+          "at": 3.5
+        }
+      ]
+    }
+  ],
+  "thumb_line1": "G20 AT DORAL",
+  "thumb_line2": "WHO'S MISSING?",
+  "thumb": {
+    "unit": 2,
+    "t": 9.0
+  },
+  "slides": [
+    {
+      "title": "The Summit at Doral",
+      "bullets": [
+        "The G20 summit runs Monday, Dec. 14, and Tuesday, Dec. 15, at Trump National Doral near Miami",
+        "34 delegations are expected",
+        "Leaders are invited to a Monday night dinner at Mar-a-Lago in Palm Beach",
+        "U.S. officials have pointed to energy and economic growth as priorities"
+      ],
+      "caption": "Sources: CBS News, NBC Miami, Politico, USA Today, Palm Beach Post",
+      "narration": "The Group of Twenty is a yearly gathering of leaders from major economies. This year, thirty four delegations are expected at Trump National Doral, with security checkpoints and road closures across the area. On Monday night, leaders are invited to a dinner at Mar a Lago, the president's club in Palm Beach. Administration officials have pointed to energy, investment and economic growth as priorities for the summit.",
+      "shots": [
+        {
+          "type": "summit_table",
+          "at": 0,
+          "fill_at": 0.1,
+          "count_at": 1.0,
+          "count": 34,
+          "count_label": "DELEGATIONS"
+        },
+        {
+          "type": "resort",
+          "at": 1.4,
+          "mood": "day",
+          "flags_at": 0,
+          "checkpoint_at": 1.45,
+          "arrive_at": 1.8,
+          "banner": "G20 SUMMIT"
+        },
+        {
+          "type": "resort",
+          "at": 2,
+          "mood": "night",
+          "flags_at": 0,
+          "banner": "LEADERS' DINNER",
+          "checkpoint_at": 99
+        },
+        {
+          "type": "us_map",
+          "at": 3,
+          "mode": "projects",
+          "start": 3
+        }
+      ],
+      "facts": [
+        {
+          "text": "Monday and Tuesday, Dec. 14-15",
+          "sub": "Trump National Doral, near Miami",
+          "at": 0,
+          "delay": 1.2
+        },
+        {
+          "text": "34 delegations expected",
+          "at": 1,
+          "delay": 0.8,
+          "color": "2f6f73"
+        }
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "Who Is Not There",
+      "bullets": [
+        "Vladimir Putin declined to attend in person and is expected to join by video",
+        "Foreign Minister Sergey Lavrov leads Russia's delegation",
+        "Saudi Crown Prince Mohammed bin Salman pulled out amid Houthi attacks",
+        "Ukraine's Volodymyr Zelenskyy was not invited"
+      ],
+      "caption": "Sources: Politico, USA Today, Associated Press",
+      "narration": "Not every seat will be filled. Russian President Vladimir Putin declined to attend in person and is expected to join by video, while Foreign Minister Sergey Lavrov leads Russia's delegation. Saudi Arabia's crown prince pulled out, as his country faces attacks from Houthi rebels. And Ukraine's president, Volodymyr Zelenskyy, was not invited.",
+      "shots": [
+        {
+          "type": "summit_table",
+          "at": 0,
+          "fill_at": 0.05,
+          "count": 0,
+          "banner": "G20",
+          "screen": {
+            "seat": 2,
+            "label": "BY VIDEO",
+            "at": 1.2
+          },
+          "empty": [
+            {
+              "seat": 7,
+              "label": "PULLED OUT",
+              "at": 2.0
+            }
+          ]
+        },
+        {
+          "type": "world_map",
+          "at": 2.6,
+          "view": [
+            20,
+            35,
+            6
+          ],
+          "view_to": [
+            35,
+            38,
+            7
+          ],
+          "highlight": [
+            {
+              "iso": [
+                "SAU"
+              ],
+              "color": "ochre",
+              "at": 2.6
+            },
+            {
+              "iso": [
+                "UKR"
+              ],
+              "color": "teal",
+              "at": 3.1
+            }
+          ],
+          "pins": [
+            {
+              "text": "SAUDI ARABIA",
+              "lonlat": [
+                45,
+                24
+              ],
+              "at": 2.7
+            },
+            {
+              "text": "UKRAINE: NOT INVITED",
+              "lonlat": [
+                31,
+                49
+              ],
+              "at": 3.2
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "text": "Putin expected to join by video",
+          "sub": "Lavrov leads Russia's delegation",
+          "at": 1,
+          "delay": 1.0
+        },
+        {
+          "text": "Zelenskyy was not invited",
+          "at": 3,
+          "delay": 0.6,
+          "color": "2f6f73"
+        }
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "South Africa Left Out",
+      "bullets": [
+        "South Africa, a G20 member and the 2025 host, was not invited",
+        "Trump has accused its government of discriminating against the white Afrikaner minority",
+        "South Africa says the criticism is based on misinformation and that it remains a full member",
+        "Kenya and Nigeria were invited"
+      ],
+      "caption": "Sources: Associated Press, USA Today, Politico, Quartz",
+      "narration": "One member was left off the guest list entirely. South Africa, which hosted last year's summit, was not invited. President Trump has accused its government of discriminating against the country's white Afrikaner minority. South Africa's government says that criticism is based on misinformation, and says it remains a full member of the group. Kenya and Nigeria were invited to take part.",
+      "shots": [
+        {
+          "type": "summit_table",
+          "at": 0,
+          "fill_at": 0,
+          "count": 0,
+          "empty": [
+            {
+              "seat": 5,
+              "label": "NOT INVITED",
+              "at": 0.4
+            }
+          ]
+        },
+        {
+          "type": "world_map",
+          "at": 1,
+          "view": [
+            20,
+            0,
+            7
+          ],
+          "view_to": [
+            22,
+            -5,
+            8
+          ],
+          "highlight": [
+            {
+              "iso": [
+                "ZAF"
+              ],
+              "color": "brick",
+              "at": 1.1
+            },
+            {
+              "iso": [
+                "KEN",
+                "NGA"
+              ],
+              "color": "teal",
+              "at": 4.0
+            }
+          ],
+          "pins": [
+            {
+              "text": "SOUTH AFRICA",
+              "lonlat": [
+                24,
+                -29
+              ],
+              "at": 1.3
+            },
+            {
+              "text": "NIGERIA",
+              "lonlat": [
+                8,
+                9
+              ],
+              "at": 4.1
+            },
+            {
+              "text": "KENYA",
+              "lonlat": [
+                38,
+                0
+              ],
+              "at": 4.3
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "text": "South Africa hosted the 2025 G20",
+          "sub": "It was not invited this year",
+          "at": 1,
+          "delay": 0.8
+        }
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "Trump and Xi",
+      "bullets": [
+        "Trump and Chinese President Xi Jinping are set to have dinner Tuesday",
+        "It is their fourth in-person meeting this year",
+        "The two sides are working to extend a U.S.-China trade truce into next year",
+        "Trade deals with countries including Vietnam are possible on the sidelines"
+      ],
+      "caption": "Sources: Politico, USA Today, South China Morning Post, CBS News",
+      "narration": "The summit closes Tuesday with a dinner between President Trump and Chinese President Xi Jinping. It will be their fourth face to face meeting this year. The two governments are working to extend a trade truce between the world's two largest economies into next year, and Trump has said he expects an agreement. Trade deals with other countries, including Vietnam, could also be signed on the sidelines.",
+      "shots": [
+        {
+          "type": "state_dinner",
+          "at": 0,
+          "shake_at": 0.6,
+          "label": "TUESDAY NIGHT"
+        },
+        {
+          "type": "world_map",
+          "at": 1,
+          "view": [
+            2,
+            30,
+            4.4
+          ],
+          "highlight": [
+            {
+              "iso": [
+                "USA"
+              ],
+              "color": "navy",
+              "at": 1.0
+            },
+            {
+              "iso": [
+                "CHN"
+              ],
+              "color": "brick",
+              "at": 1.0
+            }
+          ],
+          "arrows": [
+            {
+              "from": [
+                -100,
+                38
+              ],
+              "to": [
+                105,
+                35
+              ],
+              "at": 1.2,
+              "color": "brick",
+              "bend": -0.2
+            }
+          ],
+          "pins": [
+            {
+              "text": "4TH MEETING THIS YEAR",
+              "lonlat": [
+                -35,
+                32
+              ],
+              "at": 1.4
+            }
+          ]
+        },
+        {
+          "type": "state_dinner",
+          "at": 2,
+          "shake_at": 0,
+          "doc_at": 2.1,
+          "doc": "TRADE TRUCE",
+          "cal_at": 2.5,
+          "cal": [
+            "EXTEND INTO",
+            "2027"
+          ]
+        },
+        {
+          "type": "world_map",
+          "at": 3,
+          "view": [
+            106,
+            16,
+            9
+          ],
+          "highlight": [
+            {
+              "iso": [
+                "VNM"
+              ],
+              "color": "teal",
+              "at": 3.1
+            }
+          ],
+          "pins": [
+            {
+              "text": "VIETNAM",
+              "lonlat": [
+                106,
+                16
+              ],
+              "at": 3.3
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "text": "4th Trump-Xi meeting this year",
+          "at": 1,
+          "delay": 0.6
+        },
+        {
+          "text": "Goal: extend the trade truce",
+          "sub": "Into next year",
+          "at": 2,
+          "delay": 1.0,
+          "color": "2f6f73"
+        }
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "Ukraine and Questions About the Venue",
+      "bullets": [
+        "Dec. 11: Trump said Putin agreed to ceasefires for New Year's and Orthodox Christmas plus a prisoner exchange",
+        "Critics have raised conflict-of-interest concerns about hosting at Trump's own resort",
+        "A first-term plan to host the G7 at Doral was dropped amid criticism",
+        "The White House says Doral is hosting at cost and will not profit"
+      ],
+      "caption": "Sources: Associated Press, USA Today, CBS News, CNN",
+      "narration": "The war in Ukraine hangs over the gathering. Days before it opened, Trump said Putin had agreed to two holiday ceasefires, around New Year's and Orthodox Christmas, along with a large prisoner exchange. The venue itself has drawn criticism. Democrats and ethics watchdogs say holding the summit at the president's own property raises conflict of interest concerns, and a plan to host the G seven at Doral in his first term was dropped amid similar criticism. The White House says the resort is hosting at cost, and will not profit.",
+      "shots": [
+        {
+          "type": "world_map",
+          "at": 0,
+          "view": [
+            32,
+            49,
+            9
+          ],
+          "highlight": [
+            {
+              "iso": [
+                "UKR"
+              ],
+              "color": "teal",
+              "at": 0.1
+            },
+            {
+              "iso": [
+                "RUS"
+              ],
+              "color": "brick",
+              "at": 0.3
+            }
+          ],
+          "pins": [
+            {
+              "text": "HOLIDAY CEASEFIRES",
+              "lonlat": [
+                31,
+                49
+              ],
+              "at": 1.3
+            }
+          ]
+        },
+        {
+          "type": "resort",
+          "at": 2,
+          "mood": "dusk",
+          "flags_at": 0,
+          "banner": "G20 SUMMIT",
+          "checkpoint_at": 99,
+          "notes": [
+            {
+              "head": "CRITICS",
+              "text": "CONFLICT OF INTEREST?",
+              "color": "brick",
+              "at": 3.1
+            },
+            {
+              "head": "WHITE HOUSE",
+              "text": "AT COST, NO PROFIT",
+              "color": "teal",
+              "at": 4.1
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "text": "Holiday ceasefires announced Dec. 11",
+          "sub": "New Year's and Orthodox Christmas",
+          "at": 1,
+          "delay": 1.2
+        }
+      ],
+      "facts_pos": "tl"
+    }
+  ],
+  "debate": {
+    "title": "Supporters vs Critics",
+    "left_head": "SUPPORTERS SAY",
+    "left": [
+      "Face-to-face talks pay off",
+      "Trade truce with China",
+      "Hosted at cost"
+    ],
+    "right_head": "CRITICS SAY",
+    "right": [
+      "Conflict of interest",
+      "A member left out",
+      "Few big deals expected"
+    ],
+    "caption": "Sources: USA Today, Politico, CBS News, Associated Press",
+    "narration": "Supporters of the president's approach point to results from his direct talks with other leaders, like the push to extend the trade truce with China and the holiday ceasefires in Ukraine, and the White House says the resort is hosting the summit at cost. Critics, including Democrats in Congress, say holding the summit at the president's own property raises conflict of interest concerns. South Africa's government says it was shut out based on misinformation, and Politico reports that little progress is expected on broader global agreements.",
+    "left_at": 0,
+    "right_at": 1
+  },
+  "closing": {
+    "question": "What matters most at this G20: the China trade talks, peace in Ukraine, or the questions about the venue?",
+    "caption": "Next: Tuesday's Trump-Xi dinner and the summit's closing session",
+    "narration": "Next, watch Tuesday's dinner between Trump and Xi, and whether the trade truce is extended. So what do you think matters most at this summit? The trade talks with China, the push for peace in Ukraine, or the questions about the venue? Let us know in the comments, and subscribe for a balanced political briefing every day.",
+    "question_at": 1
+  },
+  "sources": [
+    "CBS News Miami - Trump opens G20 summit in South Florida as world leaders arrive in Miami (Dec. 13, 2026) https://www.cbsnews.com/miami/news/trump-opens-g20-summit-in-south-florida-as-world-leaders-arrive-in-miami/",
+    "USA Today (via Yahoo News) - His power waning, Trump summons world leaders to his golf resort for G20 (Dec. 13, 2026) https://www.yahoo.com/news/politics/articles/power-waning-trump-summons-world-181848406.html",
+    "Politico (via Yahoo News) - 9 things to watch at the G20 summit (Dec. 14, 2026) https://www.yahoo.com/news/politics/articles/9-things-watch-g20-summit-050100408.html",
+    "NBC 6 South Florida - All eyes on Miami: The G20 set to kick off amid leaders, security, and road closures (Dec. 13, 2026) https://www.nbcmiami.com/news/local/all-eyes-on-miami-the-g20-set-to-kicks-off-amid-leaders-security-and-road-closures/3900063/",
+    "South China Morning Post - Xi Jinping lands in Miami for G20 as fourth Trump meeting takes centre stage (Dec. 13, 2026) https://www.scmp.com/news/us/article/3377911/xi-jinping-lands-miami-g20-fourth-trump-meeting-takes-centre-stage",
+    "The Palm Beach Post (via Yahoo News) - Florida G20 summit will only be the third in the U.S. (Dec. 8, 2026) https://www.yahoo.com/news/politics/articles/florida-g20-summit-only-third-182130147.html",
+    "Associated Press (via Quartz) - Trump administration barred South Africa's president from G20 summit (Dec. 7, 2026) https://qz.com/trump-administration-barred-south-africa-g20-summit-120726",
+    "Associated Press (via ITV News) - Trump says Putin agreed to 2 holiday ceasefires with Ukraine (Dec. 11, 2026) https://www.itv.com/news/2026-12-11/trump-says-putin-agreed-to-2-holiday-ceasefires-with-ukraine",
+    "CBS News - Trump announces plans to host 2026 G20 summit at his Doral resort (Sept. 5, 2025) https://www.cbsnews.com/news/trump-g20-summit-2026-doral-resort-florida/",
+    "CNN (via Yahoo News) - Trump privately discussing plans to host G20 at his Doral resort https://www.yahoo.com/news/articles/trump-privately-discussing-plans-host-210708650.html"
+  ]
+}

@@ -2659,8 +2659,284 @@ def crossroads_shot(ctx, S):
             text(ctx, "?", 0, 34, 96, P["brick"], align="center", family="Gelasio"); ctx.restore()
     layer(ctx, S, 1.0, m, push=0.05, focus=(960, 640))
 
+# =============================== SUMMITS (Dec 14, 2026) ===============================
+GEN_FLAGS = [("teal", "gold"), ("brick", "white"), ("ochre", "navy"), ("sage2", "white"), ("navy2", "rose"),
+             ("grey2", "ochre"), ("brick2", "gold"), ("teal2", "white")]
+
+
+def gen_flag(ctx, x, top, s, t, k, pole_h=260, raise_=1.0):
+    """Generic two-colour banner flag (no real country) on a pole; raise_ 0..1 hoists it."""
+    c1, c2 = GEN_FLAGS[k % len(GEN_FLAGS)]
+    line(ctx, x, top, x, top + pole_h * s, P["grey2"], 5 * s); circle(ctx, x, top - 4 * s, 6 * s, P["gold"])
+    fy = top + (1 - raise_) * (pole_h - 70) * s
+    fw, fh = 92 * s, 60 * s
+    for band in range(2):
+        pts = []
+        for j in range(9):
+            u = j / 8; dy = math.sin(u * 5 - t * 3.2 + k) * 5 * s * u
+            pts.append((x + u * fw, fy + band * fh / 2 + dy))
+        ctx.move_to(*pts[0])
+        for p_ in pts[1:]: ctx.line_to(*p_)
+        for p_ in reversed(pts): ctx.line_to(p_[0], p_[1] + fh / 2 + 0.6)
+        ctx.close_path(); col(ctx, P[c1] if band == 0 else P[c2]); ctx.fill()
+    circle(ctx, x + fw * 0.35, fy + fh / 2 + math.sin(0.35 * 5 - t * 3.2 + k) * 5 * s * 0.35, 9 * s, P["white"] if c2 != "white" else P["ink"], 0.8)
+
+
+def palm(ctx, x, by, s, t, seed=0):
+    sway = math.sin(t * 1.3 + seed) * 0.05
+    tx = x + 40 * s; ty = by - 330 * s
+    ctx.move_to(x - 12 * s, by); ctx.curve_to(x - 4 * s, by - 150 * s, tx - 20 * s, ty + 120 * s, tx - 6 * s, ty)
+    ctx.line_to(tx + 6 * s, ty); ctx.curve_to(tx - 6 * s, ty + 120 * s, x + 14 * s, by - 150 * s, x + 12 * s, by)
+    ctx.close_path(); col(ctx, P["wood"]); ctx.fill()
+    for k in range(7):
+        a = -math.pi / 2 + (k - 3) * 0.48 + sway
+        ln = 150 * s
+        ex, ey = tx + math.cos(a) * ln, ty + math.sin(a) * ln * 0.6 + abs(k - 3) * 22 * s
+        mx, my = tx + math.cos(a) * ln * 0.5, ty + math.sin(a) * ln * 0.5 - 30 * s
+        ctx.move_to(tx, ty); ctx.curve_to(mx, my - 14 * s, ex, ey - 10 * s, ex, ey)
+        ctx.curve_to(ex, ey + 8 * s, mx, my + 22 * s, tx, ty + 8 * s); ctx.close_path()
+        col(ctx, P["sage2"] if k % 2 else P["sage"]); ctx.fill()
+
+
+def car(ctx, x, by, s, c=None, facing=1, t=0.0):
+    c = c or P["ink"]
+    frect(ctx, x - 110 * s, by - 62 * s, 220 * s, 44 * s, c, r=14 * s)
+    poly(ctx, [(x - 60 * s, by - 60 * s), (x - 36 * s * 1, by - 98 * s), (x + 46 * s, by - 98 * s), (x + 76 * s, by - 60 * s)], c)
+    poly(ctx, [(x - 44 * s, by - 62 * s), (x - 28 * s, by - 90 * s), (x + 6 * s, by - 90 * s), (x + 6 * s, by - 62 * s)], P["water"], 0.8)
+    poly(ctx, [(x + 14 * s, by - 62 * s), (x + 14 * s, by - 90 * s), (x + 42 * s, by - 90 * s), (x + 64 * s, by - 62 * s)], P["water"], 0.8)
+    for wx in (-64, 64):
+        circle(ctx, x + wx * s, by - 18 * s, 22 * s, P["shadow"]); circle(ctx, x + wx * s, by - 18 * s, 9 * s, P["grey"])
+    circle(ctx, x + 104 * s * facing, by - 46 * s, 6 * s, P["gold"])
+
+
+def resort_shot(ctx, S):
+    """Golf resort hosting a summit: palms, a low clubhouse with arches and a terracotta roof, a banner p['banner']
+    (default "G20 SUMMIT"), a row of generic two-colour flags that hoist from p['flags_at'], a putting green with a pin flag
+    in front. p['checkpoint_at']: fence + guard booth slide in; p['arrive_at']: barrier lifts and a motorcade of dark cars
+    drives in. p['mood'] day/dusk/night (night: windows glow). p['notes'] [{text, head, color, at}] slap paper notes over the scene."""
+    mood = S.p.get("mood", "day")
+    if mood == "night": sky(ctx, P["navy"], P["navy2"])
+    elif mood == "dusk": sky(ctx, P["dusk2"], P["dusk"])
+    else: sky(ctx, P["sky"], P["sky2"])
+    fa = S.bt(S.p.get("flags_at", 0.15)); ca = _at(S, "checkpoint_at"); aa = _at(S, "arrive_at")
+    layer(ctx, S, 0.15, lambda: (sun(ctx, 1560, 220, 64, glow=0.3) if mood != "night" else circle(ctx, 1560, 200, 44, P["cream"]),
+                                 drift_clouds(ctx, S, 150, 3, seed=21, a=0.5 if mood == "night" else 0.85)))
+    def back_():
+        frect(ctx, -300, 600, W + 600, 300, P["hill2"] if mood != "night" else shade(P["hill2"], 0.6))
+        for j, x in enumerate([60, 260, 1700, 1880]): palm(ctx, x, 640, 1.05, S.t, j)
+    layer(ctx, S, 0.35, back_)
+    def m():
+        lit = 1.0 if mood == "night" else (0.5 if mood == "dusk" else 0.0)
+        # clubhouse
+        bx, by, bw, bh = 520, 640, 880, 250
+        frect(ctx, bx, by - bh, bw, bh, P["cream"])
+        poly(ctx, [(bx - 50, by - bh), (bx + bw + 50, by - bh), (bx + bw - 30, by - bh - 90), (bx + 30, by - bh - 90)], P["rose"])
+        poly(ctx, [(840, by - bh - 90), (1080, by - bh - 90), (1040, by - bh - 160), (880, by - bh - 160)], shade(P["rose"], 0.9))
+        frect(ctx, 870, by - bh - 70, 180, 160, P["cream"])
+        for k in range(7):
+            ax = bx + 70 + k * 120
+            frect(ctx, ax, by - 170, 70, 170, P["gold"] if lit > 0 else shade(P["cream"], 0.78), 0.55 + 0.35 * lit if lit else 1.0)
+            ctx.arc(ax + 35, by - 170, 35, math.pi, 2 * math.pi); col(ctx, P["gold"] if lit > 0 else shade(P["cream"], 0.78), 0.55 + 0.35 * lit if lit else 1.0); ctx.fill()
+        lab = S.p.get("banner", "G20 SUMMIT")
+        if lab:
+            kb = ss(prog(S.lt, fa, 0.8)); w = text_w(ctx, lab, 46) + 80
+            frect(ctx, 960 - w / 2, by - bh - 64 + (1 - kb) * -40, w, 66, P["navy"], kb, r=6)
+            text(ctx, lab, 960, by - bh - 16 + (1 - kb) * -40, 46, P["white"], align="center", a=kb)
+        for k in range(8):
+            x = 300 + k * 190 + (120 if k >= 4 else 0)
+            if 760 < x < 1180: continue
+            gen_flag(ctx, x, 380, 0.95, S.t, k, raise_=ss(prog(S.lt, fa + k * 0.12, 1.2)))
+        # driveway + green
+        frect(ctx, -300, 640, W + 600, 600, P["sage"])
+        poly(ctx, [(820, 640), (1100, 640), (1500, H + 40), (420, H + 40)], P["stone"])
+        ctx.save(); ctx.translate(300, 900); ctx.scale(1, 0.32); circle(ctx, 0, 0, 260, P["hill"]); ctx.restore()
+        line(ctx, 330, 900, 330, 740, P["white"], 5)
+        poly(ctx, [(330, 740), (330 + 70 + 6 * math.sin(S.t * 3), 760), (330, 782)], P["brick"])
+        circle(ctx, 330, 902, 10, P["ink"])
+        # checkpoint
+        kc = ss(prog(S.lt, ca, 0.8))
+        if kc > 0:
+            ctx.save(); ctx.translate(0, (1 - kc) * 300)
+            for x in range(-40, 760, 34): line(ctx, x, 760, x, 860, P["grey2"], 4)
+            for x in range(1300, W + 40, 34): line(ctx, x, 760, x, 860, P["grey2"], 4)
+            line(ctx, -40, 770, 760, 770, P["grey2"], 4); line(ctx, 1300, 770, W + 40, 770, P["grey2"], 4)
+            frect(ctx, 1320, 660, 130, 200, P["white"], r=6); frect(ctx, 1336, 690, 98, 70, P["water"], 0.8)
+            frect(ctx, 1310, 650, 150, 20, P["navy"], r=4)
+            lift = ss(prog(S.lt, aa, 0.8))
+            ctx.save(); ctx.translate(1300, 820); ctx.rotate(-lift * 1.35)
+            for k in range(9): frect(ctx, -60 - k * 60, -10, 60, 20, P["brick"] if k % 2 == 0 else P["white"])
+            ctx.restore(); frect(ctx, 1286, 800, 28, 60, P["ink"], r=4)
+            person(ctx, 1480, 870, 0.8, suit=P["navy"], t=S.t, seed=9, hat="cap", ra=(0.3 + 0.6 * lift, 0.4))
+            ctx.restore()
+        # motorcade
+        if S.lt > aa:
+            for j in range(3):
+                u = ss(prog(S.lt, aa + 0.5 + j * 0.7, 3.2))
+                if u <= 0: continue
+                y = lerp(H + 120, 700, u); s = lerp(1.3, 0.55, u)
+                car(ctx, lerp(1320, 960, u), y, s, P["ink"] if j != 1 else P["navy"])
+    layer(ctx, S, 1.0, m, push=0.06, focus=(960, 600))
+    for j, nt in enumerate(S.p.get("notes", [])):
+        k = back(prog(S.lt, S.bt(nt.get("at", 0)), 0.5))
+        if k <= 0: continue
+        txt = nt["text"]; w = text_w(ctx, txt, 44) + 80
+        x = 1380 if j % 2 == 0 else 620; y = 560 + j * 170
+        ctx.save(); ctx.translate(x, y); ctx.scale(k, k); ctx.rotate(-0.04 if j % 2 == 0 else 0.035)
+        frect(ctx, -w / 2 + 8, -48, w, 104, P["shadow"], 0.2, r=8)
+        frect(ctx, -w / 2, -56, w, 104, P["paper"], r=8); frect(ctx, -w / 2, -56, 14, 104, C(nt.get("color")))
+        frect(ctx, -40, -70, 80, 26, P["ochre"], 0.6)
+        if nt.get("head"): text(ctx, nt["head"], -w / 2 + 40, -22, 24, P["grey2"])
+        text(ctx, txt, -w / 2 + 40, 30 if nt.get("head") else 12, 44, P["ink"])
+        ctx.restore()
+
+
+def summit_table_shot(ctx, S):
+    """Summit meeting room: a long table with p['n'] seats (default 10); delegates in varied suits sit down one by one from
+    p['fill_at'] while a counter p['count'] (default 34) + p['count_label'] ticks up top-right. p['empty'] [{seat, label, at}]
+    leaves seats empty with a red tag; p['screen'] {seat, label, at} puts a video screen (generic silhouette, blinking dot)
+    behind that seat. p['banner'] hangs above (default "G20"). Generic flags stand behind."""
+    frect(ctx, -300, -300, W + 600, H + 600, P["cream"])
+    n = S.p.get("n", 10); fa = S.bt(S.p.get("fill_at", 0.1))
+    empty = {e["seat"]: e for e in S.p.get("empty", [])}
+    scr = S.p.get("screen")
+    xs = [260 + (W - 520) * (i / (n - 1)) for i in range(n)]
+    def bg():
+        for k in range(9): frect(ctx, 40 + k * 230, 0, 120, 560, shade(P["cream"], 0.93))
+        frect(ctx, -300, 540, W + 600, 30, P["wood2"])
+        for k in range(10): gen_flag(ctx, 120 + k * 190, 250, 0.8, S.t, k + 3, pole_h=300)
+        lab = S.p.get("banner", "G20")
+        if lab:
+            w = text_w(ctx, lab, 56) + 120
+            frect(ctx, 960 - w / 2, 120, w, 84, P["navy"], r=8); text(ctx, lab, 960, 180, 56, P["gold"], align="center", family="Gelasio")
+    layer(ctx, S, 0.35, bg)
+    def m():
+        frect(ctx, -300, 570, W + 600, 700, shade(P["stone"], 0.95))
+        if scr:
+            ks = ss(prog(S.lt, S.bt(scr.get("at", 0)), 0.7))
+            if ks > 0:
+                sx = xs[scr.get("seat", 0)]
+                ctx.save(); ctx.translate(sx, 560); ctx.scale(ks, ks)
+                frect(ctx, -10, -40, 20, 90, P["grey2"])
+                frect(ctx, -150, -260, 300, 200, P["ink"], r=10); frect(ctx, -138, -248, 276, 176, P["navy2"])
+                circle(ctx, 0, -180, 34, P["grey"]); frect(ctx, -60, -140, 120, 70, P["grey"], r=30)
+                if (S.t % 1.0) < 0.6: circle(ctx, 116, -226, 9, P["brick"])
+                lab = scr.get("label", "BY VIDEO"); w = text_w(ctx, lab, 28) + 30
+                frect(ctx, -w / 2, -300, w, 40, P["brick"], r=6); text(ctx, lab, 0, -270, 28, P["white"], align="center")
+                ctx.restore()
+        order = sorted(range(n), key=lambda i: abs(i - (n - 1) / 2))
+        for rank, i in enumerate(order):
+            x = xs[i]
+            frect(ctx, x - 54, 590, 108, 200, P["brick2"] if i % 2 else P["teal2"], r=22)
+            if i in empty or (scr and scr.get("seat") == i): continue
+            u = ss(prog(S.lt, fa + rank * 0.22, 0.6))
+            if u <= 0: continue
+            nod = math.sin(S.t * 2 + i) * 0.04
+            ctx.save(); ctx.translate(0, (1 - u) * 60); ctx.push_group()
+            person(ctx, x, 850, 1.05, suit=[P["navy"], P["grey2"], P["navy2"], P["ink"], P["teal"], P["wood2"]][i % 6], t=S.t,
+                   seed=30 + i, tie=[P["brick"], P["gold"], P["teal2"], P["white"]][i % 4] if i % 3 else None, skirt=(i % 3 == 0),
+                   hairstyle=1 if i % 3 == 0 else (2 if i % 4 == 1 else 0), head_tilt=nod * 10,
+                   ra=(0.9 + 0.3 * math.sin(S.t * 3 + i) if i % 4 == 2 else 0.6, 0.9), la=(0.5, 0.9))
+            ctx.pop_group_to_source(); ctx.paint_with_alpha(u); ctx.restore()
+        # table
+        frect(ctx, 80, 790, W - 160, 34, P["wood"], r=10); frect(ctx, 110, 824, W - 220, 200, P["navy"])
+        frect(ctx, 110, 824, W - 220, 14, P["gold"]); frect(ctx, 110, 1010, W - 220, 14, P["gold"])
+        for i, x in enumerate(xs):
+            frect(ctx, x - 44, 752, 88, 40, P["white"], r=3)
+            line(ctx, x - 24, 772, x + 24, 772, P["grey"], 4)
+            circle(ctx, x + 58, 776, 12, P["water"], 0.7)
+            frect(ctx, x - 30, 786, 60, 6, P["white"], 0.8)
+            e = empty.get(i)
+            if e:
+                ke = back(prog(S.lt, S.bt(e.get("at", 0)), 0.5))
+                if ke > 0:
+                    lab = e.get("label", "EMPTY"); w = text_w(ctx, lab, 26) + 30
+                    ctx.save(); ctx.translate(x, 680); ctx.scale(ke, ke); ctx.rotate(-0.06)
+                    frect(ctx, -w / 2, -22, w, 44, P["brick"], r=6); text(ctx, lab, 0, 9, 26, P["white"], align="center"); ctx.restore()
+    layer(ctx, S, 1.0, m, push=0.05, focus=(960, 700))
+    cnt = S.p.get("count", 34)
+    if cnt:
+        ca = S.bt(S.p.get("count_at", S.p.get("fill_at", 0.1)))
+        u = ss(prog(S.lt, ca, 2.0)); k = ss(prog(S.lt, ca - 0.2, 0.4))
+        if k > 0:
+            lab = S.p.get("count_label", "DELEGATIONS")
+            w = max(260, text_w(ctx, lab, 28) + 60)
+            frect(ctx, W - 80 - w, 260, w, 150, P["paper"], k, r=8); frect(ctx, W - 80 - w, 260, w, 12, P["teal"], k)
+            text(ctx, str(int(round(cnt * u))), W - 80 - w / 2, 352, 82, P["ink"], family="Gelasio", align="center", a=k)
+            text(ctx, lab, W - 80 - w / 2, 392, 28, P["grey2"], align="center", a=k)
+
+
+def state_dinner_shot(ctx, S):
+    """Evening dinner for two leaders: a round table with a white cloth and flickering candles, two generic leaders seated
+    facing each other, a waiter. p['shake_at']: they reach across and shake hands; p['doc'] (default "TRADE TRUCE") scroll
+    unrolls above the table at p['doc_at']; p['cal'] ["HEADER","BIG"] calendar pops at p['cal_at'] with a pulsing "?" if
+    p['ask'] (default true). p['label'] small plaque (e.g. "DINNER  |  TUESDAY")."""
+    sky(ctx, P["navy"], P["navy2"])
+    sa = _at(S, "shake_at"); da = _at(S, "doc_at"); ka = _at(S, "cal_at")
+    def bg():
+        for k in range(6):
+            x = 120 + k * 340
+            frect(ctx, x, 120, 200, 380, P["navy"], r=100); frect(ctx, x + 12, 132, 176, 368, shade(P["navy2"], 1.2), r=90)
+            for j in range(12):
+                circle(ctx, x + 30 + (j * 37) % 150, 180 + (j * 53) % 280, 3, P["cream"], 0.4 + 0.4 * math.sin(S.t * 2 + j + k))
+        frect(ctx, -300, 500, W + 600, 30, P["wood2"])
+        for k in range(4): circle(ctx, 240 + k * 480, 70, 40, P["gold"], 0.25 + 0.05 * math.sin(S.t * 3 + k))
+    layer(ctx, S, 0.35, bg)
+    def m():
+        frect(ctx, -300, 530, W + 600, 700, shade(P["brick2"], 0.7))
+        shake = ss(prog(S.lt, sa, 0.8))
+        sc = 1.15; by = 930; sh_y = by - 182 * sc
+        for side in (-1, 1):
+            x = 960 + side * 230
+            frect(ctx, x - 60 + side * 30, 560, 120, 260, P["gold"], r=24)
+            person(ctx, x, by, sc, suit=P["navy"] if side < 0 else P["ink"], t=S.t, seed=41 if side < 0 else 44,
+                   tie=P["brick"] if side < 0 else P["teal2"], hair=HAIR[2] if side < 0 else HAIR[0], hairstyle=2 if side < 0 else 0,
+                   facing=-side, ra=(0.3, 0.6) if shake <= 0 else (0.0, 0.0), la=(0.45, 0.8))
+            if shake > 0:  # arm reaching to the clasp
+                f = -side; sx, sy = x + 14 * sc * f, sh_y + 8 * sc
+                hx_, hy_ = lerp(x + 60 * f, 960 + 8 * side, shake), lerp(sh_y + 110, 700 + 4 * math.sin(S.t * 8), shake)
+                ex, ey = lerp(sx, hx_, 0.5), max(sy, hy_) + 30
+                cc = P["navy"] if side < 0 else P["ink"]
+                line(ctx, sx, sy, ex, ey, cc, 17 * sc); line(ctx, ex, ey, hx_, hy_, cc, 15 * sc)
+                circle(ctx, hx_, hy_, 11 * sc, SKIN[0] if side < 0 else SKIN[1])
+        if shake > 0.95: circle(ctx, 960, 700, 46, P["gold"], 0.15 + 0.08 * math.sin(S.t * 6))
+        # waiter
+        wx = lerp(-200, 330, ss(prog(S.lt, 0.3, 2.0)))
+        person(ctx, wx, 1010, 1.0, suit=P["white"], t=S.t, seed=12, tie=P["ink"], walk=S.t * 6 if wx < 325 else None,
+               ra=(2.6, 0.1), la=(0.2, 0.3))
+        ctx.save(); ctx.translate(wx + 20, 770); ctx.scale(1, 0.3); circle(ctx, 0, 0, 60, P["grey"]); ctx.restore()
+        # table (lower and smaller so the diners show)
+        ctx.save(); ctx.translate(960, 830); ctx.scale(1, 0.28); circle(ctx, 0, 0, 300, P["white"]); ctx.restore()
+        frect(ctx, 660, 830, 600, 200, P["white"]); frect(ctx, 660, 1010, 600, 24, shade(P["white"], 0.9))
+        for dx in (-140, 140):
+            ctx.save(); ctx.translate(960 + dx, 830); ctx.scale(1, 0.32); circle(ctx, 0, 0, 52, P["cream"]); circle(ctx, 0, 0, 32, P["white"]); ctx.restore()
+        for dx in (-40, 40):
+            frect(ctx, 960 + dx - 6, 776, 12, 54, P["cream"])
+            fl = 1 + 0.15 * math.sin(S.t * 13 + dx)
+            ctx.save(); ctx.translate(960 + dx, 768); ctx.scale(1, fl)
+            circle(ctx, 0, 0, 20, P["gold"], 0.25); poly(ctx, [(-7, 4), (0, -20), (7, 4)], P["ochre"]); ctx.restore()
+        lab = S.p.get("label")
+        if lab:
+            w = text_w(ctx, lab, 30) + 40
+            frect(ctx, 960 - w / 2, 920, w, 50, P["gold"], r=6); text(ctx, lab, 960, 955, 30, P["ink"], align="center")
+    layer(ctx, S, 1.0, m, push=0.06, focus=(960, 650))
+    kd = ss(prog(S.lt, da, 0.9))
+    if kd > 0:
+        doc = S.p.get("doc", "TRADE TRUCE"); w = max(380, text_w(ctx, doc, 44, family="Gelasio") + 140)
+        ww = w * kd
+        frect(ctx, 960 - ww / 2, 250, ww, 120, P["paper"], r=6)
+        for xx in (960 - ww / 2, 960 + ww / 2): frect(ctx, xx - 14, 236, 28, 148, P["wood"], r=12)
+        if kd > 0.8: text(ctx, doc, 960, 326, 44, P["ink"], align="center", family="Gelasio", a=ss((kd - 0.8) * 5))
+    kk = back(prog(S.lt, ka, 0.5))
+    if kk > 0 and "cal" in S.p:
+        ctx.save(); ctx.translate(1560, 300); ctx.scale(kk, kk); calendar(ctx, 0, 0, 0.9, S.p["cal"][0], S.p["cal"][1]); ctx.restore()
+        if S.p.get("ask", True):
+            pul = 1 + 0.08 * math.sin(S.t * 6)
+            ctx.save(); ctx.translate(1700, 190); ctx.scale(kk * pul, kk * pul)
+            circle(ctx, 0, 0, 44, P["white"]); text(ctx, "?", 0, 26, 70, P["brick"], align="center", family="Gelasio"); ctx.restore()
+
 
 SHOTS = {
+    "resort": resort_shot, "summit_table": summit_table_shot, "state_dinner": state_dinner_shot,
     "streak": streak_shot, "defense_binder": defense_binder_shot, "listening_post": listening_post_shot,
     "crossroads": crossroads_shot,
     "bridge": bridge_shot, "senate_hold": senate_hold_shot,
