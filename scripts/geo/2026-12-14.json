@@ -1,0 +1,260 @@
+{
+ "date": "2026-12-14",
+ "slug": "2026-12-14-geo",
+ "format": "explainer",
+ "brand": [
+  "DONBRER",
+  "GEOPOLITICS"
+ ],
+ "handle": "@DonBrerStudios",
+ "tagline": "ONE MAP. ONE STORY. EVERY DAY.",
+ "arcs": false,
+ "hook": [
+  "WARSHIPS GUARD",
+  "RUSSIA'S OIL"
+ ],
+ "title": "Why Russia's Oil Tankers Now Sail With Warships 🇷🇺🇪🇪",
+ "question": "Should NATO keep boarding Russia's tankers, or is that how a war at sea starts?",
+ "intro": "Europe says it will board more of Russia's *shadow tankers*. Russia's answer: put them under its own flag, and *sometimes send warships* with them.",
+ "stories": [
+  {
+   "country": "RUSSIA · NATO",
+   "place": "PRIMORSK",
+   "lat": 60.35,
+   "lon": 28.65,
+   "zoom": 2600,
+   "hl": [
+    [
+     "RUS",
+     "red"
+    ],
+    [
+     "FIN",
+     "blue"
+    ],
+    [
+     "EST",
+     "blue"
+    ],
+    [
+     "LVA",
+     "blue"
+    ],
+    [
+     "LTU",
+     "blue"
+    ],
+    [
+     "POL",
+     "blue"
+    ],
+    [
+     "DEU",
+     "blue"
+    ],
+    [
+     "DNK",
+     "blue"
+    ],
+    [
+     "SWE",
+     "blue"
+    ]
+   ],
+   "text": "Look at the map. This is *Primorsk*, one of Russia's biggest oil ports, and this is the *Baltic Sea*. To reach the ocean, every tanker sails about *1,000 miles* past the coasts of *eight NATO countries*. That's roughly New York to Orlando."
+  },
+  {
+   "country": "FINLAND · ESTONIA",
+   "place": "GULF OF FINLAND",
+   "lat": 59.85,
+   "lon": 26.2,
+   "zoom": 20000,
+   "hl": [
+    [
+     "FIN",
+     "blue"
+    ],
+    [
+     "EST",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "measure": [
+    {
+     "a": [
+      60.17,
+      24.94
+     ],
+     "b": [
+      59.44,
+      24.75
+     ],
+     "label": "HELSINKI–TALLINN ≈50 MI"
+    }
+   ],
+   "text": "First, the *Gulf of Finland*. Helsinki and Tallinn, both NATO capitals, sit only about *50 miles* apart, about New York to Trenton."
+  },
+  {
+   "country": "GULF OF FINLAND",
+   "place": "PORKKALA",
+   "lat": 59.98,
+   "lon": 24.4,
+   "zoom": 18000,
+   "year": "1943",
+   "hl": [
+    [
+     "FIN",
+     "blue"
+    ],
+    [
+     "EST",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "pins": [
+    [
+     59.56,
+     24.52,
+     "NAISSAAR"
+    ]
+   ],
+   "card": "German and Finnish forces sealed the gulf with minefields and a steel anti-submarine net",
+   "sources": "St. Petersburg State Univ. · naval histories",
+   "text": "This gulf has been shut before. In *1943*, Germany and Finland strung a *steel net* and minefields across it, trapping the Soviet Baltic Fleet's submarines for more than a year."
+  },
+  {
+   "country": "EUROPE",
+   "place": "PARIS",
+   "lat": 48.86,
+   "lon": 2.35,
+   "zoom": 2400,
+   "hl": [
+    [
+     "FRA",
+     "blue"
+    ],
+    [
+     "GBR",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "card": "France's defence minister: the shadow fleet carries 80% of Russia's oil exports; 600+ ships sanctioned",
+   "sources": "AP · Al Jazeera",
+   "text": "Today, Europe says these *shadow fleet* tankers carry about *80 percent* of Russia's oil exports and pay for the war in Ukraine. At a meeting in *Paris*, about *40 nations* vowed more boardings."
+  },
+  {
+   "country": "GERMANY",
+   "place": "BALTIC SEA",
+   "lat": 54.6,
+   "lon": 12.5,
+   "zoom": 4500,
+   "hl": [
+    [
+     "DEU",
+     "blue"
+    ],
+    [
+     "DNK",
+     "blue"
+    ],
+    [
+     "SWE",
+     "blue"
+    ]
+   ],
+   "card": "Merz: nearly 300 ships inspected this year; Baltic checks to rise sharply in 2027",
+   "sources": "n-tv · Anadolu",
+   "text": "And last week, Germany's chancellor said Berlin will *sharply increase* checks on these ships in the Baltic next year. Europe seized *more than a dozen* tankers this year."
+  },
+  {
+   "country": "ESTONIA",
+   "place": "VAINDLOO ISLAND",
+   "lat": 59.82,
+   "lon": 26.36,
+   "zoom": 9000,
+   "year": "2025",
+   "hl": [
+    [
+     "EST",
+     "blue"
+    ],
+    [
+     "FIN",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "card": "Estonia tried to stop the tanker Jaguar; a Russian Su-35 briefly entered Estonian airspace",
+   "sources": "AP · Reuters",
+   "text": "But here's the strangest part. When Estonia tried to stop a tanker here in *2025*, Russia sent a *fighter jet*, which briefly crossed into NATO airspace."
+  },
+  {
+   "country": "RUSSIA",
+   "place": "MOSCOW",
+   "lat": 55.75,
+   "lon": 37.62,
+   "zoom": 2600,
+   "hl": [
+    [
+     "RUS",
+     "red"
+    ],
+    [
+     "FIN",
+     "blue"
+    ],
+    [
+     "EST",
+     "blue"
+    ]
+   ],
+   "card": "Putin decree eases Russian registration for tankers; Kremlin calls curbs 'banditry'",
+   "sources": "USNI News · Al Jazeera",
+   "text": "Now Putin has made it easier to fly the *Russian flag* on these tankers. The Kremlin calls Europe's moves *banditry* and *piracy*, and France says some tankers are now *escorted*."
+  },
+  {
+   "country": "NATO · RUSSIA",
+   "place": "GULF OF FINLAND",
+   "lat": 59.85,
+   "lon": 26.0,
+   "zoom": 5200,
+   "hl": [
+    [
+     "FIN",
+     "blue"
+    ],
+    [
+     "EST",
+     "blue"
+    ],
+    [
+     "LVA",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "card": "France's foreign minister: the shadow fleet is 'a direct threat to the safety of Europe'",
+   "sources": "AP · gCaptain",
+   "text": "So a boarding team could one day meet a *Russian warship*. America sent a team to Paris, and an attack on any of these eight countries would fall under *Article 5*."
+  }
+ ],
+ "outro": "So, should NATO keep boarding Russia's tankers, or is that how a *war at sea* starts? Tell me in the comments, and subscribe for a new map every day."
+}
