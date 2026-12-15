@@ -94,6 +94,10 @@ Change shots every 1–2 sentences (roughly every 8–15 s). Preview the busiest
 | `resort` | golf resort hosting a summit: palms, arched clubhouse with banner, generic two-colour flags hoist, putting green; optional fence + guard booth, barrier lifts and a motorcade drives in; paper notes slap on | `mood` day/dusk/night, `banner`, `flags_at`, `checkpoint_at`, `arrive_at`, `notes` [{text, head, color, at}] |
 | `summit_table` | summit room: long table, delegates sit down one by one under a banner and generic flags; counter ticks up top-right; empty seats get red tags; optional video screen ("BY VIDEO") behind a seat | `n`, `fill_at`, `count` (0 hides) + `count_at` + `count_label`, `empty` [{seat, label, at}], `screen` {seat, label, at}, `banner` |
 | `state_dinner` | candlelit dinner for two generic leaders, waiter walks in; they reach across and shake hands; scroll unrolls; calendar with pulsing "?" | `shake_at`, `label`, `doc` + `doc_at`, `cal` ["HEADER","BIG"] + `cal_at`, `ask` |
+| `classroom` | public-school classroom: window, chalkboard, teacher, pupils at desks; a Ten Commandments poster slides onto the wall | `poster_at` (99 = bare wall), `size_at` + `size` ["16 IN","20 IN"], `donate_at` + `donate` (box), `strike_at` + `strike` (stamp, poster falls), `chalk`, `calendar` + `calendar_at` + `cal_x`, `zoom` |
+| `states_map` | lower-48 map; named states light up with labels | `states` [{name, text, label, color, at, dx, dy}], `view`/`view_to` [lon, lat, zoom] |
+| `legal_blocks` | precedent as stone blocks: a ruling rests on a legal test; a rope hauls the test away, the ruling teeters; robed judges disagree | `top`/`base` ["BIG","small"], `base_at`, `top_at`, `pull_at` + `pull` (stamp), `left`/`right` + `left_at`/`right_at`, `left_head`/`right_head` |
+| `court_order` | one-page court order on a desk: case rows stamped one by one with gavel taps, form lines typed in | `title`, `rows` [{text, at}], `stamp` + `stamp_at`, `notes` [{label, text, at}], `x` |
 | `debate` | balance scale, supporter/critic figures, point cards (auto from `debate`) | — |
 | `closing` | sunrise hilltop, question, comment/subscribe buttons (auto from `closing`) | — |
 

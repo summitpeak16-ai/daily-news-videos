@@ -523,8 +523,8 @@ def law_building_shot(ctx, S):
         if k > 0:
             ctx.save(); ctx.translate(1480, 520); ctx.scale(k, k)
             for r in range(6, 0, -1): circle(ctx, 0, 0, 160 + r * 26, P["gold"], 0.06)
-            paper_sheet(ctx, 0, 0, 300, 390, 0.04, 7)
-            text(ctx, S.p.get("doc_title", "THE LAW"), 0, -120, 44 if len(S.p.get("doc_title", "THE LAW")) <= 9 else 34, P["ink"], family="Gelasio", align="center")
+            paper_sheet(ctx, 0, 0, 320, 400, 0.04, 6)
+            text(ctx, S.p.get("doc_title", "THE LAW"), 0, -148, 40 if len(S.p.get("doc_title", "THE LAW")) <= 9 else 34, P["ink"], family="Gelasio", align="center")
             kc = back(prog(S.lt, S.bt(S.p.get("check_at", 0.5)), 0.5))
             if kc > 0: circle(ctx, 110, 150, 60 * kc, P["teal"]); check_mark(ctx, 110, 150, 1.6 * kc, P["white"])
             ctx.restore()
@@ -2935,7 +2935,213 @@ def state_dinner_shot(ctx, S):
             circle(ctx, 0, 0, 44, P["white"]); text(ctx, "?", 0, 26, 70, P["brick"], align="center", family="Gelasio"); ctx.restore()
 
 
+# =============================== SCHOOLS & PRECEDENT (Dec 15, 2026) ===============================
+def _tablet_poster(ctx, x, y, w, h):
+    """Generic framed wall poster: two blank stone tablets under the title TEN COMMANDMENTS. (x, y) = centre."""
+    frect(ctx, x - w / 2 + 7, y - h / 2 + 10, w, h, P["shadow"], 0.22, r=4)
+    frect(ctx, x - w / 2, y - h / 2, w, h, P["wood2"], r=4); frect(ctx, x - w / 2 + 9, y - h / 2 + 9, w - 18, h - 18, P["paper"])
+    sz = w * 0.125
+    while text_w(ctx, "COMMANDMENTS", sz * 0.82, "Gelasio") > w - 44: sz -= 1
+    text(ctx, "THE TEN", x, y - h * 0.34, sz, P["ink"], family="Gelasio", align="center")
+    text(ctx, "COMMANDMENTS", x, y - h * 0.25, sz * 0.82, P["ink"], family="Gelasio", align="center")
+    tw, th = w * 0.36, h * 0.56
+    for sx in (-1, 1):
+        cx = x + sx * tw * 0.55; top = y - h * 0.17
+        ctx.new_sub_path(); ctx.arc(cx, top + tw / 2, tw / 2, math.pi, 2 * math.pi)
+        ctx.line_to(cx + tw / 2, top + th); ctx.line_to(cx - tw / 2, top + th); ctx.close_path(); col(ctx, P["stone2"]); ctx.fill()
+        for k in range(5): line(ctx, cx - tw * 0.32, top + th * 0.3 + k * th * 0.14, cx + tw * (0.32 if k % 2 else 0.2), top + th * 0.3 + k * th * 0.14, P["grey2"], max(2, w * 0.012))
+
+
+def classroom_shot(ctx, S):
+    """Public-school classroom: window, chalkboard, teacher, pupils at desks. The poster slides onto the wall at p['poster_at'].
+    p: size_at (dimension arrows, p['size'] ["16 IN","20 IN"]), donate_at (box labelled p['donate'] "DONATED" slides in),
+    strike_at + strike (stamp lands and the poster drops off the wall), chalk (chalkboard text), calendar ["HEADER","BIG"] + calendar_at,
+    zoom (1 = wide; e.g. 1.25 pushes toward the poster)."""
+    frect(ctx, -300, -300, W + 600, H + 600, hx("dfe0c8"))
+    PX, PY, PW, PH = 1520, 400, 272, 340
+    pa = S.bt(S.p.get("poster_at", 0.3)); st = S.bt(S.p["strike_at"]) if "strike_at" in S.p else 1e9
+    def m():
+        z = S.p.get("zoom", 1.0); ctx.translate(PX, 480); ctx.scale(z, z); ctx.translate(-PX, -480)
+        frect(ctx, -300, 760, W + 600, 30, P["wood"]); frect(ctx, -300, 790, W + 600, 600, hx("c9a77c"))
+        for k in range(-3, 24): line(ctx, k * 110, 790, k * 110 - 120, H + 100, hx("b8946a"), 3)
+        # window with drifting clouds
+        frect(ctx, 90, 290, 330, 360, P["white"], r=6); ctx.save(); ctx.rectangle(108, 308, 294, 324); ctx.clip()
+        frect(ctx, 100, 300, 320, 340, P["sky"]); cloud(ctx, 110 + (S.t * 16) % 420, 410, 0.7); frect(ctx, 100, 570, 320, 80, P["sage"]); ctx.restore()
+        frect(ctx, 248, 308, 14, 324, P["white"]); frect(ctx, 108, 462, 294, 14, P["white"])
+        # chalkboard
+        frect(ctx, 520, 290, 700, 360, P["wood"], r=6); frect(ctx, 538, 308, 664, 324, hx("37564a"))
+        ch = S.p.get("chalk", "GOOD MORNING"); n = int(len(ch) * clamp((S.lt - 0.2) / 1.2))
+        text(ctx, ch[:n], 870 - text_w(ctx, ch, 52, "Gelasio") / 2, 420, 52, P["cream"], family="Gelasio")
+        for k in range(2): line(ctx, 620, 490 + k * 50, 620 + 480 * ss(prog(S.lt, 1 + k * 0.5, 0.8)) + 0.1, 490 + k * 50, P["cream"], 4, a=0.55)
+        # poster
+        k = eo(prog(S.lt, pa, 0.9)); d = prog(S.lt, st + 0.7, 1.0)
+        if k > 0 and d < 1:
+            ctx.save(); ctx.translate(PX, PY + (1 - k) * -620 + d * d * 700); ctx.rotate((1 - k) * 0.15 + d * 0.5)
+            col(ctx, P["ink"]); _tablet_poster(ctx, 0, 0, PW, PH); ctx.restore()
+        if d > 0.3: ctx.set_dash([14, 12]); ctx.rectangle(PX - PW / 2, PY - PH / 2, PW, PH); ctx.set_line_width(4); col(ctx, P["grey"]); ctx.stroke(); ctx.set_dash([])
+        if "size_at" in S.p:
+            a = ss(prog(S.lt, S.bt(S.p["size_at"]), 0.7)); sz = S.p.get("size", ["16 IN", "20 IN"])
+            if a > 0:
+                yb = PY + PH / 2 + 34; xr = PX + PW / 2 + 34
+                line(ctx, PX - PW / 2 * a, yb, PX + PW / 2 * a, yb, P["brick"], 6); line(ctx, xr, PY - PH / 2 * a, xr, PY + PH / 2 * a, P["brick"], 6)
+                for q in (-1, 1):
+                    line(ctx, PX + q * PW / 2 * a, yb - 13, PX + q * PW / 2 * a, yb + 13, P["brick"], 6); line(ctx, xr - 13, PY + q * PH / 2 * a, xr + 13, PY + q * PH / 2 * a, P["brick"], 6)
+                text(ctx, sz[0], PX, yb + 52, 42, P["brick"], align="center", a=a); text(ctx, sz[1], xr + 22, PY + 14, 42, P["brick"], a=a)
+        # teacher
+        person(ctx, 1290, 850, 1.1, suit=P["teal"], t=S.t, seed=41, skirt=True, hairstyle=1, la=(0.2, 0.3), facing=-1, ra=(0.7 + 0.25 * math.sin(S.t * 2.2), 0.8))
+        if "donate_at" in S.p:
+            u = eo(prog(S.lt, S.bt(S.p["donate_at"]), 1.0))
+            if u > 0:
+                bx = lerp(2300, 1640, u)
+                for q in range(4): frect(ctx, bx - 88 + q * 48, 690 - (q % 2) * 22, 32, 130, P["paper"], r=14); frect(ctx, bx - 88 + q * 48, 720 - (q % 2) * 22, 32, 9, P["brick"])
+                frect(ctx, bx - 120, 770, 240, 130, P["ochre2"], r=6); frect(ctx, bx - 120, 770, 240, 18, shade(P["ochre2"], 0.85))
+                text(ctx, S.p.get("donate", "DONATED"), bx, 852, 38, P["white"], align="center")
+        # pupils seen at their desks, two rows
+        for r, (y, s, xs) in enumerate(((985, 0.74, (250, 560, 870, 1180)), (1130, 0.9, (120, 480, 840, 1200, 1560)))):
+            for i, x in enumerate(xs):
+                sd = 70 + r * 5 + i
+                person(ctx, x, y, s, suit=[P["brick"], P["navy2"], P["ochre"], P["sage2"], P["rose"]][(i + r * 2) % 5], t=S.t, seed=sd, hair=HAIR[(0, 1, 3, 4)[sd % 4]], legs=False, hairstyle=sd % 2,
+                       head_tilt=0.9 * math.sin(S.t * 0.8 + sd), la=(0.5, 1.0), ra=((2.5, 0.2) if r == 0 and i == 2 and S.lt % 7 > 3.5 else (0.5, 1.0)))
+                frect(ctx, x - 125 * s, y - 100 * s, 250 * s, 20 * s, P["wood"], r=5); frect(ctx, x - 108 * s, y - 80 * s, 216 * s, 190 * s, P["wood2"], r=5)
+                frect(ctx, x + 30 * s, y - 112 * s, 60 * s, 12 * s, P["white"], r=3)
+        ks = prog(S.lt, st, 0.25)
+        if ks > 0: stamp_mark(ctx, PX - 20, PY + 40, 1.35 * (1.5 - 0.5 * eo(ks)), S.p.get("strike", "STRUCK DOWN"), a=ks)
+    layer(ctx, S, 1.0, m, push=0.05, focus=(PX - 150, 480))
+    if "calendar" in S.p:
+        k = back(prog(S.lt, S.bt(S.p.get("calendar_at", 0)), 0.5))
+        if k > 0:
+            ctx.save(); ctx.translate(S.p.get("cal_x", 255), 330); ctx.scale(k, k); calendar(ctx, 0, 0, 1.35, *S.p["calendar"]); ctx.restore()
+
+
+_ST = None
+def _state_rings(name):
+    global _ST
+    if _ST is None:
+        import json, os
+        import art
+        d = json.load(open(os.path.join(os.path.dirname(art.__file__), "assets", "states.geojson"))); _ST = {}
+        for f in d["features"]:
+            g = f["geometry"]; _ST[f["properties"].get("name")] = [r[0] for r in ([g["coordinates"]] if g["type"] == "Polygon" else g["coordinates"])]
+    return _ST[name]
+
+
+def states_map_shot(ctx, S):
+    """Lower-48 map; named states light up on their beats with a flag-style label.
+    p: states [{"name": "Texas", "label": "IN EFFECT", "color": "teal", "at": 0, "dx": 0, "dy": -200}] (dx/dy = label offset from the state),
+    view [lon, lat, zoom] -> view_to [lon, lat, zoom] camera glide (default whole map)."""
+    sky(ctx, P["paper"], P["cream"])
+    v0 = S.p.get("view", [-96, 38.5, 1.0]); v1 = S.p.get("view_to", v0); u = ss(S.lt / max(1.0, S.sd * 0.7))
+    lo, la, z = [lerp(a, b, u) for a, b in zip(v0, v1)]
+    MW = 1500 * z; ox, oy = us_xy(lo, la, 0, 0, MW); cx, cy = W / 2 - ox, H / 2 + 40 - oy
+    for k in range(-20, 60): line(ctx, k * 50, 0, k * 50 - 600, H, P["water"], 1.2, a=0.18)
+    us_map(ctx, cx, cy, MW, land=P["hill"], border=P["paper"])
+    lab = []
+    for i, s in enumerate(S.p.get("states", [])):
+        k = ss(prog(S.lt, S.bt(s.get("at", i)), 0.6))
+        if k <= 0: continue
+        big = max(_state_rings(s["name"]), key=len); c = C(s.get("color", "teal"), "teal")
+        for ring in _state_rings(s["name"]):
+            for j, (a, b) in enumerate(ring): (ctx.line_to if j else ctx.move_to)(*us_xy(a, b, cx, cy, MW))
+            ctx.close_path()
+        col(ctx, c, k * (0.88 + 0.12 * math.sin(S.t * 2.5 + i))); ctx.fill_preserve(); ctx.set_line_width(5); col(ctx, P["white"], k); ctx.stroke()
+        xs = [q[0] for q in big]; ys = [q[1] for q in big]
+        lab.append((s, c, us_xy((min(xs) + max(xs)) / 2, (min(ys) + max(ys)) / 2, cx, cy, MW), back(prog(S.lt, S.bt(s.get("at", i)) + 0.3, 0.5))))
+    for s, c, (x, y), k in lab:
+        if k <= 0: continue
+        lx, ly = x + s.get("dx", 0), y + s.get("dy", -170)
+        line(ctx, x, y, lerp(x, lx, min(k, 1)), lerp(y, ly, min(k, 1)), P["ink"], 5); circle(ctx, x, y, 11, P["ink"])
+        ctx.save(); ctx.translate(lx, ly); ctx.scale(k, k)
+        nm = s.get("text", s["name"].upper()); sub = s.get("label", ""); w = max(text_w(ctx, nm, 42), text_w(ctx, sub, 32)) + 60; h = 124 if sub else 74
+        frect(ctx, -w / 2 + 6, -h / 2 + 8, w, h, P["shadow"], 0.2, r=10); frect(ctx, -w / 2, -h / 2, w, h, P["white"], r=10); frect(ctx, -w / 2, -h / 2, 14, h, c, r=6)
+        text(ctx, nm, 5, -h / 2 + 52, 42, P["ink"], align="center")
+        if sub: text(ctx, sub, 5, -h / 2 + 98, 32, shade(c, 0.85), align="center")
+        ctx.restore()
+
+
+def legal_blocks_shot(ctx, S):
+    """Precedent as stone blocks: a ruling (p['top'] ["1980 RULING","No classroom displays"]) rests on a legal test (p['base']).
+    At pull_at a rope hauls the base away (tag p['pull'] "ABANDONED 2022") and the ruling teeters on two thin props.
+    Robed judges on each side speak: left/left_at (block tilts), right/right_at (block steadies); left_head / right_head labels."""
+    frect(ctx, -300, -300, W + 600, H + 600, P["cream"])
+    T = lambda k, d=1e6: S.bt(S.p[k]) if k in S.p else d
+    pl, la, ra = T("pull_at"), T("left_at"), T("right_at")
+    def bg():
+        for x in (-60, 330, 1470, 1860): frect(ctx, x, -300, 120, 1200, P["stone"]); frect(ctx, x - 20, 100, 160, 26, shade(P["stone"], 0.9))
+    layer(ctx, S, 0.3, bg)
+    def slab(w, h, c, a, b):
+        frect(ctx, -w / 2 + 10, -h + 12, w, h, P["shadow"], 0.16, r=8); frect(ctx, -w / 2, -h, w, h, c, r=8); frect(ctx, -w / 2, -h, w, 16, shade(c, 1.25), r=8)
+        s1 = 58
+        while text_w(ctx, a, s1, "Gelasio") > w - 50: s1 -= 1
+        text(ctx, a, 0, -h / 2 + 8, s1, P["ink"], family="Gelasio", align="center"); text(ctx, b, 0, -h / 2 + 58, 34, P["grey2"], align="center")
+    def m():
+        frect(ctx, -300, 900, W + 600, 500, P["wood"]); frect(ctx, -300, 900, W + 600, 16, shade(P["wood"], 1.2))
+        u = ss(prog(S.lt, pl, 1.6)); cx = 960
+        k0 = back(prog(S.lt, S.bt(S.p.get("base_at", 0)), 0.6)); k1 = prog(S.lt, S.bt(S.p.get("top_at", 0)), 0.6)
+        if u > 0:
+            for q in (-1, 1): frect(ctx, cx + q * 255 - 13, 900 - 220 * min(1, u * 3), 26, 220 * min(1, u * 3), P["wood2"])
+        if k0 > 0 and u < 1:
+            bx = cx + u * 1500
+            if S.lt > pl - 0.6: line(ctx, bx + 290, 800, 2300, 780, P["ochre2"], 9)
+            ctx.save(); ctx.translate(bx, 900); ctx.scale(k0, k0); slab(580, 220, P["stone2"], *S.p.get("base", ["1971 TEST", "The legal foundation"])); ctx.restore()
+        if k1 > 0:
+            tilt = 0.035 * math.sin(S.t * 3.2) * ss(prog(S.lt, pl + 0.6, 0.6))
+            tilt = lerp(tilt, -0.13 + 0.01 * math.sin(S.t * 3), ss(prog(S.lt, la, 0.8))); tilt = lerp(tilt, 0.0, ss(prog(S.lt, ra, 0.8)))
+            ctx.save(); ctx.translate(cx, 680 - 500 * (1 - eo(k1))); ctx.rotate(tilt); slab(620, 230, hx("ddd0ae"), *S.p.get("top", ["1980 RULING", "No classroom displays"])); ctx.restore()
+        kt = back(prog(S.lt, pl + 1.0, 0.5))
+        if kt > 0 and "pull" in S.p:
+            stamp_mark(ctx, cx, 815, 1.0 * kt, S.p["pull"], c=P["brick"], rot=-0.04)
+        for x, f, at, key, seed in ((250, 1, la, "left", 61), (1670, -1, ra, "right", 65)):
+            e = ss(prog(S.lt, at - 0.8, 0.8))
+            if e <= 0: continue
+            px = lerp(x - f * 500, x, e); talk = S.lt > at and (f < 0 or S.lt < ra)
+            person(ctx, px, 1010, 1.35, suit=P["ink"], t=S.t, seed=seed, facing=f, skirt=True, hairstyle=0 if f > 0 else 1, walk=S.t * 7 if e < 1 else None, la=(0.15, 0.2),
+                   ra=((1.3 + 0.2 * math.sin(S.t * 5)) if talk else 0.2, 0.4))
+            frect(ctx, px - 11, 758, 22, 34, P["white"])
+    layer(ctx, S, 1.0, m, push=0.05)
+    for x, at, key, tl in ((430, la, "left", -1), (1490, ra, "right", 1)):
+        if key in S.p:
+            y = 400; bubble(ctx, x, y, S.p[key], back(prog(S.lt, at, 0.5)), tail=tl, size=42)
+            hd = S.p.get(key + "_head"); k = ss(prog(S.lt, at, 0.4))
+            if hd and k > 0:
+                w = text_w(ctx, hd, 32) + 44; frect(ctx, x - w / 2, y - 130, w, 52, P["teal"] if tl < 0 else P["brick"], k, r=26); text(ctx, hd, x, y - 93, 32, P["white"], align="center", a=k)
+
+
+def court_order_shot(ctx, S):
+    """A court's one-page order on a desk: case rows appear and get stamped p['stamp'] ("DENIED"); below, form lines fill in.
+    p: title, rows [{"text": "TEXAS LAW", "at": 0}], stamp_at (first stamp; the rest follow), notes [{"label": "EXPLANATION", "text": "NONE GIVEN", "at": 1}], x."""
+    frect(ctx, -300, -300, W + 600, H + 600, P["wood"])
+    layer(ctx, S, 0.3, lambda: [line(ctx, -300, y, W + 300, y + 40, P["wood2"], 3) for y in range(-100, H + 100, 70)])
+    rows = S.p.get("rows", []); notes = S.p.get("notes", []); sa = S.bt(S.p.get("stamp_at", 1))
+    def m():
+        e = eo(prog(S.lt, 0, 0.8)); X = S.p.get("x", 1200)
+        ctx.save(); ctx.translate(X, 560 + (1 - e) * 900); ctx.rotate(-0.015)
+        frect(ctx, -450 + 12, -450 + 16, 900, 900, P["shadow"], 0.22, r=8); frect(ctx, -450, -450, 900, 900, P["white"], r=8)
+        line(ctx, -50, -400, 50, -400, P["ochre2"], 6); line(ctx, 0, -418, 0, -366, P["ochre2"], 6)
+        for q in (-50, 50): ctx.new_path(); ctx.arc(q, -394, 17, 0, math.pi); col(ctx, P["ochre2"]); ctx.fill()
+        text(ctx, S.p.get("title", "ORDER LIST"), 0, -300, 62, P["ink"], family="Gelasio", align="center"); line(ctx, -380, -268, 380, -268, P["ink"], 4)
+        for i, r in enumerate(rows):
+            y = -190 + i * 110; a = ss(prog(S.lt, S.bt(r.get("at", 0)) + 0.4 + i * 0.3, 0.5))
+            frect(ctx, -390, y - 52, 780, 84, P["cream"], a, r=8); text(ctx, r["text"], -365, y + 4, 38, P["ink"], a=a)
+            ks = prog(S.lt, sa + i * 0.45, 0.25)
+            if ks > 0: stamp_mark(ctx, 270, y - 4, 0.95 * (1.6 - 0.6 * eo(ks)), S.p.get("stamp", "DENIED"), a=ks, rot=-0.07)
+        y0 = -190 + len(rows) * 110 + 40
+        for i, n in enumerate(notes):
+            y = y0 + i * 96; a = ss(prog(S.lt, S.bt(n.get("at", 1)), 0.4)); tx = n["text"]; c_ = int(len(tx) * clamp((S.lt - S.bt(n.get("at", 1)) - 0.3) / 0.8))
+            text(ctx, n["label"], -380, y, 34, P["grey2"], a=a); line(ctx, -80, y + 12, 380, y + 12, P["grey"], 3, a=a)
+            text(ctx, tx[:c_], -60, y, 40, P["brick2"], family="Gelasio")
+        ctx.restore()
+        # gavel resting on the desk; it taps with each stamp
+        hit = 0.0
+        for i in range(len(rows)): d = S.lt - (sa + i * 0.45); hit = max(hit, 1 - abs(d) / 0.22 if abs(d) < 0.22 else 0)
+        ctx.save(); ctx.translate(360, 860); frect(ctx, -110, 70, 220, 34, P["wood2"], r=12); frect(ctx, -110, 70, 220, 10, shade(P["wood2"], 1.3), r=6)
+        ctx.translate(230, 60); ctx.rotate(0.35 * (1 - hit)); frect(ctx, -250, -16, 260, 24, P["ochre2"], r=10); frect(ctx, -290, -76, 100, 132, shade(P["wood2"], 0.8), r=12)
+        for q in (-58, 26): frect(ctx, -290, q, 100, 12, P["gold"])
+        ctx.restore()
+    layer(ctx, S, 1.0, m, push=0.05)
+
+
 SHOTS = {
+    "classroom": classroom_shot, "states_map": states_map_shot, "legal_blocks": legal_blocks_shot, "court_order": court_order_shot,
     "resort": resort_shot, "summit_table": summit_table_shot, "state_dinner": state_dinner_shot,
     "streak": streak_shot, "defense_binder": defense_binder_shot, "listening_post": listening_post_shot,
     "crossroads": crossroads_shot,

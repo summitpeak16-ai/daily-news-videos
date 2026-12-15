@@ -1,0 +1,542 @@
+{
+  "date": "2026-12-15",
+  "slug": "2026-12-15-supreme-court-ten-commandments-classrooms",
+  "tag": "POLITICS",
+  "title": "Supreme Court Leaves Ten Commandments Laws in Place",
+  "subtitle": "What the justices did, what they did not decide, and what comes next",
+  "title_caption": "Daily Political Briefing  |  December 15, 2026",
+  "title_narration": "Welcome to today's political briefing. On Monday, the Supreme Court chose not to step into one of the country's biggest fights over religion and public schools. It turned away challenges to laws in Texas and Louisiana that require the Ten Commandments in public school classrooms. Here is what the court did, what it did not decide, and why the question may come back.",
+  "title_shots": [
+    {
+      "type": "capitol",
+      "mood": "dusk",
+      "at": 0
+    },
+    {
+      "type": "justices",
+      "at": 1,
+      "label": "SUPREME COURT"
+    },
+    {
+      "type": "classroom",
+      "at": 2,
+      "poster_at": 2.2,
+      "chalk": "WELCOME, CLASS"
+    },
+    {
+      "type": "crossroads",
+      "at": 3,
+      "left": "SETTLED?",
+      "right": "BACK TO COURT?",
+      "cargo": "THE CASE",
+      "roll_at": 3,
+      "ask_at": 3.4
+    }
+  ],
+  "thumb_line1": "SUPREME COURT",
+  "thumb_line2": "10 COMMANDMENTS",
+  "thumb": {
+    "unit": 2,
+    "t": 9
+  },
+  "slides": [
+    {
+      "title": "What the Court Did",
+      "bullets": [
+        "On Monday, Dec. 14, the court declined to hear challenges to the Texas and Louisiana laws",
+        "It also turned away an appeal from a Louisiana teacher",
+        "No explanation was given and no dissents were noted",
+        "The order is not a ruling on whether the laws are constitutional and sets no nationwide precedent"
+      ],
+      "caption": "Sources: Associated Press, SCOTUSblog, Daily Caller, Yahoo News",
+      "narration": "The justices turned away appeals involving both laws, including one from a Louisiana teacher. They gave no explanation, and no justice publicly dissented. So for now, both laws stay in effect. But declining a case is not the same as deciding it. The court did not say whether the laws are constitutional, and the order sets no precedent for the rest of the country.",
+      "shots": [
+        {
+          "type": "court_order",
+          "at": 0,
+          "title": "ORDER LIST",
+          "rows": [
+            {
+              "text": "TEXAS LAW",
+              "at": 0
+            },
+            {
+              "text": "LOUISIANA LAW",
+              "at": 0
+            },
+            {
+              "text": "TEACHER'S APPEAL",
+              "at": 0
+            }
+          ],
+          "stamp_at": 0.5,
+          "notes": [
+            {
+              "label": "EXPLANATION",
+              "text": "None given",
+              "at": 1
+            },
+            {
+              "label": "DISSENTS",
+              "text": "None noted",
+              "at": 1.5
+            }
+          ]
+        },
+        {
+          "type": "states_map",
+          "at": 2,
+          "view": [
+            -97,
+            36,
+            1.2
+          ],
+          "view_to": [
+            -96,
+            32.5,
+            1.9
+          ],
+          "states": [
+            {
+              "name": "Texas",
+              "label": "LAW IN EFFECT",
+              "color": "teal",
+              "dx": -330,
+              "dy": -70,
+              "at": 2.1
+            },
+            {
+              "name": "Louisiana",
+              "label": "LAW IN EFFECT",
+              "color": "teal",
+              "dx": 260,
+              "dy": 130,
+              "at": 2.4
+            }
+          ]
+        },
+        {
+          "type": "courthouse",
+          "at": 3,
+          "days": 0,
+          "close_at": 3.4
+        }
+      ],
+      "facts": [
+        {
+          "text": "Monday, Dec. 14",
+          "sub": "Review denied, no explanation",
+          "at": 0,
+          "delay": 1.2
+        },
+        {
+          "text": "Both laws stay in effect",
+          "at": 2,
+          "delay": 0.8,
+          "color": "2f6f73"
+        },
+        {
+          "text": "Not a ruling on the merits",
+          "sub": "No nationwide precedent",
+          "at": 4,
+          "delay": 0.5
+        }
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "What the Laws Require",
+      "bullets": [
+        "Louisiana passed its law in 2024; Texas followed in 2025",
+        "Texas requires a poster at least 16 by 20 inches in each public school classroom",
+        "Schools must display donated posters that meet the rules",
+        "State officials say the posters need not be used in lessons"
+      ],
+      "caption": "Sources: Jurist, FindLaw, ABA Journal, Associated Press",
+      "narration": "Louisiana passed its law in twenty twenty four, and Texas followed a year later. The Texas law calls for a poster in every public school classroom, at least sixteen inches wide and twenty inches tall. Schools must put up donated copies that meet the rules. Lawyers for the states say teachers do not have to use the posters in lessons, and students are not required to worship or memorize them.",
+      "shots": [
+        {
+          "type": "timeline",
+          "at": 0,
+          "y": 640,
+          "nodes": [
+            {
+              "year": "2024",
+              "label": "LOUISIANA LAW",
+              "at": 0.2
+            },
+            {
+              "year": "2025",
+              "label": "TEXAS LAW",
+              "at": 0.65
+            }
+          ]
+        },
+        {
+          "type": "classroom",
+          "at": 1,
+          "poster_at": 1.05,
+          "size_at": 1.6,
+          "chalk": "TODAY: FRACTIONS",
+          "zoom": 1.08
+        },
+        {
+          "type": "classroom",
+          "at": 2,
+          "poster_at": 0,
+          "donate_at": 2.15,
+          "chalk": "TODAY: FRACTIONS",
+          "zoom": 1.2
+        }
+      ],
+      "facts": [
+        {
+          "text": "At least 16 by 20 inches",
+          "sub": "In every Texas public classroom",
+          "at": 1,
+          "delay": 2.5
+        },
+        {
+          "text": "Donated copies must go up",
+          "at": 2,
+          "delay": 0.8,
+          "color": "2f6f73"
+        }
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "How It Got Here",
+      "bullets": [
+        "Families with children in nearly two dozen Texas school districts sued",
+        "In February, the full 5th Circuit said the Louisiana challenge came too early",
+        "In April, it upheld the Texas law 9-8",
+        "The families appealed to the Supreme Court, which declined on Monday"
+      ],
+      "caption": "Sources: SCOTUSblog, ABA Journal, ACLU, Fox 4, Constitution Center",
+      "narration": "Families with children in nearly two dozen Texas school districts sued, saying the law violates the First Amendment. In February, a federal appeals court called the Fifth Circuit said the Louisiana challenge had been filed too soon. Then in April, the same court upheld the Texas law by a single vote, nine to eight. The families asked the Supreme Court to step in, and on Monday, it said no.",
+      "shots": [
+        {
+          "type": "courthouse",
+          "at": 0,
+          "days": 0
+        },
+        {
+          "type": "timeline",
+          "at": 1,
+          "y": 640,
+          "nodes": [
+            {
+              "year": "FEB",
+              "label": "LOUISIANA: TOO SOON",
+              "at": 1.2
+            },
+            {
+              "year": "APR",
+              "label": "TEXAS RULING",
+              "at": 1.75
+            }
+          ]
+        },
+        {
+          "type": "vote_threshold",
+          "at": 2,
+          "yes": 9,
+          "no": 8,
+          "seats": 17,
+          "label": "FIFTH CIRCUIT, TEXAS LAW",
+          "count_at": 2.3,
+          "stamp": "UPHELD",
+          "stamp_at": 2.8,
+          "stamp_color": "teal"
+        },
+        {
+          "type": "court_ladder",
+          "at": 3,
+          "levels": [
+            "TRIAL COURT",
+            "5TH CIRCUIT",
+            "SUPREME COURT"
+          ],
+          "stamps": [
+            {
+              "text": "BLOCKED",
+              "at": 3.0,
+              "color": "ochre2"
+            },
+            {
+              "text": "UPHELD 9-8",
+              "at": 3.25,
+              "color": "teal"
+            },
+            {
+              "text": "NOT TAKEN UP",
+              "at": 3.7,
+              "color": "brick"
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "text": "Nearly two dozen districts",
+          "sub": "Where the Texas families' children go",
+          "at": 0,
+          "delay": 1
+        },
+        {
+          "text": "Texas law upheld 9-8",
+          "sub": "5th Circuit, April 2026",
+          "at": 2,
+          "delay": 2.5,
+          "color": "2f6f73"
+        }
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "The 1980 Precedent",
+      "bullets": [
+        "In 1980 the Supreme Court struck down a Kentucky Ten Commandments classroom law",
+        "That ruling relied on a legal test from 1971",
+        "In a 2022 case about a praying football coach, the court said it had abandoned that test",
+        "The 5th Circuit majority says the 1980 ruling fell with it; dissenters say it still binds"
+      ],
+      "caption": "Sources: SCOTUSblog, Constitution Center, FindLaw, Associated Press",
+      "narration": "At the center of this fight is a case from nineteen eighty. Back then, the Supreme Court struck down a Kentucky law that put the Ten Commandments in classrooms. That ruling rested on a legal test from nineteen seventy one. But in twenty twenty two, in a case about a football coach who prayed on the field, the court said it had abandoned that test. The appeals court majority said the nineteen eighty ruling fell along with it. Dissenting judges said it still counts, unless the Supreme Court itself says otherwise.",
+      "shots": [
+        {
+          "type": "classroom",
+          "at": 0,
+          "poster_at": 0,
+          "chalk": "KENTUCKY",
+          "calendar": [
+            "THE YEAR",
+            "1980"
+          ],
+          "calendar_at": 0.2,
+          "strike_at": 1.4
+        },
+        {
+          "type": "legal_blocks",
+          "at": 2,
+          "base_at": 2.4,
+          "top_at": 2,
+          "pull_at": 3.6,
+          "pull": "ABANDONED, 2022",
+          "left": "It no longer stands",
+          "left_at": 4.2,
+          "left_head": "MAJORITY",
+          "right": "It still counts",
+          "right_at": 5.2,
+          "right_head": "DISSENT",
+          "top": [
+            "1980 RULING",
+            "Struck down classroom displays"
+          ],
+          "base": [
+            "1971 LEGAL TEST",
+            "The ruling's foundation"
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "text": "1980: Kentucky law struck down",
+          "at": 1,
+          "delay": 1.2
+        }
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "Not Settled Everywhere",
+      "bullets": [
+        "Arkansas and Alabama have passed similar laws",
+        "In March, a federal judge blocked displays in six Arkansas school districts",
+        "The 8th Circuit heard the Arkansas appeal in September and has not ruled",
+        "Conflicting appeals rulings could push the Supreme Court to weigh in"
+      ],
+      "caption": "Sources: K-12 Dive, Associated Press, Dallas Morning News, ACLU, TriArk Radio",
+      "narration": "The question is not settled everywhere. Arkansas and Alabama have passed similar laws. In Arkansas, a federal judge blocked the displays in several school districts in March. A different appeals court, the Eighth Circuit, heard that case in September, and has not ruled yet. If the two appeals courts end up disagreeing, that could push the Supreme Court to weigh in after all.",
+      "shots": [
+        {
+          "type": "states_map",
+          "at": 0,
+          "view": [
+            -96,
+            36,
+            1.25
+          ],
+          "view_to": [
+            -92,
+            33.5,
+            1.9
+          ],
+          "states": [
+            {
+              "name": "Texas",
+              "label": "",
+              "color": "teal",
+              "dx": -200,
+              "dy": 0,
+              "at": 0
+            },
+            {
+              "name": "Louisiana",
+              "label": "",
+              "color": "teal",
+              "dx": 150,
+              "dy": 150,
+              "at": 0
+            },
+            {
+              "name": "Arkansas",
+              "label": "BLOCKED IN COURT",
+              "color": "brick",
+              "at": 1.1,
+              "dx": -150,
+              "dy": -190
+            },
+            {
+              "name": "Alabama",
+              "label": "LAW PASSED",
+              "color": "ochre2",
+              "at": 1.4,
+              "dx": 290,
+              "dy": -110
+            }
+          ]
+        },
+        {
+          "type": "courtroom",
+          "at": 3,
+          "asks": [
+            "Allow it",
+            "Block it"
+          ],
+          "asks_at": 3.3
+        },
+        {
+          "type": "crossroads",
+          "at": 4,
+          "left": "5TH CIRCUIT",
+          "right": "8TH CIRCUIT",
+          "cargo": "THE QUESTION",
+          "roll_at": 4,
+          "ask_at": 4.4
+        }
+      ],
+      "facts": [
+        {
+          "text": "Arkansas appeal still pending",
+          "sub": "Argued in September",
+          "at": 3,
+          "delay": 1.2
+        }
+      ],
+      "facts_pos": "tr"
+    },
+    {
+      "title": "What Changes in Texas",
+      "bullets": [
+        "Democrat Nathan Johnson becomes Texas attorney general on Jan. 1, replacing Republican Ken Paxton",
+        "Johnson has said he will not defend the law",
+        "The law stays on the books unless it is repealed or struck down",
+        "The families' lawyers are urging lawmakers to repeal it"
+      ],
+      "caption": "Sources: SCOTUSblog, Associated Press, Dallas Morning News, ACLU",
+      "narration": "Things could also shift in Texas. On January first, Democrat Nathan Johnson becomes attorney general, replacing Republican Ken Paxton, who defended the law. Johnson has said he will not defend it. That does not erase the law, which stays on the books unless it is repealed or struck down. Groups representing the families are urging Texas lawmakers to repeal it.",
+      "shots": [
+        {
+          "type": "courthouse",
+          "at": 0,
+          "days": 0,
+          "calendar": [
+            "STARTS",
+            "JAN 1"
+          ],
+          "calendar_at": 1
+        },
+        {
+          "type": "statements",
+          "at": 1.4,
+          "left": "Defended the law",
+          "left_at": 1.7,
+          "left_head": "KEN PAXTON (R)",
+          "right": "Won't defend it",
+          "right_at": 2.2,
+          "right_head": "NATHAN JOHNSON (D)",
+          "drop": 230
+        },
+        {
+          "type": "law_building",
+          "at": 3,
+          "doc_at": 3,
+          "check_at": 3.6
+        },
+        {
+          "type": "capitol",
+          "mood": "day",
+          "at": 4
+        }
+      ],
+      "facts": [
+        {
+          "text": "New attorney general Jan. 1",
+          "sub": "Democrat Nathan Johnson",
+          "at": 1,
+          "delay": 1.0
+        },
+        {
+          "text": "He says he won't defend the law",
+          "at": 2,
+          "delay": 0.5,
+          "color": "2f6f73"
+        }
+      ],
+      "facts_pos": "tl"
+    }
+  ],
+  "debate": {
+    "title": "Supporters vs Critics",
+    "left_head": "SUPPORTERS SAY",
+    "left": [
+      "Part of America's heritage",
+      "No one is forced to worship",
+      "A win for schools and values"
+    ],
+    "right_head": "CRITICS SAY",
+    "right": [
+      "Breaks church-state separation",
+      "Faith belongs to families",
+      "Schools serve all children"
+    ],
+    "caption": "Sources: Texas Attorney General, Yahoo News, ACLU, Associated Press",
+    "narration": "Supporters say the Ten Commandments are part of America's history and heritage, and that no student is forced to worship. Texas Attorney General Ken Paxton called the order a major win for our schools, our students, and our values. Critics, including the American Civil Liberties Union, say the laws break the separation of church and state. They say public schools serve all children, and that families and faith communities, not government officials, should guide a child's religious education.",
+    "left_at": 0,
+    "right_at": 2
+  },
+  "closing": {
+    "question": "Should states be able to require the Ten Commandments in public school classrooms?",
+    "caption": "Next: the 8th Circuit's Arkansas ruling and a new Texas attorney general",
+    "narration": "Next, watch for the Arkansas ruling, and the handover in Texas. So what do you think? Should states be able to require the Ten Commandments in public school classrooms, or does that cross a line? Let us know in the comments, and subscribe for a balanced political briefing every day.",
+    "question_at": 1
+  },
+  "sources": [
+    "SCOTUSblog - Court declines to hear cases on Ten Commandments in public schools (Dec. 14, 2026) https://www.scotusblog.com/2026/12/court-declines-to-hear-cases-on-ten-commandments-in-public-schools/",
+    "Associated Press (via MPR News) - Supreme Court rebuffs challenges to laws in 2 states requiring Ten Commandments in public schools (Dec. 14, 2026) https://www.mprnews.org/story/2026/12/14/supreme-court-declines-to-hear-ten-commandments-in-classroom-cases-from-texas-louisiana",
+    "Associated Press (via KTRE) - Supreme Court declines to hear challenges to Texas, Louisiana Ten Commandments school laws (Dec. 14, 2026) https://www.ktre.com/2026/12/14/supreme-court-declines-hear-challenge-laws-requiring-ten-commandments-public-schools/",
+    "Yahoo News - Supreme Court declines to hear challenge to Ten Commandments displays in public schools (Dec. 14, 2026) https://www.yahoo.com/news/politics/article/supreme-court-declines-to-hear-challenge-to-ten-commandments-displays-in-public-schools-153643189.html",
+    "The Dallas Morning News (via Yahoo News) - U.S. Supreme Court declines to hear challenge to Texas law (Dec. 14, 2026) https://www.yahoo.com/news/politics/articles/u-supreme-court-declines-hear-162008452.html",
+    "K-12 Dive (Higher Ed Dive) - Supreme Court keeps Ten Commandments laws in place (Dec. 14, 2026) https://www.highereddive.com/news/supreme-court-keeps-ten-commandments-laws-in-place/877316/",
+    "Daily Caller - 10 Commandments will remain on display in 2 states' public schools (Dec. 14, 2026) https://dailycaller.com/2026/12/14/supreme-court-ten-commandments-texas-louisiana-classrooms/",
+    "Texas Attorney General - Statement from Ken Paxton (Dec. 14, 2026) https://www.texasattorneygeneral.gov/news/releases/attorney-general-ken-paxton-releases-statement-following-supreme-courts-decision-upholding-sb-10",
+    "ACLU - Supreme Court declines to hear Texas families' challenge (Dec. 14, 2026) https://www.aclu.org/press-releases/supreme-court-declines-to-hear-texas-families-challenge-to-law-mandating-ten-commandments-in-public-schools",
+    "The Washington Post (via ABA Journal) - 5th Circuit allows Texas to require Ten Commandments in classrooms (April 22, 2026) https://www.abajournal.com/syndicated/article/5th-circuit-allows-texas-to-require-ten-commandments-in-classrooms",
+    "National Constitution Center - Supreme Court showdown over Ten Commandments likely (April 23, 2026) https://constitutioncenter.org/blog/supreme-court-showdown-over-ten-commandments-likely-after-federal-court-decision",
+    "FindLaw - Fifth Circuit gives Texas Ten Commandments law a razor-thin win (April 24, 2026) https://www.findlaw.com/legalblogs/federal-courts/fifth-circuit-gives-texas-ten-commandments-law-a-razor-thin-win/",
+    "TriArk Radio - Arkansas Ten Commandments law faces federal appeals court review (Sept. 24, 2026) https://www.triarkradio.com/state-news/arkansas-ten-commandments-school-display-law-faces-federal-appeals-court-review",
+    "ACLU - Court permanently blocks Arkansas law (March 16, 2026) https://www.aclu.org/press-releases/court-permanently-blocks-arkansas-law-requiring-ten-commandments-in-every-public-school-classroom-and-library"
+  ]
+}
