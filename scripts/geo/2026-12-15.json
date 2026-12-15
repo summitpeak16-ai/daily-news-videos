@@ -1,0 +1,256 @@
+{
+ "date": "2026-12-15",
+ "slug": "2026-12-15-geo",
+ "format": "explainer",
+ "brand": [
+  "DONBRER",
+  "GEOPOLITICS"
+ ],
+ "handle": "@DonBrerStudios",
+ "tagline": "ONE MAP. ONE STORY. EVERY DAY.",
+ "arcs": false,
+ "hook": [
+  "RUSSIA'S AMMO PILE",
+  "NEXT TO UKRAINE"
+ ],
+ "title": "Russia's 20,000-Ton Ammo Dump Sits a Mile From Ukraine 🇷🇺🇲🇩",
+ "question": "Should the West push Russia's troops out of Moldova, or leave that ammo dump alone?",
+ "intro": "Russian troops guard one of Europe's biggest *ammunition dumps*. It isn't in Russia. It's about *a mile* from *Ukraine*. And on Sunday, the people living around it *voted*.",
+ "stories": [
+  {
+   "country": "MOLDOVA · RUSSIA",
+   "place": "TIRASPOL",
+   "lat": 46.84,
+   "lon": 29.63,
+   "zoom": 2800,
+   "hl": [
+    [
+     "MDA",
+     "blue"
+    ],
+    [
+     "UKR",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ],
+    [
+     "ROU",
+     "blue"
+    ]
+   ],
+   "text": "Look at the map. This is *Moldova*, and this is *Ukraine*. Squeezed between them is *Transnistria*, a breakaway strip run from *Tiraspol*. *Moscow* is about *700 miles* away.",
+   "pins": [
+    [
+     55.75,
+     37.62,
+     "MOSCOW"
+    ]
+   ]
+  },
+  {
+   "country": "TRANSNISTRIA",
+   "place": "COBASNA DEPOT",
+   "lat": 47.776,
+   "lon": 29.207,
+   "zoom": 30000,
+   "hl": [
+    [
+     "MDA",
+     "blue"
+    ]
+   ],
+   "text": "Now look north. This is *Cobasna*. Around *20,000 tons* of Soviet-era ammunition is stored here, about *one mile* from the Ukrainian border.",
+   "card": "Some 20,000 tons of Soviet-era ammunition, about 2 km from the border",
+   "sources": "RFE/RL · 2022",
+   "pins": [
+    [
+     47.83,
+     28.75,
+     "MOLDOVA"
+    ],
+    [
+     47.83,
+     29.75,
+     "UKRAINE"
+    ]
+   ]
+  },
+  {
+   "country": "MOLDOVA",
+   "place": "BENDER",
+   "lat": 46.83,
+   "lon": 29.48,
+   "zoom": 14000,
+   "hl": [
+    [
+     "MDA",
+     "blue"
+    ]
+   ],
+   "text": "Why is it there? When the *Soviet Union* collapsed, its *14th Army* was left behind. In *1992* it joined the separatists against Moldova. About a *thousand people* died, and the front line froze.",
+   "year": "1992",
+   "card": "The ceasefire was signed by the presidents of Russia and Moldova on July 21, 1992",
+   "sources": "RFE/RL · Univ. of Jena",
+   "pins": [
+    [
+     47.25,
+     28.45,
+     "MOLDOVA"
+    ],
+    [
+     47.5,
+     30.6,
+     "UKRAINE"
+    ]
+   ]
+  },
+  {
+   "country": "TRANSNISTRIA",
+   "place": "TIRASPOL",
+   "lat": 46.84,
+   "lon": 29.63,
+   "zoom": 8000,
+   "hl": [
+    [
+     "MDA",
+     "blue"
+    ]
+   ],
+   "text": "In *1999*, Russia promised to pull out. Today, about *1,500* Russian troops are still there.",
+   "year": "1999",
+   "card": "Russia pledged withdrawal at the 1999 Istanbul summit; about 1,500 troops remain",
+   "sources": "Reuters · RFE/RL",
+   "pins": [
+    [
+     48.0,
+     31.2,
+     "UKRAINE"
+    ]
+   ]
+  },
+  {
+   "country": "TRANSNISTRIA",
+   "place": "TIRASPOL",
+   "lat": 46.84,
+   "lon": 29.63,
+   "zoom": 24000,
+   "hl": [
+    [
+     "MDA",
+     "blue"
+    ]
+   ],
+   "text": "But here's the strangest part. Those troops are *cut off*. There's no Russian border and no coast, just Moldova on one side and *Ukraine*, the country Russia is fighting, on the other. *Odesa* is only about *60 miles* away.",
+   "measure": [
+    {
+     "a": [
+      46.84,
+      29.63
+     ],
+     "b": [
+      46.48,
+      30.73
+     ],
+     "label": "≈60 MILES"
+    }
+   ],
+   "pins": [
+    [
+     46.48,
+     30.73,
+     "ODESA"
+    ]
+   ]
+  },
+  {
+   "country": "RUSSIA",
+   "place": "MOSCOW",
+   "lat": 55.75,
+   "lon": 37.62,
+   "zoom": 2600,
+   "hl": [
+    [
+     "MDA",
+     "blue"
+    ],
+    [
+     "UKR",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "text": "And Moscow has drawn a line. In *August*, a Russian deputy foreign minister said armed action against Transnistria would be treated as *an attack on Russia*. He also called that risk *low*.",
+   "card": "Galuzin: Moscow would respond 'decisively and promptly'",
+   "sources": "TASS · Anadolu"
+  },
+  {
+   "country": "MOLDOVA",
+   "place": "CHIȘINĂU",
+   "lat": 47.01,
+   "lon": 28.86,
+   "zoom": 9000,
+   "hl": [
+    [
+     "MDA",
+     "blue"
+    ],
+    [
+     "UKR",
+     "blue"
+    ],
+    [
+     "ROU",
+     "blue"
+    ]
+   ],
+   "text": "Sunday's winner, *Vitalie Neagu*, took about *73 percent* and wants closer ties with Moscow. Moldova, which wants to join the *EU*, says it *won't recognize* the vote, and wants the troops *out*.",
+   "card": "Neagu 72.8%. Chisinau will not recognize the vote",
+   "sources": "Reuters · TASS",
+   "pins": [
+    [
+     46.84,
+     29.63,
+     "TIRASPOL"
+    ]
+   ]
+  },
+  {
+   "country": "ROMANIA · NATO",
+   "place": "ROMANIA",
+   "lat": 46.2,
+   "lon": 27.0,
+   "zoom": 5200,
+   "hl": [
+    [
+     "ROU",
+     "blue"
+    ],
+    [
+     "MDA",
+     "blue"
+    ],
+    [
+     "UKR",
+     "blue"
+    ]
+   ],
+   "text": "Moldova is *not* in NATO, so *Article 5* doesn't cover it. But *Romania*, next door, is, and *American troops* are based there. Britain's military chief said Monday that Russia almost certainly *does not want war* with NATO.",
+   "card": "UK defence chief: Russia 'almost certainly does not want war with NATO,' but hybrid attacks may grow",
+   "sources": "AP",
+   "pins": [
+    [
+     46.84,
+     29.63,
+     "TIRASPOL"
+    ]
+   ]
+  }
+ ],
+ "outro": "So, should the West push Russia's troops *out of Moldova*, or leave that ammo dump *alone*? Tell me in the comments, and subscribe for a new map every day."
+}
