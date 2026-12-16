@@ -1,0 +1,274 @@
+{
+ "date": "2026-12-16",
+ "slug": "2026-12-16-geo",
+ "format": "explainer",
+ "brand": [
+  "DONBRER",
+  "GEOPOLITICS"
+ ],
+ "handle": "@DonBrerStudios",
+ "tagline": "ONE MAP. ONE STORY. EVERY DAY.",
+ "arcs": false,
+ "hook": [
+  "RUSSIA'S WWII BASE",
+  "IS BEING REBUILT"
+ ],
+ "title": "Russia Is Rebuilding a WWII Island Base 19 Miles From NATO Waters 🇷🇺🇫🇮",
+ "question": "Is this island Russia's shield, or a springboard against NATO?",
+ "intro": "Satellite images show Russia building again on a *World War Two* island base. It's just *nineteen miles* from *NATO* waters.",
+ "stories": [
+  {
+   "country": "GULF OF FINLAND",
+   "place": "MOSHCHNY ISLAND",
+   "lat": 60.0,
+   "lon": 27.83,
+   "zoom": 22000,
+   "hl": [
+    [
+     "FIN",
+     "blue"
+    ],
+    [
+     "EST",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "text": "Look at the map. This is *Finland*, and this is *Estonia*. Both are in *NATO*. And this speck between them is *Moshchny*, a *Russian* island about *45 miles* from *Kotka*, Finland.",
+   "pins": [
+    [
+     60.466,
+     26.946,
+     "KOTKA"
+    ],
+    [
+     60.95,
+     27.6,
+     "FINLAND"
+    ],
+    [
+     59.2,
+     26.9,
+     "ESTONIA"
+    ]
+   ]
+  },
+  {
+   "country": "RUSSIA",
+   "place": "MOSHCHNY ISLAND",
+   "lat": 60.0,
+   "lon": 27.83,
+   "zoom": 34000,
+   "hl": [
+    [
+     "RUS",
+     "red"
+    ],
+    [
+     "FIN",
+     "blue"
+    ],
+    [
+     "EST",
+     "blue"
+    ]
+   ],
+   "text": "In six months, crews have cleared forest, repaired a pier, and added *two buildings* and *two helipads*. The only civilians reported there: a *lighthouse keeper* and a *forest ranger*.",
+   "card": "Satellite images: two new buildings, two helipads, a rebuilt pier",
+   "sources": "Baltic Sentinel · Helsingin Sanomat"
+  },
+  {
+   "country": "FINLAND · USSR",
+   "place": "LAVANSAARI",
+   "lat": 60.0,
+   "lon": 27.83,
+   "zoom": 9000,
+   "hl": [
+    [
+     "FIN",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "text": "This island used to be *Finnish*. In *1939*, *Stalin* demanded it. Talks collapsed, the *Red Army* invaded, and Finland *lost* the island.",
+   "year": "1939",
+   "pins": [
+    [
+     60.17,
+     24.94,
+     "HELSINKI"
+    ],
+    [
+     59.94,
+     30.31,
+     "LENINGRAD"
+    ]
+   ]
+  },
+  {
+   "country": "SOVIET UNION",
+   "place": "SOVIET NAVAL BASE",
+   "lat": 60.0,
+   "lon": 27.83,
+   "zoom": 14000,
+   "hl": [
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "text": "By *1941* it was a *Soviet naval base*, with an airfield and coastal guns. The base moved out in *1945*, leaving little but a radar and a border post.",
+   "year": "1941"
+  },
+  {
+   "country": "RUSSIA",
+   "place": "MOSHCHNY ISLAND",
+   "lat": 60.0,
+   "lon": 27.83,
+   "zoom": 30000,
+   "hl": [
+    [
+     "RUS",
+     "red"
+    ],
+    [
+     "FIN",
+     "blue"
+    ],
+    [
+     "EST",
+     "blue"
+    ]
+   ],
+   "text": "So why come back? Look at what lies behind it. *Ust-Luga* and *Primorsk*, which normally ship about *40 percent* of Russia's *seaborne oil*.",
+   "pins": [
+    [
+     59.68,
+     28.4,
+     "UST-LUGA"
+    ],
+    [
+     60.35,
+     28.62,
+     "PRIMORSK"
+    ]
+   ]
+  },
+  {
+   "country": "ESTONIA · FINLAND",
+   "place": "7-MILE CORRIDOR",
+   "lat": 59.82,
+   "lon": 24.85,
+   "zoom": 30000,
+   "hl": [
+    [
+     "FIN",
+     "blue"
+    ],
+    [
+     "EST",
+     "blue"
+    ]
+   ],
+   "text": "But here's the strangest part. To get out, those ships use a corridor about *seven miles wide* between Finnish and Estonian waters. This month Estonia warned: if Russia attacks a NATO or EU country, that door *closes*.",
+   "pins": [
+    [
+     60.17,
+     24.94,
+     "HELSINKI"
+    ],
+    [
+     59.437,
+     24.754,
+     "TALLINN"
+    ]
+   ]
+  },
+  {
+   "country": "RUSSIA",
+   "place": "MOSCOW",
+   "lat": 55.75,
+   "lon": 37.62,
+   "zoom": 2600,
+   "hl": [
+    [
+     "RUS",
+     "red"
+    ],
+    [
+     "FIN",
+     "blue"
+    ],
+    [
+     "EST",
+     "blue"
+    ]
+   ],
+   "text": "The Kremlin called that *rabid militarism*. And Putin blames NATO. After Finland joined in *2023*, he promised *more troops* near the border.",
+   "card": "Peskov: 'rabid Russophobia and rabid militarism'",
+   "sources": "Meduza · TASS · AFP"
+  },
+  {
+   "country": "GULF OF FINLAND",
+   "place": "MOSHCHNY ISLAND",
+   "lat": 60.0,
+   "lon": 27.83,
+   "zoom": 8500,
+   "hl": [
+    [
+     "RUS",
+     "red"
+    ],
+    [
+     "FIN",
+     "blue"
+    ],
+    [
+     "EST",
+     "blue"
+    ]
+   ],
+   "text": "Moscow hasn't publicly explained the construction. An Estonian security expert says the likely goal is keeping that sea lane *open* in a *crisis*.",
+   "card": "Expert Meelis Oidsalu: likely aim is access for warships and merchant ships in a crisis",
+   "sources": "Baltic Sentinel · Newsweek"
+  },
+  {
+   "country": "FINLAND · NATO",
+   "place": "FINLAND",
+   "lat": 62.0,
+   "lon": 26.5,
+   "zoom": 4200,
+   "hl": [
+    [
+     "FIN",
+     "blue"
+    ],
+    [
+     "EST",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "text": "And *America* is tied in. U.S. forces can use *15 sites* in Finland, and an attack here falls under *Article 5*. Still, Estonia's minister says he sees *no sign* Russia wants to escalate.",
+   "card": "US-Finland defense pact covers 15 sites; no permanent US bases",
+   "sources": "USNI News · Finnish Foreign Ministry",
+   "pins": [
+    [
+     60.0,
+     27.83,
+     "MOSHCHNY"
+    ]
+   ]
+  }
+ ],
+ "outro": "So, is this island Russia's *shield*, or a *springboard* against NATO? Tell me in the comments, and subscribe for a new map every day."
+}
