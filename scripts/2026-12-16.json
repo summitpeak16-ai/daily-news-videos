@@ -1,0 +1,484 @@
+{
+  "date": "2026-12-16",
+  "slug": "2026-12-16-aca-enrollment-deadline-extended",
+  "tag": "POLITICS",
+  "title": "More Time to Sign Up for Obamacare",
+  "subtitle": "Why the enrollment deadline moved, and the fight over fraud and identity checks",
+  "title_caption": "Daily Political Briefing  |  December 16, 2026",
+  "title_narration": "Welcome to today's political briefing. The Trump administration has given Americans one more week to sign up for health insurance that starts on New Year's Day. The move came on deadline day, after complaints that new identity checks and technical problems were slowing people down. Here is what changed, why it happened, and how each side sees the fight over fraud.",
+  "title_shots": [
+    {
+      "type": "capitol",
+      "at": 0,
+      "mood": "dusk"
+    },
+    {
+      "type": "deadline_shift",
+      "at": 1.5,
+      "x": 960,
+      "rows": [
+        {
+          "from": [
+            "DEC",
+            "15"
+          ],
+          "to": [
+            "DEC",
+            "22"
+          ],
+          "label": "FOR COVERAGE THAT STARTS JAN. 1",
+          "at": 1.62
+        }
+      ]
+    },
+    {
+      "type": "enroll_laptop",
+      "at": 2,
+      "check_at": 2.4,
+      "steps": [
+        {
+          "text": "Checking...",
+          "at": 2.55
+        },
+        {
+          "text": "Still checking...",
+          "at": 2.8
+        }
+      ]
+    },
+    {
+      "type": "id_gate",
+      "at": 3,
+      "sign": "ID CHECK"
+    }
+  ],
+  "thumb_line1": "DEC. 22",
+  "thumb_line2": "NEW DEADLINE",
+  "thumb": {
+    "unit": 2,
+    "t": 5
+  },
+  "slides": [
+    {
+      "title": "What Changed",
+      "bullets": [
+        "On Tuesday, Dec. 15, CMS moved the deadline for Jan. 1 coverage from Dec. 15 to Dec. 22",
+        "HealthCare.gov says open enrollment now ends Jan. 31 instead of Jan. 15",
+        "Applies to the 29 states that use the federal marketplace",
+        "States with their own marketplaces set their own dates"
+      ],
+      "caption": "Sources: CMS, HealthCare.gov, Reuters, Wall Street Journal, Bloomberg Law",
+      "narration": "On Tuesday, the federal agency that runs the marketplace said people now have until December twenty second to sign up for coverage that starts January first. The old deadline was that same day, December fifteenth. The government's website also says open enrollment now ends on January thirty first, instead of January fifteenth. The change covers the twenty nine states that use the federal site. Other states run their own marketplaces and set their own dates.",
+      "shots": [
+        {
+          "type": "deadline_shift",
+          "at": 0,
+          "rows": [
+            {
+              "from": [
+                "DEC",
+                "15"
+              ],
+              "to": [
+                "DEC",
+                "22"
+              ],
+              "label": "FOR COVERAGE FROM JAN. 1",
+              "at": 0.35
+            },
+            {
+              "from": [
+                "JAN",
+                "15"
+              ],
+              "to": [
+                "JAN",
+                "31"
+              ],
+              "label": "OPEN ENROLLMENT ENDS",
+              "at": 2.2
+            }
+          ]
+        },
+        {
+          "type": "enroll_laptop",
+          "at": 3,
+          "site": "FEDERAL MARKETPLACE",
+          "done_at": 4.4
+        }
+      ],
+      "facts": [
+        {
+          "text": "New deadline: Dec. 22",
+          "sub": "For coverage that starts January 1",
+          "at": 0,
+          "delay": 1.5
+        },
+        {
+          "text": "Enrollment ends Jan. 31",
+          "sub": "It had been January 15",
+          "at": 2,
+          "delay": 1.5,
+          "color": "2f6f73"
+        },
+        {
+          "text": "29 states use the federal site",
+          "at": 3,
+          "delay": 1
+        }
+      ]
+    },
+    {
+      "title": "Why More Time",
+      "bullets": [
+        "Insurers and agents complained of technology problems in the sign-up process",
+        "Many shoppers must now pass new identity checks",
+        "Steps can include documents, credit-history questions or a face scan",
+        "Brokers say applications that took minutes can now take hours or days"
+      ],
+      "caption": "Sources: Reuters, CBS News / KFF Health News, NPR, Healthcare Dive, Medical Daily",
+      "narration": "Insurers and agents had complained about problems with the technology used to sign people up. This season, many shoppers must clear new identity checks. Some have to upload documents, answer questions about their credit history, or complete a face scan. Customers who use a broker must also approve that broker with a one time code. Brokers say an application that used to take minutes can now take hours, or even days.",
+      "shots": [
+        {
+          "type": "enroll_laptop",
+          "at": 0,
+          "check_at": 1.2,
+          "steps": [
+            {
+              "text": "Upload documents",
+              "at": 2.15
+            },
+            {
+              "text": "Credit history questions",
+              "at": 2.45
+            },
+            {
+              "text": "Face scan",
+              "at": 2.75
+            },
+            {
+              "text": "One-time broker code",
+              "at": 3.5
+            }
+          ]
+        },
+        {
+          "type": "id_gate",
+          "at": 4,
+          "sign": "ID CHECK",
+          "slow_at": 4.35
+        }
+      ],
+      "facts": [
+        {
+          "text": "Tech problems during sign-up",
+          "at": 0,
+          "delay": 0.8,
+          "sub": "Reported by insurers and agents"
+        },
+        {
+          "text": "New identity checks this season",
+          "at": 1,
+          "delay": 0.8,
+          "color": "2f6f73"
+        },
+        {
+          "text": "From minutes to hours or days",
+          "sub": "How brokers describe applications",
+          "at": 4,
+          "delay": 1.5
+        }
+      ]
+    },
+    {
+      "title": "The Case for Tighter Checks",
+      "bullets": [
+        "The administration says the rules stop improper and unauthorized sign-ups",
+        "In September it announced the removal of about 760,000 people",
+        "Vance: making sure people receiving subsidies are entitled to them",
+        "GAO said in July that federal controls on brokers were insufficient"
+      ],
+      "caption": "Sources: The Hill, NPR, CBS News / KFF Health News, Texas Tribune, GAO",
+      "narration": "The administration says the checks are needed to stop fraud. In September, officials announced they were removing about seven hundred sixty thousand people from coverage, saying those sign-ups were not authorized. Vice President J D Vance said the goal is to make sure people who receive subsidies are entitled to them. And in July, a federal watchdog, the Government Accountability Office, found the government's controls were not strong enough to stop unauthorized activity by dishonest brokers.",
+      "shots": [
+        {
+          "type": "id_gate",
+          "at": 0,
+          "sign": "REVIEW",
+          "flag_at": 1.15,
+          "count": 760000,
+          "count_label": "PEOPLE REMOVED"
+        },
+        {
+          "type": "law_building",
+          "at": 2,
+          "doc_at": 3.1,
+          "check_at": 99,
+          "doc_title": "AUDIT"
+        }
+      ],
+      "facts": [
+        {
+          "text": "About 760,000 people removed",
+          "sub": "Announced in September 2026",
+          "at": 1,
+          "delay": 1.5
+        },
+        {
+          "text": "Watchdog: controls too weak",
+          "sub": "GAO report on brokers, July 2026",
+          "at": 3,
+          "delay": 1.5,
+          "color": "2f6f73"
+        }
+      ]
+    },
+    {
+      "title": "A Separate Outage",
+      "bullets": [
+        "On Dec. 10, marketplaces in nine states went offline",
+        "They share a technology vendor, Vimo, which reported unusual activity",
+        "The cause was still under investigation; HealthCare.gov stayed online",
+        "Georgia, Minnesota and Pennsylvania moved to Dec. 22, Illinois to Dec. 31"
+      ],
+      "caption": "Sources: Wall Street Journal, healthinsurance.org, Health Exec, Axios",
+      "narration": "A separate problem hit states that run their own sites. On December tenth, marketplaces in nine states went offline after unusual activity at a shared technology company. The cause was still being investigated, and the company said it did not believe customer data was compromised. The federal site stayed online. Georgia, Minnesota and Pennsylvania moved their deadlines to December twenty second, and Illinois moved its deadline to December thirty first.",
+      "shots": [
+        {
+          "type": "enroll_laptop",
+          "at": 0,
+          "site": "STATE MARKETPLACE",
+          "offline_at": 1.1
+        },
+        {
+          "type": "states_map",
+          "at": 4,
+          "view": [
+            -90,
+            38.5,
+            1.0
+          ],
+          "view_to": [
+            -88,
+            38.5,
+            1.15
+          ],
+          "states": [
+            {
+              "name": "Georgia",
+              "label": "DEC. 22",
+              "color": "teal",
+              "at": 4.0,
+              "dx": 270,
+              "dy": 90
+            },
+            {
+              "name": "Minnesota",
+              "label": "DEC. 22",
+              "color": "teal",
+              "at": 4.2,
+              "dx": -330,
+              "dy": 130
+            },
+            {
+              "name": "Pennsylvania",
+              "label": "DEC. 22",
+              "color": "teal",
+              "at": 4.4,
+              "dx": 230,
+              "dy": -170
+            },
+            {
+              "name": "Illinois",
+              "label": "DEC. 31",
+              "color": "brick",
+              "at": 4.7,
+              "dx": -300,
+              "dy": 130
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "text": "Nine state marketplaces offline",
+          "sub": "Outage began December 10",
+          "at": 1,
+          "delay": 1.2
+        },
+        {
+          "text": "Federal site stayed online",
+          "at": 3,
+          "delay": 0.3,
+          "color": "2f6f73"
+        }
+      ]
+    },
+    {
+      "title": "Fewer People, Higher Prices",
+      "bullets": [
+        "KFF: individual market fell from 25.2 million to about 20 million in a year",
+        "Enhanced federal subsidies expired at the end of 2025",
+        "Benchmark premiums rose an average 26% for 2026 and 13% for 2027",
+        "Analysts point to several causes at once"
+      ],
+      "caption": "Sources: KFF, Axios, Healthcare Dive, Associated Press",
+      "narration": "All of this comes as fewer people buy their own coverage. The health research group K F F estimates that market shrank by about five million people in a year, to roughly twenty million. Extra federal subsidies expired at the end of twenty twenty five. Average benchmark premiums jumped twenty six percent for twenty twenty six, and another thirteen percent for twenty twenty seven. Analysts point to several causes at once, including higher costs and the fraud crackdown.",
+      "shots": [
+        {
+          "type": "headcount",
+          "at": 0,
+          "heading": "PEOPLE WHO BUY THEIR OWN COVERAGE",
+          "drop_at": 1.4,
+          "about": "~20"
+        },
+        {
+          "type": "premium_bars",
+          "at": 2,
+          "heading": "AVERAGE BENCHMARK PREMIUM",
+          "ticket_at": 2,
+          "credit_at": 2.5,
+          "credit": "EXTRA SUBSIDIES",
+          "credit_sub": "EXPIRED END OF 2025",
+          "bars": [
+            {
+              "label": "2025",
+              "v": 1.0,
+              "at": 2.1
+            },
+            {
+              "label": "2026",
+              "v": 1.26,
+              "tag": "+26%",
+              "at": 3.2
+            },
+            {
+              "label": "2027",
+              "v": 1.424,
+              "tag": "+13%",
+              "at": 3.7
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "text": "About 5 million fewer in a year",
+          "sub": "KFF estimate, Sept. 2025 to Sept. 2026",
+          "at": 1,
+          "delay": 1.5
+        },
+        {
+          "text": "Premiums: +26%, then +13%",
+          "sub": "Average benchmark plan, 2026 and 2027",
+          "at": 3,
+          "delay": 2.0,
+          "color": "2f6f73"
+        }
+      ]
+    },
+    {
+      "title": "What Comes Next",
+      "bullets": [
+        "Democrats take control of Congress in January and vow to restore the subsidies",
+        "That would also need President Trump's signature; he opposed an extension in 2025",
+        "CBO (2025): a permanent extension adds $350 billion to deficits over ten years",
+        "CBO: 3.8 million more people would have insurance in 2035"
+      ],
+      "caption": "Sources: CNBC, CBS News, Congressional Budget Office, Yahoo Finance",
+      "narration": "Next month, the fight moves to Congress. Democrats take control in January, and their leaders have vowed to bring back the extra subsidies. That would also need President Trump's signature, and he and most Republicans objected to an extension last year. The Congressional Budget Office estimated that making them permanent would add three hundred fifty billion dollars to deficits over ten years, and that three point eight million more people would have insurance in twenty thirty five.",
+      "shots": [
+        {
+          "type": "capitol",
+          "at": 0,
+          "mood": "day",
+          "calendar": [
+            "NEW CONGRESS",
+            "JAN"
+          ],
+          "calendar_at": 0.4
+        },
+        {
+          "type": "crossroads",
+          "at": 2,
+          "left": "RESTORE",
+          "right": "LET IT END",
+          "cargo": "EXTRA SUBSIDIES",
+          "roll_at": 2,
+          "ask_at": 2.5
+        },
+        {
+          "type": "balance_pans",
+          "at": 3,
+          "left": [
+            "$350 BILLION",
+            "added to deficits, 10 years"
+          ],
+          "right": [
+            "3.8 MILLION",
+            "more insured in 2035"
+          ],
+          "left_at": 3.35,
+          "right_at": 3.75,
+          "heading": "CBO ESTIMATE, 2025"
+        }
+      ],
+      "facts": [
+        {
+          "text": "Democrats vow to restore subsidies",
+          "at": 1,
+          "delay": 0.8
+        },
+        {
+          "text": "Would need Trump's signature",
+          "at": 2,
+          "delay": 0.8,
+          "color": "2f6f73"
+        }
+      ]
+    }
+  ],
+  "debate": {
+    "title": "Supporters vs Critics",
+    "left_head": "FOR TIGHTER CHECKS",
+    "left": [
+      "Stops unauthorized sign-ups",
+      "Protects taxpayer money",
+      "Subsidies go to those eligible"
+    ],
+    "right_head": "CRITICS SAY",
+    "right": [
+      "Eligible people get stuck",
+      "Hardest on low-income buyers",
+      "Target bad brokers instead"
+    ],
+    "caption": "Sources: The Hill, Texas Tribune, CBS News / KFF Health News, Healthcare Dive",
+    "narration": "Supporters, including Vice President Vance and Medicare administrator Mehmet Oz, say tighter checks stop unauthorized sign-ups, protect taxpayers, and keep subsidies for people who truly qualify. Critics, including some Democrats, insurance brokers and consumer advocates, say eligible people are getting stuck, and that lower income customers are hit hardest. Some brokers say the government should focus on the people behind bad enrollments. Some conservative groups back fighting fraud, but also asked for more time.",
+    "left_at": 0,
+    "right_at": 1
+  },
+  "closing": {
+    "question": "Do tougher identity checks protect the system, or keep eligible people out?",
+    "caption": "Next: the December 22 deadline, and a new Congress in January",
+    "narration": "Next, watch the new December twenty second deadline, and the first national sign-up numbers, which the government has not yet released. So what do you think? Do tougher identity checks protect the system, or do they keep eligible people out? Let us know in the comments, and subscribe for a balanced political briefing every day.",
+    "question_at": 1
+  },
+  "sources": [
+    "HealthCare.gov - Dates and deadlines (checked Dec. 16, 2026) - https://www.healthcare.gov/quick-guide/dates-and-deadlines/",
+    "Reuters via AOL - Trump administration to extend Affordable Care Act enrollment period (Dec. 15, 2026) - https://www.aol.com/articles/trump-administration-extend-affordable-care-220333000.html",
+    "Bloomberg Law - Trump Extends Obamacare Enrollment Amid New Security Troubles (Dec. 15, 2026) - https://news.bloomberglaw.com/health-law-and-business/trump-extends-obamacare-enrollment-amid-new-security-troubles",
+    "Yahoo Finance / The Fiscal Times - Trump Administration to Extend ACA Enrollment Period (Dec. 15, 2026) - https://finance.yahoo.com/healthcare/articles/trump-administration-extend-aca-enrollment-235205284.html",
+    "CBS News / KFF Health News - ACA sign-ups expected to decline again (Dec. 8, 2026) - https://www.cbsnews.com/news/aca-open-enrollment-expected-decline-anti-fraud-hurdles/",
+    "Healthcare Dive - Early signs of ACA enrollment losses (Dec. 15, 2026) - https://www.healthcaredive.com/news/early-signs-of-aca-enrollment-losses-as-us-hits-deadline-for-jan-1-coverag/877200/",
+    "Axios - ACA enrollment deadline (Dec. 15, 2026) - https://www.axios.com/2026/12/15/aca-obamacare-enrollment-deadline-health-insurnace",
+    "The Hill - Vance-led task force set to remove 750K ObamaCare enrollees (Sept. 22, 2026) - https://thehill.com/policy/healthcare/6104381-vance-oz-aca-obamacare-crackdown/",
+    "NPR - Trump administration to remove 760,000 ACA enrollees (Sept. 23, 2026) - https://www.npr.org/2026/09/23/g-s1-144623/trump-affordable-care-act",
+    "Texas Tribune via KPRC - New ACA identity checks delay enrollment (Nov. 24, 2026) - https://www.click2houston.com/news/texas/2026/11/24/new-aca-identity-checks-delay-health-insurance-enrollment/",
+    "GAO - CMS Needs Stronger Controls (GAO-26-108297, July 13, 2026) - https://www.gao.gov/products/gao-26-108297",
+    "healthinsurance.org - States that extended deadlines due to outages (Dec. 15, 2026) - https://www.healthinsurance.org/faqs/which-states-have-extended-their-aca-enrollment-deadlines-due-to-marketplace-outages/",
+    "Health Exec - State-run health exchanges hit by disruptions (Dec. 15, 2026) - https://healthexec.com/topics/health-it/cybersecurity/state-run-health-exchanges-hit-disruptions-enrollment-deadlines-are-extended",
+    "KFF - 9 Things to Watch for the 2027 ACA Open Enrollment Period (Nov. 6, 2026) - https://www.kff.org/affordable-care-act/9-things-to-watch-for-the-2027-aca-open-enrollment-period/",
+    "CNBC - Obamacare subsidies could return in 2027 (Nov. 30, 2026) - https://www.cnbc.com/2026/11/30/obamacare-aca-subsidies-democrats-trump-republicans-2027.html",
+    "Congressional Budget Office - Estimated Effects of Enacting Selected Health Coverage Policies (Sept. 18, 2025) - https://www.cbo.gov/publication/61734"
+  ]
+}

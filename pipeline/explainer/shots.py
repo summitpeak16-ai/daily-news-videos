@@ -3140,7 +3140,214 @@ def court_order_shot(ctx, S):
     layer(ctx, S, 1.0, m, push=0.05)
 
 
+# =============================== HEALTH COVERAGE / SIGN-UPS ===============================
+def _warn(ctx, x, y, r, c):
+    poly(ctx, [(x, y - r), (x + r * 1.05, y + r * 0.8), (x - r * 1.05, y + r * 0.8)], c)
+    frect(ctx, x - r * 0.08, y - r * 0.4, r * 0.16, r * 0.65, P["white"], r=r * 0.06); circle(ctx, x, y + r * 0.5, r * 0.1, P["white"])
+
+
+def enroll_laptop_shot(ctx, S):
+    """Sign-up website on a big laptop: three plan cards pop in while a shopper watches. At p['check_at'] an identity window
+    p['window'] (default "VERIFY YOUR IDENTITY") opens; p['steps'] [{"text", "at"}] appear with spinners (p['tick']=true turns them to checks).
+    At clock_at a fast clock pops up; offline_at greys the page with a warning and p['offline'] (default "TEMPORARILY OFFLINE");
+    done_at shows a green check p['done'] (default "ENROLLED"). p['site'] page header, p['x'] laptop centre (default 1335)."""
+    frect(ctx, -300, -300, W + 600, H + 600, hx("e3dcc4"))
+    cx = S.p.get("x", 1335); ck, off, dn, cl = _at(S, "check_at"), _at(S, "offline_at"), _at(S, "done_at"), _at(S, "clock_at")
+    def bg():
+        frect(ctx, 90, 300, 300, 320, P["white"], r=6); frect(ctx, 106, 316, 268, 288, P["sky"])
+        ctx.save(); ctx.rectangle(106, 316, 268, 288); ctx.clip(); cloud(ctx, 90 + (S.t * 14) % 380, 400, 0.6); frect(ctx, 100, 540, 280, 80, P["sage"]); ctx.restore()
+        frect(ctx, 234, 316, 12, 288, P["white"])
+    layer(ctx, S, 0.4, bg)
+    def m():
+        frect(ctx, -300, 890, W + 600, 500, P["wood"]); frect(ctx, -300, 890, W + 600, 16, shade(P["wood"], 1.2))
+        person(ctx, cx - 700, 1080, 1.75, suit=P["teal"], t=S.t, seed=61, hairstyle=1, la=(0.3, 0.6), legs=False,
+               ra=(1.0 + 0.12 * math.sin(S.t * 2), 0.5) if S.lt < min(ck, off) else (0.5, 1.9 + 0.1 * math.sin(S.t * 2.4)))
+        frect(ctx, -300, 925, W + 600, 500, P["wood"])
+        ctx.save(); ctx.translate(cx, 925); ctx.scale(0.9, 0.9); ctx.translate(-cx, -925)
+        X, Y, SW, SH = cx - 500, 170, 1000, 660
+        frect(ctx, X - 24 + 10, Y - 24 + 14, SW + 48, SH + 48, P["shadow"], 0.2, r=24); frect(ctx, X - 24, Y - 24, SW + 48, SH + 48, P["ink"], r=24)
+        poly(ctx, [(X - 40, Y + SH + 24), (X + SW + 40, Y + SH + 24), (X + SW + 110, 925), (X - 110, 925)], P["grey"]); frect(ctx, X - 110, 922, SW + 220, 18, P["grey2"], r=8)
+        for r in range(3): frect(ctx, X - 5 - r * 22, Y + SH + 36 + r * 12, SW + 10 + r * 44, 7, P["grey2"], r=3)
+        ctx.save(); ctx.rectangle(X, Y, SW, SH); ctx.clip()
+        frect(ctx, X, Y, SW, SH, P["white"]); frect(ctx, X, Y, SW, 84, P["teal"])
+        text(ctx, S.p.get("site", "HEALTH PLAN MARKETPLACE"), X + 36, Y + 56, 40, P["white"])
+        for i, (nm, c) in enumerate((("BRONZE", P["rose"]), ("SILVER", P["grey"]), ("GOLD", P["gold"]))):
+            k = back(prog(S.lt, 0.3 + i * 0.3, 0.5)); x = X + 180 + i * 320; y = Y + 350
+            if k <= 0: continue
+            ctx.save(); ctx.translate(x, y); ctx.scale(k, k)
+            frect(ctx, -140, -210, 280, 430, P["paper"], r=14); frect(ctx, -140, -210, 280, 76, c, r=14); text(ctx, nm, 0, -158, 38, P["ink"], align="center")
+            frect(ctx, -16, -100, 32, 96, P["brick"], r=5); frect(ctx, -48, -68, 96, 32, P["brick"], r=5)
+            for q in range(3): frect(ctx, -100, 36 + q * 34, 200 - q * 36, 12, P["stone2"], r=6)
+            frect(ctx, -90, 148, 180, 48, P["teal2"], r=24); text(ctx, "CHOOSE", 0, 182, 28, P["white"], align="center"); ctx.restore()
+        a = ss(prog(S.lt, ck, 0.4))
+        if a > 0:
+            frect(ctx, X, Y, SW, SH, P["ink"], 0.55 * a); ctx.save(); ctx.translate(cx, Y + SH / 2 + (1 - eo(prog(S.lt, ck, 0.6))) * 600)
+            st = S.p.get("steps", []); frect(ctx, -380, -270, 760, 540, P["white"], r=16); frect(ctx, -380, -270, 760, 84, P["navy2"], r=16)
+            text(ctx, S.p.get("window", "VERIFY YOUR IDENTITY"), 0, -214, 42, P["white"], align="center")
+            for i, q in enumerate(st[:4]):
+                kk = back(prog(S.lt, S.bt(q["at"]), 0.45))
+                if kk <= 0: continue
+                yy = -125 + i * 98; frect(ctx, -340, yy - 40, 680 * min(kk, 1), 78, P["cream"], r=10); text(ctx, q["text"], -230, yy + 14, 38, P["ink"], a=min(kk, 1))
+                if S.p.get("tick") and S.lt > S.bt(q["at"]) + 1.2: circle(ctx, -288, yy, 26, P["teal"]); check_mark(ctx, -289, yy, 0.75, c=P["white"])
+                else:
+                    for d in range(8):
+                        an = d * math.pi / 4; circle(ctx, -288 + 22 * math.cos(an), yy + 22 * math.sin(an), 5, P["brick"], 0.2 + 0.8 * (((d / 8) - S.t * 0.9) % 1))
+            ctx.restore()
+        o = ss(prog(S.lt, off, 0.5))
+        if o > 0:
+            frect(ctx, X, Y, SW, SH, hx("d8d2c6"), 0.94 * o)
+            if (S.lt - off) < 1.0 and int(S.lt * 14) % 2:
+                for q in range(6): frect(ctx, X, Y + (q * 137 + int(S.lt * 40) * 53) % SH, SW, 12, P["ink"], 0.25)
+            _warn(ctx, cx, Y + 250, 110 * (1 + 0.04 * math.sin(S.t * 4)), P["brick"]); text(ctx, S.p.get("offline", "TEMPORARILY OFFLINE"), cx, Y + 460, 58, P["ink"], align="center", a=o)
+            for d in range(3): circle(ctx, cx - 40 + d * 40, Y + 530, 10, P["grey2"], 0.3 + 0.7 * (int(S.t * 2) % 3 == d))
+        g = back(prog(S.lt, dn, 0.5))
+        if g > 0:
+            frect(ctx, X, Y, SW, SH, P["white"], min(1, g)); ctx.save(); ctx.translate(cx, Y + 290); ctx.scale(g, g); circle(ctx, 0, 0, 130, P["teal"]); check_mark(ctx, -2, 0, 3.6, c=P["white"]); ctx.restore()
+            text(ctx, S.p.get("done", "ENROLLED"), cx, Y + 540, 72, P["teal"], align="center", a=min(1, g))
+        ctx.restore(); ctx.restore()
+        kc = back(prog(S.lt, cl, 0.5))
+        if kc > 0: clock(ctx, cx + 480, 250, 120 * kc, S.t, 4.5)
+    layer(ctx, S, 1.0, m, push=0.04, focus=(cx, 520))
+
+
+def deadline_shift_shot(ctx, S):
+    """Deadlines moving on a wall: each row slides a marker from an old calendar page (struck out) to a new one.
+    p['rows'] (1-2) [{"from": ["DEC","15"], "to": ["DEC","22"], "label": "COVERAGE FROM JAN 1", "at": 0}]; p['x'] centre (default 1290)."""
+    frect(ctx, -300, -300, W + 600, H + 600, P["cream"])
+    layer(ctx, S, 0.3, lambda: [frect(ctx, x, -300, 60, H + 600, P["paper"]) for x in range(-240, W + 300, 150)])
+    rows = S.p.get("rows", []); cx = S.p.get("x", 1290); ys = [330] if len(rows) == 1 else [140, 560]; s = 1.5 if len(rows) == 1 else 1.2
+    def m():
+        for i, r in enumerate(rows[:2]):
+            ka = back(prog(S.lt, 0.2 + i * 0.3, 0.5)); t0 = S.bt(r.get("at", i)); u = ss(prog(S.lt, t0, 1.3)); y = ys[i]
+            if ka <= 0: continue
+            xa, xb = cx - 330, cx + 330; mid = y + 100 * s
+            ctx.save(); ctx.translate(xa, y); ctx.scale(ka, ka); calendar(ctx, 0, 0, s, *r["from"], c=P["grey2"]); ctx.restore()
+            if u > 0:
+                x1, x2 = xa + 135 * s, lerp(xa + 135 * s, xb - 150 * s, u)
+                line(ctx, x1, mid, x2, mid, P["ochre2"], 16); poly(ctx, [(x2 + 36, mid), (x2 - 8, mid - 32), (x2 - 8, mid + 32)], P["ochre2"])
+                v = ss(prog(S.lt, t0, 0.5)); line(ctx, xa - 95 * s, y + 195 * s, xa - 95 * s + 190 * s * v, y + 195 * s - 120 * s * v, P["brick"], 12)
+            kb = back(prog(S.lt, t0 + 1.0, 0.55))
+            if kb > 0:
+                ctx.save(); ctx.translate(xb, y + 100 * s); ctx.scale(kb, kb); ctx.rotate(0.02 * math.sin(S.t * 2)); calendar(ctx, 0, -100 * s, s, *r["to"], c=P["teal"]); ctx.restore()
+            tx = r.get("label", ""); w = text_w(ctx, tx, 38) + 60; a = min(1, ka)
+            frect(ctx, cx - w / 2, y + 228 * s, w, 62, P["navy2"], a, r=31); text(ctx, tx, cx, y + 228 * s + 45, 38, P["white"], align="center", a=a)
+    layer(ctx, S, 1.0, m, push=0.04)
+
+
+def id_gate_shot(ctx, S):
+    """Checkpoint for applications: a queue of people holding forms walks through an ID-check arch one by one. At slow_at the queue
+    stops and a clock pops up. From flag_at flagged paper forms (no faces) fly off into a bin p['bin'] (default "CANCELED") while a
+    counter p['count'] + p['count_label'] ticks up. p['sign'] arch label."""
+    sky(ctx, P["sky"], P["sky2"]); layer(ctx, S, 0.2, lambda: drift_clouds(ctx, S, 230, 4, 12, 0.7))
+    sl, fl = _at(S, "slow_at"), _at(S, "flag_at"); gx = 1080
+    layer(ctx, S, 0.5, lambda: hills(ctx, 820, 30, P["hill"], 8))
+    def m():
+        ground(ctx, 880, P["stone2"]); frect(ctx, -300, 880, W + 600, 12, shade(P["stone2"], 0.85))
+        review = fl < 1e8  # review mode: the queue waits at the arch so no person is shown as flagged
+        wt = 0 if review else min(S.lt, sl); sp = 250; move = wt * 75; walking = S.lt < sl and not review
+        frect(ctx, gx - 130, 470, 34, 410, P["navy"]); n = 12
+        for i in range(n):
+            x = gx - 700 + move - (i - 4) * sp + 30
+            if -150 < x < (gx - 60 if review else W + 150):
+                hb, hf = person(ctx, x, 885, 1.12, suit=[P["teal"], P["brick"], P["ochre2"], P["navy2"], P["sage2"]][i % 5], t=S.t, seed=70 + i, walk=S.lt * 5 + i if walking else None,
+                                hairstyle=i % 2, skirt=i % 3 == 1, ra=(0.6, 1.1))
+                paper_sheet(ctx, hf[0] - 10, hf[1] - 48, 46, 58, 0.06, 3)
+        frect(ctx, gx + 96, 470, 34, 410, P["navy"]); frect(ctx, gx - 170, 380, 340, 100, P["navy2"], r=12)
+        text(ctx, S.p.get("sign", "ID CHECK"), gx, 450, 54, P["white"], align="center")
+        by = 500 + 170 * (1 + math.sin(S.t * 3)); frect(ctx, gx - 96, by, 192, 8, P["gold"], 0.8); frect(ctx, gx - 96, by - 30, 192, 30, P["gold"], 0.15)
+        kc = back(prog(S.lt, sl, 0.5))
+        if kc > 0: clock(ctx, gx, 250, 95 * kc, S.t, 4)
+        if fl < 1e8:
+            ka = back(prog(S.lt, fl - 0.5, 0.5)); bx = 1570
+            for q in range(26):
+                t0 = fl + q * 0.22; u = prog(S.lt, t0, 1.0)
+                if 0 < u < 1:
+                    x = lerp(gx, bx, u); y = lerp(640, 690, u) - 110 * math.sin(math.pi * u)
+                    paper_sheet(ctx, x, y, 84, 108, 0.5 * math.sin(u * 5 + q), 0); text(ctx, "?", x, y + 22, 62, P["brick"], align="center")
+            if ka > 0:
+                ctx.save(); ctx.translate(bx, 880); ctx.scale(ka, ka); frect(ctx, -170, -200, 340, 200, P["brick2"], r=10); frect(ctx, -186, -216, 372, 34, P["brick"], r=8)
+                text(ctx, S.p.get("bin", "CANCELED"), 0, -84, 50, P["white"], align="center")
+                if "count" in S.p:
+                    v = int(S.p["count"] * eo(prog(S.lt, fl, 3.5))); v = v // 1000 * 1000 if v < S.p["count"] else v
+                    frect(ctx, -250, -640, 500, 200, P["white"], r=14); text(ctx, f"{v:,}", 0, -540, 100, P["brick2"], align="center", family="Gelasio"); text(ctx, S.p.get("count_label", "PEOPLE"), 0, -476, 36, P["grey2"], align="center")
+                ctx.restore()
+    layer(ctx, S, 1.0, m, push=0.04)
+
+
+def headcount_shot(ctx, S):
+    """Enrollment drop as people: p['n'] small figures on a paper board (default 25, one per million); from drop_at the last p['lost']
+    turn into dashed outlines while the counter runs p['a'] -> p['b'] (p['unit'] "MILLION PEOPLE"). p['heading'], p['note'] (scale line)."""
+    frect(ctx, -300, -300, W + 600, H + 600, P["paper"])
+    layer(ctx, S, 0.3, lambda: [line(ctx, -300, y, W + 300, y, P["cream"], 18) for y in range(0, H, 60)])
+    n, lost = S.p.get("n", 25), S.p.get("lost", 5); d0 = _at(S, "drop_at"); bx, by, bw, bh = 800, 110, 1040, 870
+    def m():
+        frect(ctx, bx + 12, by + 14, bw, bh, P["shadow"], 0.2, r=10); frect(ctx, bx, by, bw, bh, P["white"], r=10); frect(ctx, bx, by, bw, 92, P["navy2"], r=10); frect(ctx, bx, by + 72, bw, 20, P["navy2"])
+        text(ctx, S.p.get("heading", "ENROLLMENT"), bx + bw / 2, by + 62, 42, P["white"], align="center", family="Gelasio")
+        for i in range(n):
+            k = back(prog(S.lt, 0.2 + i * 0.05, 0.4)); r_, c_ = divmod(i, 9); x = bx + 120 + c_ * 100; y = by + 290 + r_ * 175
+            if k <= 0: continue
+            g = prog(S.lt, d0 + (i - (n - lost)) * 0.45, 0.7) if i >= n - lost else 0
+            if g < 1:
+                ctx.save(); ctx.push_group(); person(ctx, x, y + (1 - min(k, 1)) * 20, 0.66, suit=[P["teal"], P["brick"], P["ochre2"], P["navy2"], P["sage2"]][i % 5], t=S.t, seed=i, hairstyle=i % 2, skirt=i % 3 == 1)
+                ctx.pop_group_to_source(); ctx.paint_with_alpha(min(1, k) * (1 - g)); ctx.restore()
+            if g > 0:
+                ctx.save(); ctx.set_dash([9, 8]); ctx.set_line_width(4); circle_y = y - 145; ctx.new_sub_path(); ctx.arc(x, circle_y, 18, 0, 2 * math.pi); col(ctx, P["grey"], g); ctx.stroke(); rrect(ctx, x - 24, circle_y + 24, 48, 118, 16); ctx.stroke(); ctx.restore()
+        u = ss(prog(S.lt, d0, lost * 0.45 + 0.7)); v = lerp(S.p.get("a", 25.2), S.p.get("b", 20.0), u)
+        text(ctx, f"{v:.1f}" if 0 < u < 1 or not S.p.get("about") or u == 0 else S.p["about"], bx + 340, by + bh - 70, 120, P["brick2"] if u > 0 else P["teal"], align="center", family="Gelasio")
+        text(ctx, S.p.get("unit", "MILLION PEOPLE"), bx + 530, by + bh - 110, 38, P["ink"]); text(ctx, S.p.get("note", "Each figure = 1 million"), bx + 530, by + bh - 66, 28, P["grey2"], bold=False)
+    layer(ctx, S, 1.0, m, push=0.04, focus=(1320, 540))
+
+
+def premium_bars_shot(ctx, S):
+    """Price bars built to scale from coins: p['bars'] [{"label": "2025", "v": 1.0, "tag": "", "at": 0}, ...] (v relative to the first bar) rise
+    with a tag (e.g. "+26%"). At credit_at a discount ticket p['credit'] tears in two and falls away. p['heading']."""
+    frect(ctx, -300, -300, W + 600, H + 600, hx("dfe3d2")); layer(ctx, S, 0.3, lambda: [circle(ctx, x, 300, 260, hx("e6e9db")) for x in (200, 900, 1600)])
+    bars = S.p.get("bars", []); cr = _at(S, "credit_at"); x0 = S.p.get("x", 1330)
+    def m():
+        frect(ctx, -300, 900, W + 600, 500, P["wood"]); frect(ctx, -300, 900, W + 600, 14, shade(P["wood"], 1.2))
+        w = text_w(ctx, S.p.get("heading", "AVERAGE PREMIUM"), 40) + 70; frect(ctx, x0 - w / 2, 80, w, 70, P["navy2"], r=12); text(ctx, S.p.get("heading", "AVERAGE PREMIUM"), x0, 129, 40, P["white"], align="center")
+        for i, b in enumerate(bars):
+            t0 = S.bt(b.get("at", i)); u = eo(prog(S.lt, t0, 1.2)); x = x0 + (i - (len(bars) - 1) / 2) * 290; h = 400 * b["v"] * u
+            if u <= 0: continue
+            frect(ctx, x - 92, 900 - h, 184, h, [P["teal"], P["ochre2"], P["brick"]][i % 3], r=8)
+            ctx.save(); ctx.rectangle(x - 92, 900 - h, 184, h); ctx.clip()
+            for q in range(14): coin(ctx, x, 860 - q * 66, 24, a=0.55)
+            ctx.restore(); text(ctx, b["label"], x, 962, 50, P["white"], align="center", a=min(1, u * 2))
+            k = back(prog(S.lt, t0 + 0.8, 0.45))
+            if b.get("tag") and k > 0: ctx.save(); ctx.translate(x, 900 - h - 52); ctx.scale(k, k); frect(ctx, -84, -38, 168, 74, P["white"], r=12); text(ctx, b["tag"], 0, 18, 52, P["brick2"], align="center"); ctx.restore()
+        if cr < 1e8:
+            a = back(prog(S.lt, S.bt(S.p.get("ticket_at", 0)) + 0.2, 0.5)); g = prog(S.lt, cr, 1.6); g2 = g * g
+            for q in (-1, 1):
+                if a <= 0 or g >= 1: continue
+                ctx.save(); ctx.translate(430 + q * g * 120, 560 + g2 * 700); ctx.rotate(-0.05 + q * g * 0.7); ctx.scale(a, a)
+                zz = [(0, -110)] + [(10 * (1 if j % 2 else -1), -110 + j * 27.5) for j in range(1, 8)] + [(0, 110)]
+                ctx.move_to(*zz[0]); [ctx.line_to(*z) for z in zz[1:]]; ctx.line_to(q * 290, 110); ctx.line_to(q * 290, -110); ctx.close_path(); ctx.clip()
+                frect(ctx, -280, -105, 560, 210, P["gold"], r=16); ctx.set_dash([12, 10]); rrect(ctx, -262, -88, 524, 176, 10); ctx.set_line_width(4); col(ctx, P["ochre2"]); ctx.stroke(); ctx.set_dash([])
+                text(ctx, S.p.get("credit", "EXTRA SUBSIDY"), 0, 4, 54, P["ink"], align="center"); text(ctx, S.p.get("credit_sub", "ENDED DEC. 2025"), 0, 56, 32, P["ink"], align="center"); ctx.restore()
+    layer(ctx, S, 1.0, m, push=0.04)
+
+
+def balance_pans_shot(ctx, S):
+    """Trade-off on a balance scale: p['left'] / p['right'] ["BIG", "small"] drop onto the pans at left_at / right_at; the scale ends level (no side
+    is shown as heavier). p['heading'] plate on top."""
+    frect(ctx, -300, -300, W + 600, H + 600, P["paper"]); layer(ctx, S, 0.3, lambda: (circle(ctx, W / 2, 560, 440, P["cream"]), circle(ctx, W / 2, 560, 310, shade(P["cream"], 1.03))))
+    la, ra = S.bt(S.p.get("left_at", 0)), S.bt(S.p.get("right_at", 1))
+    def m():
+        a, b = ss(prog(S.lt, la + 0.5, 0.7)), ss(prog(S.lt, ra + 0.5, 0.9)); tilt = -0.14 * (a - b) + 0.012 * math.sin(S.t * 1.4)
+        pans = balance(ctx, W / 2, 990, 1.55, tilt, S.t)
+        for (px, py), k0, (big, small), c in zip(pans, (la, ra), (S.p["left"], S.p["right"]), (P["brick"], P["teal"])):
+            k = prog(S.lt, k0, 0.6)
+            if k <= 0: continue
+            ctx.save(); ctx.translate(px, py - (1 - k * k) * 700); frect(ctx, -265, -178, 540, 170, P["shadow"], 0.15, r=14); frect(ctx, -270, -184, 540, 170, c, r=14)
+            text(ctx, big, 0, -98, 62, P["white"], align="center"); text(ctx, small, 0, -44, 38, P["white"], align="center", bold=False); ctx.restore()
+        h = S.p.get("heading", "")
+        if h: w = text_w(ctx, h, 42) + 70; hx_ = S.p.get("heading_x", 1400); frect(ctx, hx_ - w / 2, 130, w, 74, P["navy2"], r=12); text(ctx, h, hx_, 182, 42, P["white"], align="center")
+    layer(ctx, S, 1.0, m, push=0.03)
+
+
 SHOTS = {
+    "balance_pans": balance_pans_shot,
+    "enroll_laptop": enroll_laptop_shot, "deadline_shift": deadline_shift_shot, "id_gate": id_gate_shot, "headcount": headcount_shot, "premium_bars": premium_bars_shot,
     "classroom": classroom_shot, "states_map": states_map_shot, "legal_blocks": legal_blocks_shot, "court_order": court_order_shot,
     "resort": resort_shot, "summit_table": summit_table_shot, "state_dinner": state_dinner_shot,
     "streak": streak_shot, "defense_binder": defense_binder_shot, "listening_post": listening_post_shot,

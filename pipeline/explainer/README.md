@@ -98,6 +98,12 @@ Change shots every 1–2 sentences (roughly every 8–15 s). Preview the busiest
 | `states_map` | lower-48 map; named states light up with labels | `states` [{name, text, label, color, at, dx, dy}], `view`/`view_to` [lon, lat, zoom] |
 | `legal_blocks` | precedent as stone blocks: a ruling rests on a legal test; a rope hauls the test away, the ruling teeters; robed judges disagree | `top`/`base` ["BIG","small"], `base_at`, `top_at`, `pull_at` + `pull` (stamp), `left`/`right` + `left_at`/`right_at`, `left_head`/`right_head` |
 | `court_order` | one-page court order on a desk: case rows stamped one by one with gavel taps, form lines typed in | `title`, `rows` [{text, at}], `stamp` + `stamp_at`, `notes` [{label, text, at}], `x` |
+| `enroll_laptop` | insurance sign-up site on a big laptop with a shopper: plan cards pop in; identity window with spinning steps; or page goes offline / shows ENROLLED | `site`, `check_at` + `window` + `steps` [{text, at}] (max 4) + `tick`, `clock_at`, `offline_at` + `offline`, `done_at` + `done`, `x` |
+| `deadline_shift` | old calendar page is struck out and an arrow slides to a new one (1-2 rows) | `rows` [{from: ["DEC","15"], to: ["DEC","22"], label, at}], `x` |
+| `id_gate` | queue of applicants walks through an ID-check arch; queue stops and a clock appears; or (review mode, `flag_at`) the queue waits while blank forms fly into a bin as a counter climbs | `sign`, `slow_at`, `flag_at`, `bin`, `count`, `count_label` |
+| `headcount` | paper board of small figures (one per million); some fade to dashed outlines while a counter falls | `n`, `lost`, `drop_at`, `a`, `b`, `about` (final text, e.g. "~20"), `unit`, `note`, `heading` |
+| `premium_bars` | coin-filled price bars drawn to scale rise with % tags; a discount ticket tears in two | `bars` [{label, v, tag, at}], `heading`, `ticket_at`, `credit_at`, `credit`, `credit_sub`, `x` |
+| `balance_pans` | big balance scale: two labelled weights (e.g. cost vs. coverage) drop on the pans, scale settles level | `left`/`right` ["BIG","small"], `left_at`/`right_at`, `heading`, `heading_x` |
 | `debate` | balance scale, supporter/critic figures, point cards (auto from `debate`) | — |
 | `closing` | sunrise hilltop, question, comment/subscribe buttons (auto from `closing`) | — |
 
