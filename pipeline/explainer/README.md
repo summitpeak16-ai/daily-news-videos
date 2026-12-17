@@ -55,7 +55,7 @@ Change shots every 1–2 sentences (roughly every 8–15 s). Preview the busiest
 | `wind_farm` | spinning turbines; some stop behind barrier tape | `block_at`, `people_at` |
 | `law_building` | agency building, glowing law document, check mark | `doc_at`, `check_at`, `doc_title` (default "THE LAW") |
 | `world_map` | world map; camera glides `view` → `view_to` ([lon, lat, px per degree], e.g. [-40, 44, 9] for the Atlantic) | `highlight` [{iso:[ISO3...], color, at}], `arrows` [{from:[lon,lat], to, at, color, bend}], `pins` [{text, lonlat, at}] |
-| `timeline` | year line with nodes popping in (2–6) | `nodes` [{year, label, at}], `y` (line height, default 470; ~620 clears top-left fact cards) |
+| `timeline` | year line with nodes popping in (2–6) | `nodes` [{year, label, at}], `y` (line height, default 470; ~620 clears top-left fact cards), `pad` (end margins, default 200; ~340 for long labels) |
 | `assembly` | 1700s–1800s hall, delegates at a table; one speaks, one signs with a quill | `speak_at`, `sign_at`, `hats` wig/tricorn/top/none |
 | `army` | two armies march in with banners; smoke at the clash | `left`/`right` {color, hat (tricorn/shako/helmet), flag}, `clash_at` |
 | `ships` | sailing ships cross the sea | `count`, `sail`, `flag`, `direction` 1/-1, `coast` |
@@ -74,7 +74,7 @@ Change shots every 1–2 sentences (roughly every 8–15 s). Preview the busiest
 | `announcement` | outdoor press event: city skyline with a generic tall tower, plain podium, speaker gesturing, family clapping behind, press cameras flashing | `flash_at`, `quote` + `quote_at` (speech bubble) |
 | `secret_ballot` | closed-door vote: lawmakers drop slips into a ballot box; paper tally board counts up two bars | `tally_at`, `counts` [a, b], `labels` ["A","B"] |
 | `senate_majority` | 100-seat arc: `base` seats fill, then `gain` seats flip one by one with a gold flash; big counter + "+N" badge | `base`, `gain`, `flip_at`, `label` |
-| `three_reasons` | corkboard with three numbered paper cards popping in, each with an icon (family, clock, torch, flag, ?) | `cards` [{label, icon, at}] |
+| `three_reasons` | corkboard with three numbered paper cards popping in, each with an icon (family, clock, torch, flag, lock, privacy, badge, ?) | `cards` [{label, icon, at}] |
 | `open_seat` | empty chamber chair + desk under a spotlight with a nameplate and pulsing "?"; hopefuls walk in and line up with "?" bubbles | `label`, `queue_at`, `n` |
 | `shutdown` | federal building at night, clock ticking to midnight; windows go dark, CLOSED sign swings down, workers carry boxes out | `close_at`, `clock_label`, `calendar` ["SATURDAY","DEC 12"] + `calendar_at`, `essential_at` + `essential` (uniformed worker who stays, tag e.g. "NO PAY"), `stay_open` (true = lights never go out) |
 | `two_bills` | rival funding plans on a desk: binders drop onto a teetering "SENATE PLAN" stack vs a slim "HOUSE PLAN" folder | `mode` both/senate/house, `blocks` [{label, at}], `slim`, `slim_at`, `slim_tag`, `tabs` [{label, at}], `label_l`/`label_r`, `quote` + `quote_at` |
@@ -82,7 +82,7 @@ Change shots every 1–2 sentences (roughly every 8–15 s). Preview the busiest
 | `justices` | high-court bench: nine generic robed justices before a drape, lawyer at the lectern; the asker raises a hand | `asks` [{text, seat 0-8, at}] (bubbles, each fades when the next starts), `reply` + `reply_at`, `label` |
 | `two_forms` | voter registration forms on a desk: FEDERAL FORM (pen ticks "I swear I am a U.S. citizen") vs STATE FORM (birth certificate clipped on, PROOF OF CITIZENSHIP tag) | `mode` both/federal/state, `x` (single-form position), `check_at`, `attach_at`, `doc`, `stamp` + `stamp_at`, `label_l`/`label_r` |
 | `voter_rolls` | voter-roll ledger: magnifier scans rows, flagged rows struck out in red; QUIET PERIOD band + padlock drops, "DAYS BEFORE / 90" calendar | `scan_at`, `strike_at`, `quiet_at`, `quiet_label`, `days`, `cal_head`, `x`, `cal_x` |
-| `vote_threshold` | paper tally board: YES / NO bars rise with ticking counters, optional dashed "60 NEEDED" line, PASSED/FAILED stamp | `yes`, `no`, `seats` (100; 435 for the House), `need` (0 = no line), `count_at`, `stamp` + `stamp_at`, `stamp_color` (teal/brick...), `stamp_y`, `label`, `x` |
+| `vote_threshold` | paper tally board: YES / NO bars rise with ticking counters, optional dashed "60 NEEDED" line, PASSED/FAILED stamp | `yes`, `no`, `seats` (100; 435 for the House), `need` (0 = no line), `count_at`, `stamp` + `stamp_at`, `stamp_color` (teal/brick...), `stamp_y`, `label`, `x`, `need_side` ("right" moves the tag) |
 | `funding_pipe` | war-funding pipeline: coins flow from a domed legislature along a pipe that forks to OFFENSIVE OPERATIONS (target) and DEFENSE (shield); a valve shuts the offensive branch (red X); supply crates stack up | `valve_at`, `crates_at`, `top`, `bottom`, `crates` (default "MUNITIONS") |
 | `package_split` | year-end package of binders tied with a ribbon; ribbon snaps, binders fly one by one into a tray; the kept binder slides to a flagged door with a tag | `blocks` (labels, bottom first), `keep` (label kept; "" = none), `split_at`, `keep_at`, `keep_tag`, `later` (tray label; "" hides tray), `door` ("" hides door), `tag`, `tied` |
 | `bridge` | stopgap as a rope bridge over a gorge: planks drop in, rails draw, banner swings up; a columned office on a wagon rolls across; calendars on both cliffs | `left`/`right` ["HEADER","BIG"] (default FUNDING ENDS/DEC 12, NEW DEADLINE/MAR 19), `label` (banner, "" hides), `build_at`, `cross_at`, `wobble`, `wagon` (false hides the parked wagon) |
@@ -104,6 +104,11 @@ Change shots every 1–2 sentences (roughly every 8–15 s). Preview the busiest
 | `headcount` | paper board of small figures (one per million); some fade to dashed outlines while a counter falls | `n`, `lost`, `drop_at`, `a`, `b`, `about` (final text, e.g. "~20"), `unit`, `note`, `heading` |
 | `premium_bars` | coin-filled price bars drawn to scale rise with % tags; a discount ticket tears in two | `bars` [{label, v, tag, at}], `heading`, `ticket_at`, `credit_at`, `credit`, `credit_sub`, `x` |
 | `balance_pans` | big balance scale: two labelled weights (e.g. cost vs. coverage) drop on the pans, scale settles level | `left`/`right` ["BIG","small"], `left_at`/`right_at`, `heading`, `heading_x` |
+| `veto_stamp` | night office desk: clock runs toward midnight, a hand stamp slams VETOED on a bill | `title`, `sub`, `stamp` + `stamp_at`, `from_min`/`to_min` (minutes before midnight), `calendar` + `calendar_at`, `x` |
+| `override_path` | vetoed bill on a cart waits under a "?" before HOUSE and SENATE stations with 2/3 rings, then a LAW scroll (no outcome shown) | `house_at`, `senate_at`, `law_at`, `roll_at` |
+| `file_vault` | records room: pages stream onto a stack as a counter climbs; a page gets black redaction bars; padlocks on boxes | `count`, `count_text`, `count_label`, `count_at`, `redact_at`, `sealed_at` |
+| `right_to_sue` | labelled figures with folders walk up to a courthouse | `who` [{label (\n ok), at}] (max 3) |
+| `records_counter` | records counter: clerk slides a labelled folder to each recipient | `who` [{label, folder, at}] (max 2) |
 | `debate` | balance scale, supporter/critic figures, point cards (auto from `debate`) | — |
 | `closing` | sunrise hilltop, question, comment/subscribe buttons (auto from `closing`) | — |
 
