@@ -1,0 +1,271 @@
+{
+ "date": "2026-12-17",
+ "slug": "2026-12-17-geo",
+ "format": "explainer",
+ "brand": [
+  "DONBRER",
+  "GEOPOLITICS"
+ ],
+ "handle": "@DonBrerStudios",
+ "tagline": "ONE MAP. ONE STORY. EVERY DAY.",
+ "arcs": false,
+ "hook": [
+  "STALIN TOOK IT.",
+  "NOW IT'S NATO'S"
+ ],
+ "title": "Why Russia Warns NATO Off a Danish Island Stalin Once Held 🇩🇰🇷🇺",
+ "question": "Should NATO put more troops on Bornholm, or would that make it a target?",
+ "intro": "Denmark's spies just named the place they're most likely to be pulled into a *war with Russia*: the *Baltic Sea*. And right in the middle sits a Danish island that *Stalin's* army once held.",
+ "stories": [
+  {
+   "country": "DENMARK",
+   "place": "BORNHOLM",
+   "lat": 55.13,
+   "lon": 14.92,
+   "zoom": 11000,
+   "hl": [
+    [
+     "DNK",
+     "blue"
+    ],
+    [
+     "SWE",
+     "blue"
+    ],
+    [
+     "POL",
+     "blue"
+    ]
+   ],
+   "pins": [
+    [
+     55.676,
+     12.568,
+     "COPENHAGEN"
+    ],
+    [
+     54.18,
+     15.57,
+     "POLAND"
+    ],
+    [
+     56.0,
+     14.1,
+     "SWEDEN"
+    ]
+   ],
+   "text": "Look at the map. This is *Copenhagen*, and this is *Bornholm*. It belongs to *Denmark*, but it's closer to *Sweden* and to *Poland* than to its own capital."
+  },
+  {
+   "country": "BALTIC SEA",
+   "place": "BALTIC SEA",
+   "lat": 55.45,
+   "lon": 17.3,
+   "zoom": 12000,
+   "hl": [
+    [
+     "DNK",
+     "blue"
+    ],
+    [
+     "SWE",
+     "blue"
+    ],
+    [
+     "POL",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "measure": [
+    {
+     "a": [
+      55.1,
+      14.7
+     ],
+     "b": [
+      54.65,
+      19.89
+     ],
+     "label": "≈200 MILES"
+    }
+   ],
+   "pins": [
+    [
+     55.1,
+     14.7,
+     "BORNHOLM"
+    ],
+    [
+     54.65,
+     19.89,
+     "BALTIYSK"
+    ]
+   ],
+   "text": "Now look *east*. Russia's Baltic Fleet is based at *Baltiysk*, in Kaliningrad, about *200 miles* away. That's roughly *New York to Washington*. To reach the Atlantic, its ships have to pass this island."
+  },
+  {
+   "country": "BORNHOLM",
+   "place": "RØNNE",
+   "lat": 55.1,
+   "lon": 14.7,
+   "zoom": 30000,
+   "year": "1945",
+   "hl": [
+    [
+     "DNK",
+     "blue"
+    ]
+   ],
+   "pins": [
+    [
+     55.06,
+     15.13,
+     "NEXØ"
+    ]
+   ],
+   "text": "In May *1945*, the rest of Denmark was already *free*. But the German commander here refused to surrender to the *Soviets*. So Soviet planes *bombed* the island's two main towns. *Ten* islanders died."
+  },
+  {
+   "country": "BORNHOLM",
+   "place": "SOVIET-HELD ISLAND",
+   "lat": 55.13,
+   "lon": 14.92,
+   "zoom": 15000,
+   "year": "1946",
+   "hl": [
+    [
+     "DNK",
+     "blue"
+    ]
+   ],
+   "text": "Then the *Red Army* landed, and stayed *eleven months*. The last Soviet troops left in *April 1946*."
+  },
+  {
+   "country": "BORNHOLM",
+   "place": "BORNHOLM",
+   "lat": 55.13,
+   "lon": 14.92,
+   "zoom": 22000,
+   "hl": [
+    [
+     "DNK",
+     "blue"
+    ]
+   ],
+   "card": "Russia says a 1946 note bars foreign troops. Denmark says no such deal exists",
+   "sources": "US ARMY · THE LOCAL",
+   "text": "But here's the strangest part. *Moscow* still says that exit came with a promise: *no foreign troops* on the island. *Denmark* says there's *no such deal*, and it alone decides."
+  },
+  {
+   "country": "UNITED STATES · DENMARK",
+   "place": "BORNHOLM",
+   "lat": 55.13,
+   "lon": 14.92,
+   "zoom": 13000,
+   "year": "2022",
+   "hl": [
+    [
+     "DNK",
+     "blue"
+    ],
+    [
+     "SWE",
+     "blue"
+    ],
+    [
+     "POL",
+     "blue"
+    ]
+   ],
+   "text": "In *2022*, American crews flew in two *HIMARS* rocket launchers for a drill. They never fired a shot. *Russia* called it a *violation*."
+  },
+  {
+   "country": "DENMARK",
+   "place": "BORNHOLM",
+   "lat": 55.13,
+   "lon": 14.92,
+   "zoom": 7000,
+   "hl": [
+    [
+     "DNK",
+     "blue"
+    ],
+    [
+     "SWE",
+     "blue"
+    ],
+    [
+     "POL",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "card": "Russia's ambassador: the island is used 'to generate threats to the security of Russia'",
+   "sources": "TASS · NORDISKPOST",
+   "text": "This *September*, a Russian frigate fired *flares* at a Danish military helicopter. Now *Denmark* is building a new *regiment* there. Russia's ambassador says the island is being used to *threaten Kaliningrad*."
+  },
+  {
+   "country": "DENMARK · NATO",
+   "place": "BALTIC SEA",
+   "lat": 55.9,
+   "lon": 17.6,
+   "zoom": 5200,
+   "hl": [
+    [
+     "DNK",
+     "blue"
+    ],
+    [
+     "SWE",
+     "blue"
+    ],
+    [
+     "POL",
+     "blue"
+    ],
+    [
+     "FIN",
+     "blue"
+    ],
+    [
+     "EST",
+     "blue"
+    ],
+    [
+     "LVA",
+     "blue"
+    ],
+    [
+     "LTU",
+     "blue"
+    ],
+    [
+     "DEU",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "pins": [
+    [
+     55.13,
+     14.92,
+     "BORNHOLM"
+    ]
+   ],
+   "card": "Danish intelligence: risk of a limited Russian attack on NATO is low, but rising",
+   "sources": "TV 2 BORNHOLM · MARITIME DANMARK",
+   "text": "So how close are we? Danish intelligence says the risk of even a *limited* Russian attack on NATO is *low*, but *rising*. And if it came here, *Article 5* would put *America* on the hook, too."
+  }
+ ],
+ "outro": "So, should NATO put *more troops* on Bornholm, or would that make it a *target*? Tell me in the comments, and subscribe for a new map every day."
+}
