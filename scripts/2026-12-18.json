@@ -1,0 +1,445 @@
+{
+  "date": "2026-12-18",
+  "slug": "2026-12-18-congress-overrides-epstein-files-veto",
+  "tag": "POLITICS",
+  "title": "Congress Overrides the Epstein Files Veto",
+  "subtitle": "The first override of Trump's second term, and what comes next",
+  "title_caption": "Daily Political Briefing  |  December 18, 2026",
+  "title_narration": "Welcome to today's political briefing. On Thursday, Congress did something it had not done in nearly six years. Less than a day after President Trump vetoed a second bill on the Jeffrey Epstein files, the House and the Senate both voted to override him, and the bill became law. Here is how it happened, what the new law does, and why the fight may now move to the courts.",
+  "title_shots": [
+    {
+      "type": "capitol",
+      "at": 0,
+      "mood": "dusk"
+    },
+    {
+      "type": "veto_stamp",
+      "at": 1,
+      "stamp_at": 1.5,
+      "title": "EPSTEIN FILES TRANSPARENCY ACT II",
+      "x": 1230,
+      "from_min": 30,
+      "to_min": 5
+    },
+    {
+      "type": "law_building",
+      "at": 2.4,
+      "doc_at": 2.5,
+      "check_at": 2.8,
+      "doc_title": "NOW LAW"
+    },
+    {
+      "type": "comply_or_court",
+      "at": 3,
+      "law_at": 3,
+      "review_at": 3.2,
+      "sort_at": 3.5,
+      "title": "EPSTEIN FILES TRANSPARENCY ACT II"
+    }
+  ],
+  "thumb_line1": "OVERRIDDEN",
+  "thumb_line2": "EPSTEIN FILES II",
+  "thumb": {
+    "unit": 1,
+    "t": 20
+  },
+  "slides": [
+    {
+      "title": "Overruled Within a Day",
+      "bullets": [
+        "Trump vetoed the bill just before midnight Wednesday, Dec. 16",
+        "The House voted 415-5 to override on Thursday, Dec. 17",
+        "The Senate followed hours later, 98-1",
+        "With both chambers past two thirds, the bill became law without his signature"
+      ],
+      "caption": "Sources: AP via PBS NewsHour, ABC News, TIME, Axios",
+      "narration": "Just before midnight on Wednesday, the president vetoed the Epstein Files Transparency Act Two. On Thursday, the House voted four hundred fifteen to five to override that veto. A few hours later, the Senate followed, ninety eight to one. Because both chambers cleared the two thirds mark, the bill became law without the president's signature.",
+      "shots": [
+        {
+          "type": "veto_stamp",
+          "at": 0,
+          "title": "EPSTEIN FILES TRANSPARENCY ACT II",
+          "stamp_at": 0.5,
+          "from_min": 20,
+          "to_min": 4,
+          "x": 1330
+        },
+        {
+          "type": "vote_threshold",
+          "at": 1,
+          "label": "HOUSE OVERRIDE, DEC. 17",
+          "yes": 415,
+          "no": 5,
+          "seats": 435,
+          "count_at": 1.1,
+          "x": 1250
+        },
+        {
+          "type": "vote_threshold",
+          "at": 2,
+          "label": "SENATE OVERRIDE, DEC. 17",
+          "yes": 98,
+          "no": 1,
+          "seats": 100,
+          "count_at": 2.1,
+          "x": 1250
+        },
+        {
+          "type": "law_building",
+          "at": 3,
+          "doc_at": 3.1,
+          "check_at": 3.5,
+          "doc_title": "NOW LAW"
+        }
+      ],
+      "facts": [
+        {
+          "text": "House: 415–5",
+          "sub": "Thursday, Dec. 17",
+          "at": 1,
+          "delay": 1.5
+        },
+        {
+          "text": "Senate: 98–1",
+          "sub": "A few hours later",
+          "at": 2,
+          "delay": 1.5,
+          "color": "2f6f73"
+        },
+        {
+          "text": "Law without his signature",
+          "at": 3,
+          "delay": 1.2
+        }
+      ]
+    },
+    {
+      "title": "Who Voted No",
+      "bullets": [
+        "Five House Republicans voted no: Edwards, Higgins, McClintock, Ogles, Rutherford",
+        "Sen. Tommy Tuberville (R-Ala.) cast the Senate's only no vote",
+        "Speaker Mike Johnson voted to override while criticizing the bill",
+        "Sen. Tom Cotton (R-Ark.): \"I strongly disagree with President Trump's veto\""
+      ],
+      "caption": "Sources: TIME, ABC News, Axios, AP via PBS NewsHour",
+      "narration": "The opposition was tiny. In the House, five Republicans voted no. In the Senate, the only no vote came from Republican Tommy Tuberville of Alabama. Speaker Mike Johnson voted to override, even though he still criticized the bill itself. And Republican Senator Tom Cotton of Arkansas said he strongly disagreed with the president's veto.",
+      "shots": [
+        {
+          "type": "chamber",
+          "at": 0,
+          "house_at": 0.6,
+          "senate_at": 1.4,
+          "house": [
+            415,
+            5
+          ],
+          "senate": [
+            98,
+            1
+          ]
+        },
+        {
+          "type": "statements",
+          "at": 3,
+          "left": "VOTED TO OVERRIDE",
+          "left_at": 3.1,
+          "left_head": "HOUSE SPEAKER",
+          "right": "DISAGREES WITH THE VETO",
+          "right_at": 4.1,
+          "right_head": "REPUBLICAN SENATOR",
+          "drop": 215
+        }
+      ],
+      "facts": [
+        {
+          "text": "Five House Republicans: no",
+          "at": 1,
+          "delay": 0.4
+        },
+        {
+          "text": "Senate's lone no: Tuberville",
+          "sub": "Republican of Alabama",
+          "at": 2,
+          "delay": 0.6,
+          "color": "2f6f73"
+        }
+      ]
+    },
+    {
+      "title": "What the Law Does",
+      "bullets": [
+        "It enforces the Epstein Files Transparency Act of November 2025",
+        "Survivors, state attorneys general and members of Congress can sue DOJ over withheld records",
+        "Survivors can get their own files; state prosecutors can get unredacted records",
+        "Officials who fail to comply could face criminal charges"
+      ],
+      "caption": "Sources: AP via PBS NewsHour, TIME, Axios, ABC News, CNN",
+      "narration": "The new law is about enforcing an earlier one. In November of twenty twenty five, Congress ordered the Justice Department to release its Epstein records. Now survivors, state attorneys general, and members of Congress can sue the department over records it holds back. Survivors can get the files about themselves, and state prosecutors can get unredacted records. Officials who fail to comply could face criminal charges.",
+      "shots": [
+        {
+          "type": "document",
+          "at": 0,
+          "title": "EPSTEIN FILES TRANSPARENCY ACT"
+        },
+        {
+          "type": "right_to_sue",
+          "at": 2,
+          "who": [
+            {
+              "label": "SURVIVORS",
+              "at": 2.2
+            },
+            {
+              "label": "STATE ATTORNEYS\nGENERAL",
+              "at": 2.45
+            },
+            {
+              "label": "MEMBERS OF\nCONGRESS",
+              "at": 2.7
+            }
+          ]
+        },
+        {
+          "type": "records_counter",
+          "at": 3,
+          "who": [
+            {
+              "label": "SURVIVOR",
+              "folder": "OWN FILES",
+              "at": 3
+            },
+            {
+              "label": "STATE PROSECUTOR",
+              "folder": "UNREDACTED",
+              "at": 3.5
+            }
+          ]
+        },
+        {
+          "type": "law_building",
+          "at": 4,
+          "doc_at": 4.1,
+          "check_at": 99,
+          "doc_title": "PENALTIES"
+        }
+      ],
+      "facts": [
+        {
+          "text": "First law: November 2025",
+          "at": 1,
+          "delay": 0.5
+        },
+        {
+          "text": "A right to sue over records",
+          "at": 2,
+          "delay": 1.0,
+          "color": "2f6f73"
+        },
+        {
+          "text": "Possible criminal charges",
+          "sub": "For officials who fail to comply",
+          "at": 4,
+          "delay": 0.5
+        }
+      ]
+    },
+    {
+      "title": "A Rare Rebuke",
+      "bullets": [
+        "First successful override of Trump's second term",
+        "First override of any presidential veto since January 2021",
+        "Two House override attempts failed in January 2026",
+        "Sponsor Thomas Massie (R-Ky.) called the veto \"the worst possible thing he could do for the Republican Party\""
+      ],
+      "caption": "Sources: AP via PBS NewsHour, Axios, U.S. Senate, CBS News, TIME",
+      "narration": "Overrides are rare. This is the first time Congress has overridden President Trump in his second term, and the first override of any president since January of twenty twenty one. In January of this year, the House tried to override two other Trump vetoes, and both attempts fell short. The bill's sponsor, Republican Representative Thomas Massie of Kentucky, called the veto the worst possible thing the president could do for the Republican Party. Massie himself leaves Congress next month.",
+      "shots": [
+        {
+          "type": "timeline",
+          "at": 0,
+          "pad": 340,
+          "y": 620,
+          "nodes": [
+            {
+              "year": "JAN 2021",
+              "label": "Last override",
+              "at": 1.1
+            },
+            {
+              "year": "JAN 2026",
+              "label": "Two attempts fail",
+              "at": 2.1
+            },
+            {
+              "year": "DEC 2026",
+              "label": "Epstein bill override",
+              "at": 2.6
+            }
+          ]
+        },
+        {
+          "type": "capitol",
+          "at": 3,
+          "mood": "day",
+          "calendar": [
+            "LEAVES",
+            "JAN"
+          ],
+          "calendar_at": 4
+        }
+      ],
+      "facts": [
+        {
+          "text": "First override of his 2nd term",
+          "at": 1,
+          "delay": 0.3
+        },
+        {
+          "text": "First override since Jan. 2021",
+          "at": 1,
+          "delay": 3.5,
+          "color": "2f6f73"
+        }
+      ]
+    },
+    {
+      "title": "The White House View",
+      "bullets": [
+        "Trump called the bill \"old, yesterday's news\"",
+        "Veto message: unconstitutional, risks victims' privacy, exposes officials to liability",
+        "DOJ says it has released more than 3.5 million pages",
+        "Trump said lawmakers have the \"Epstein yips\""
+      ],
+      "caption": "Sources: White House veto message, AP via PBS NewsHour, Axios, ABC News, TIME",
+      "narration": "The president called the bill old, yesterday's news. In his veto message, he argued that it was unconstitutional, that it could expose victims' private information, and that it could punish prosecutors and agents for doing their jobs. The Justice Department says it has already released more than three and a half million pages. And the president mocked the lawmakers behind the bill, saying they have the Epstein yips.",
+      "shots": [
+        {
+          "type": "three_reasons",
+          "at": 0,
+          "cards": [
+            {
+              "label": "UNCONSTITUTIONAL",
+              "icon": "lock",
+              "at": 1.2
+            },
+            {
+              "label": "VICTIMS' PRIVACY",
+              "icon": "privacy",
+              "at": 1.5
+            },
+            {
+              "label": "LIABILITY FOR OFFICIALS",
+              "icon": "badge",
+              "at": 1.75
+            }
+          ]
+        },
+        {
+          "type": "file_vault",
+          "at": 2,
+          "count_at": 2.1,
+          "count": 3500000,
+          "count_text": "3.5 MILLION+",
+          "count_label": "PAGES RELEASED, DOJ SAYS",
+          "count_x": 560,
+          "count_y": 930
+        }
+      ],
+      "facts": [
+        {
+          "text": "“Old, yesterday's news”",
+          "sub": "President Trump on the bill",
+          "at": 0,
+          "delay": 0.6
+        },
+        {
+          "text": "DOJ: 3.5 million+ pages out",
+          "at": 2,
+          "delay": 1.5,
+          "color": "2f6f73"
+        }
+      ]
+    },
+    {
+      "title": "Next Stop: The Courts",
+      "bullets": [
+        "AG Todd Blanche: \"There's parts of the statute that we're going to have to fight in court\"",
+        "He says DOJ will comply with the parts it considers constitutional",
+        "A president cannot veto the same bill twice",
+        "Litigation could shape how many files come out, and how fast"
+      ],
+      "caption": "Sources: AP via PBS NewsHour, ABC News, Axios",
+      "narration": "Now the fight may move to the courts. Attorney General Todd Blanche said there are parts of the new law the department will have to fight in court, while it complies with the parts it considers constitutional. The president cannot veto this bill again. But the administration can ask judges to set aside provisions it calls unconstitutional. That means the courts could shape how many more files come out, and how fast.",
+      "shots": [
+        {
+          "type": "comply_or_court",
+          "at": 0,
+          "law_at": 0.1,
+          "review_at": 0.6,
+          "sort_at": 1.2,
+          "title": "EPSTEIN FILES TRANSPARENCY ACT II",
+          "court": [
+            1,
+            3
+          ]
+        },
+        {
+          "type": "court_ladder",
+          "at": 3,
+          "stamps": []
+        }
+      ],
+      "facts": [
+        {
+          "text": "DOJ: some parts go to court",
+          "sub": "Attorney General Todd Blanche",
+          "at": 1,
+          "delay": 0.5
+        },
+        {
+          "text": "Comply with the rest, he says",
+          "at": 1,
+          "delay": 4.0,
+          "color": "2f6f73"
+        }
+      ],
+      "facts_pos": "tl"
+    }
+  ],
+  "debate": {
+    "title": "Supporters vs Critics",
+    "left_head": "FOR THE LAW",
+    "left": [
+      "DOJ withheld too much",
+      "Survivors deserve their files",
+      "Congress gets the last word"
+    ],
+    "right_head": "FOR THE VETO",
+    "right": [
+      "Permitted files are out",
+      "Victims' privacy at risk",
+      "Parts are unconstitutional"
+    ],
+    "caption": "Sources: AP via PBS NewsHour, TIME, ABC News, White House veto message",
+    "narration": "Supporters, including Massie, say the Justice Department has withheld and over redacted records, that survivors deserve their own files, and that Congress has now had the last word. The president and the Justice Department say every file that can be released is already public, that the law puts victims' privacy at risk, and that parts of it are unconstitutional.",
+    "left_at": 0,
+    "right_at": 1
+  },
+  "closing": {
+    "question": "Was Congress right to override this veto?",
+    "caption": "Next: how the Justice Department responds, and any court fight",
+    "narration": "The next chapter will likely be written by the Justice Department and the courts. So what do you think? Was Congress right to override this veto? Let us know in the comments, and subscribe for a balanced political briefing every day.",
+    "question_at": 1
+  },
+  "sources": [
+    "AP via PBS NewsHour - Epstein files bill becomes law after Senate and House swiftly override Trump's veto (Dec. 17, 2026) - https://www.pbs.org/newshour/politics/epstein-files-bill-becomes-law-after-senate-and-house-swiftly-override-trumps-veto",
+    "AP via PBS NewsHour - House votes overwhelmingly to override Trump's Epstein transparency bill veto (Dec. 17, 2026) - https://www.pbs.org/newshour/politics/house-votes-overwhelmingly-to-override-trumps-epstein-transparency-bill-veto-senate-comes-next",
+    "ABC News - Congress overrides Trump veto of 2nd Epstein Files Transparency Act (Dec. 17, 2026) - https://abcnews.com/Politics/trump-vetoes-2nd-epstein-files-transparency-act/story?id=138991561",
+    "TIME - The Six Republicans Who Voted Against Overriding Trump's Epstein Files Veto (Dec. 17, 2026) - https://time.com/article/2026/12/17/the-five-republicans-who-voted-against-overriding-trump-s-epstein-files-veto/",
+    "Axios - Congress overrides Trump's Epstein veto (Dec. 17, 2026) - https://www.axios.com/2026/12/17/trump-veto-override-epstein-house-congress",
+    "Axios - Epstein files fight shifts to courts after Congress overrides Trump's veto (Dec. 17, 2026) - https://www.axios.com/2026/12/17/epstein-files-veto-trump-congress-lawsuit-courts-victims",
+    "The White House - Congressional Bill H.R. 185 Vetoed (Dec. 16, 2026) - https://www.whitehouse.gov/briefings-statements/2026/12/congressional-bill-h-r-185-vetoed/",
+    "CBS News - House fails to override Trump's vetoes of 2 bills that passed unanimously (Jan. 8, 2026) - https://www.cbsnews.com/news/house-vote-override-trump-vetoes/",
+    "U.S. Senate - Vetoes by President Donald J. Trump - https://www.senate.gov/legislative/vetoes/TrumpDJ2.htm"
+  ]
+}

@@ -3442,7 +3442,7 @@ def override_path_shot(ctx, S):
 
 def file_vault_shot(ctx, S):
     """Records room: shelves of boxes; pages stream from a box onto a RELEASED stack as a counter climbs to p['count'] (p['count_label']) from
-    p['count_at']; at p['redact_at'] a page held up front gets black redaction bars one by one; at p['sealed_at'] some boxes get tags p['tag']."""
+    p['count_at'] (counter box at count_x / count_y); at p['redact_at'] a page held up front gets black redaction bars one by one; at p['sealed_at'] some boxes get tags p['tag']."""
     frect(ctx, -300, -300, W + 600, H + 600, hx("c9c3b0")); ca = _at(S, "count_at", 0); ra = _at(S, "redact_at"); sa = _at(S, "sealed_at")
     def shelves():
         for r_ in range(3):
@@ -3464,7 +3464,7 @@ def file_vault_shot(ctx, S):
         k = back(prog(S.lt, ca, 0.5))
         if k > 0:
             lab = S.p.get("count_label", "PAGES RELEASED"); v = S.p.get("count", 3500000) * u; tx = S.p.get("count_text") if u >= 1 and S.p.get("count_text") else f"{int(v / 10000) * 10000:,}"
-            ctx.save(); ctx.translate(1040, 985); ctx.scale(k, k); frect(ctx, -300, -72, 600, 130, P["navy2"], r=12); text(ctx, tx, 0, 2, 70, P["gold"], align="center", family="Gelasio"); text(ctx, lab, 0, 42, 30, P["white"], align="center"); ctx.restore()
+            ctx.save(); ctx.translate(S.p.get("count_x", 1040), S.p.get("count_y", 985)); ctx.scale(k, k); frect(ctx, -300, -72, 600, 130, P["navy2"], r=12); text(ctx, tx, 0, 2, 70, P["gold"], align="center", family="Gelasio"); text(ctx, lab, 0, 42, 30, P["white"], align="center"); ctx.restore()
         if ra < 1e8:
             e = eo(prog(S.lt, ra, 0.7))
             if e > 0:
@@ -3526,7 +3526,80 @@ def records_counter_shot(ctx, S):
     layer(ctx, S, 1.0, m, push=0.04)
 
 
+def _gavel(ctx, x, y, s, rot=0.0):
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot)
+    line(ctx, 0, 0, 150 * s, 0, P["wood"], 18 * s); frect(ctx, -40 * s, -48 * s, 80 * s, 96 * s, P["wood2"], r=12 * s)
+    frect(ctx, -46 * s, -52 * s, 92 * s, 16 * s, P["ochre2"], r=6 * s); frect(ctx, -46 * s, 36 * s, 92 * s, 16 * s, P["ochre2"], r=6 * s); ctx.restore()
+
+
+def comply_or_court_shot(ctx, S):
+    """A new law on a desk is reviewed part by part: a NOW LAW ribbon stamps on at law_at, a magnifier sweeps the page from review_at, then
+    from sort_at each part strip lifts out and flies either to a WILL COMPLY tray (left, teal check) or a COURT CHALLENGE folder (right, gavel taps).
+    p: title, parts (labels, max 5), court (indices sent to court), left / right (tray labels), law_label. Generic: does not say WHICH parts."""
+    frect(ctx, -300, -300, W + 600, H + 600, hx("d9cdb3"))
+    la, ra, sa = _at(S, "law_at", 0), _at(S, "review_at", 1), _at(S, "sort_at", 2)
+    parts = S.p.get("parts", ["PART 1", "PART 2", "PART 3", "PART 4"])[:5]; court = set(S.p.get("court", [1, 3]))
+    def bg():
+        frect(ctx, 700, 70, 520, 330, P["wood2"], r=8); frect(ctx, 716, 86, 488, 298, P["sky"])
+        for q in range(3): columns_facade(ctx, 830 + q * 130, 384, 110, 60, 0.18, 4, door=False)
+        line(ctx, 960, 86, 960, 384, P["wood2"], 10); line(ctx, 716, 235, 1204, 235, P["wood2"], 10)
+        for x in (180, 1620): frect(ctx, x, -100, 120, 760, shade(hx("d9cdb3"), 0.93))
+    layer(ctx, S, 0.3, bg)
+    X, Y, DW, DH = 960, 560, 560, 700; top = Y - DH / 2; rows = [top + 250 + i * 78 for i in range(len(parts))]
+    def m():
+        frect(ctx, -300, 800, W + 600, 600, P["wood"]); frect(ctx, -300, 800, W + 600, 16, shade(P["wood"], 1.25))
+        for q in range(4): line(ctx, -300, 870 + q * 60, W + 300, 878 + q * 60, P["wood2"], 3)
+        # left tray + right folder
+        for side, x, lab, c in ((0, 330, S.p.get("left", "WILL COMPLY"), P["teal"]), (1, 1590, S.p.get("right", "COURT CHALLENGE"), P["brick"])):
+            k = back(prog(S.lt, ra + 0.4 + side * 0.25, 0.5))
+            if k <= 0: continue
+            ctx.save(); ctx.translate(x, 840); ctx.scale(k, k)
+            if side == 0:
+                frect(ctx, -190, -40, 380, 60, shade(P["wood2"], 1.1), r=8); frect(ctx, -170, -60, 340, 26, P["wood2"], r=6)
+            else:
+                frect(ctx, -190, -70, 380, 90, P["gold"], r=8); frect(ctx, -190, -88, 110, 26, P["gold"], r=6)
+            ww = text_w(ctx, lab, 34) + 46; frect(ctx, -ww / 2, -470, ww, 64, c, r=10); text(ctx, lab, 0, -426, 34, P["white"], align="center")
+            if side == 0: circle(ctx, 0, -320, 62, P["white"]); check_mark(ctx, 0, -320, 1.0, P["teal"])
+            ctx.restore()
+        if S.lt > ra + 0.65:  # gavel taps whenever a part lands in court
+            taps = [sa + i * 0.75 + 0.7 for i in range(len(parts)) if i in court]; hit = max([math.sin(prog(S.lt, t_, 0.4) * math.pi) for t_ in taps] + [0])
+            _gavel(ctx, 1600, 510 + 26 * hit, 1.1, -0.5 + 0.45 * hit)
+        # the law
+        ctx.save(); ctx.translate(X, Y); ctx.rotate(-0.015)
+        frect(ctx, -DW / 2 + 12, -DH / 2 + 16, DW, DH, P["shadow"], 0.25, r=6); frect(ctx, -DW / 2, -DH / 2, DW, DH, P["paper"], r=6)
+        for j, ln in enumerate(wrap(ctx, S.p.get("title", "THE NEW LAW"), 44, DW - 80, family="Gelasio")): text(ctx, ln, 0, -DH / 2 + 82 + j * 52, 44, P["ink"], align="center", family="Gelasio")
+        line(ctx, -DW / 2 + 50, -DH / 2 + 205, DW / 2 - 50, -DH / 2 + 205, P["ink"], 4)
+        for i, lab in enumerate(parts):
+            ry = rows[i] - Y; gone = prog(S.lt, sa + i * 0.75, 0.15)
+            frect(ctx, -DW / 2 + 50, ry - 30, DW - 100, 62, P["stone"], 1 - 0.75 * gone, r=6)
+            if gone < 1: text(ctx, lab, -DW / 2 + 74, ry + 12, 30, P["ink"]); frect(ctx, 30, ry - 4, 160, 10, P["grey"], 0.7, r=4)
+            else: rrect(ctx, -DW / 2 + 50, ry - 30, DW - 100, 62, 6); ctx.set_dash([10, 8]); ctx.set_line_width(3); col(ctx, P["grey"]); ctx.stroke(); ctx.set_dash([])
+        k = back(prog(S.lt, la, 0.5))
+        if k > 0:
+            ctx.save(); ctx.translate(DW / 2 - 40, -DH / 2 + 10); ctx.rotate(0.22); ctx.scale(k, k)
+            lab = S.p.get("law_label", "NOW LAW"); w = text_w(ctx, lab, 40) + 60
+            frect(ctx, -w / 2, -32, w, 66, P["teal"], r=8); text(ctx, lab, 0, 14, 40, P["white"], align="center"); ctx.restore()
+        ctx.restore()
+        # magnifier sweep
+        if ra <= S.lt < sa + 0.2:
+            f = prog(S.lt, ra, max(0.8, sa - ra)); mx = X - 150 + 300 * math.sin(f * math.pi * 2.0) * 0.5 + 60; my = lerp(rows[0], rows[-1], f)
+            a = min(1.0, (S.lt - ra) * 3, (sa + 0.2 - S.lt) * 5)
+            line(ctx, mx + 60, my + 60, mx + 150, my + 150, P["wood2"], 22, a); circle(ctx, mx, my, 86, P["ink"], a); circle(ctx, mx, my, 72, P["white"], 0.45 * a)
+        # parts in flight to their destination
+        for i, lab in enumerate(parts):
+            f = ss(prog(S.lt, sa + i * 0.75, 0.75))
+            if f <= 0: continue
+            dx = 1590 if i in court else 330; dy = 790 - 44 * sum(1 for j in range(i) if (j in court) == (i in court))
+            x = lerp(X - DW / 2 + 50 + (DW - 100) / 2, dx, f); y = lerp(rows[i], dy, f) - math.sin(f * math.pi) * 200; w = lerp(DW - 100, 300, f)
+            ctx.save(); ctx.translate(x, y); ctx.rotate(math.sin(f * math.pi) * (0.25 if i in court else -0.25))
+            frect(ctx, -w / 2 + 5, -26, w, 58, P["shadow"], 0.2, r=6); frect(ctx, -w / 2, -31, w, 62, P["white"], r=6); text(ctx, lab, 0, 11, 28, P["ink"], align="center")
+            if f >= 1: stamp_mark(ctx, w / 2 - 10, -20, 0.55, "COURT" if i in court else "OK", P["brick"] if i in court else P["teal"])
+            ctx.restore()
+    layer(ctx, S, 1.0, m, push=0.035)
+
+
 SHOTS = {
+    "comply_or_court": comply_or_court_shot,
     "veto_stamp": veto_stamp_shot, "override_path": override_path_shot, "file_vault": file_vault_shot, "right_to_sue": right_to_sue_shot, "records_counter": records_counter_shot,
     "balance_pans": balance_pans_shot,
     "enroll_laptop": enroll_laptop_shot, "deadline_shift": deadline_shift_shot, "id_gate": id_gate_shot, "headcount": headcount_shot, "premium_bars": premium_bars_shot,

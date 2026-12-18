@@ -106,7 +106,8 @@ Change shots every 1–2 sentences (roughly every 8–15 s). Preview the busiest
 | `balance_pans` | big balance scale: two labelled weights (e.g. cost vs. coverage) drop on the pans, scale settles level | `left`/`right` ["BIG","small"], `left_at`/`right_at`, `heading`, `heading_x` |
 | `veto_stamp` | night office desk: clock runs toward midnight, a hand stamp slams VETOED on a bill | `title`, `sub`, `stamp` + `stamp_at`, `from_min`/`to_min` (minutes before midnight), `calendar` + `calendar_at`, `x` |
 | `override_path` | vetoed bill on a cart waits under a "?" before HOUSE and SENATE stations with 2/3 rings, then a LAW scroll (no outcome shown) | `house_at`, `senate_at`, `law_at`, `roll_at` |
-| `file_vault` | records room: pages stream onto a stack as a counter climbs; a page gets black redaction bars; padlocks on boxes | `count`, `count_text`, `count_label`, `count_at`, `redact_at`, `sealed_at` |
+| `file_vault` | records room: pages stream onto a stack as a counter climbs; a page gets black redaction bars; padlocks on boxes | `count`, `count_text`, `count_label`, `count_at`, `count_x`/`count_y` (counter box position), `redact_at`, `sealed_at` |
+| `comply_or_court` | new law on a desk ("NOW LAW" ribbon), magnifier reviews it, then each part strip flies to a WILL COMPLY tray (check) or a COURT CHALLENGE folder (gavel taps); generic, never says which provisions | `title`, `parts` (max 5), `court` (indices sent to court), `law_at`, `review_at`, `sort_at`, `left`/`right`, `law_label` |
 | `right_to_sue` | labelled figures with folders walk up to a courthouse | `who` [{label (\n ok), at}] (max 3) |
 | `records_counter` | records counter: clerk slides a labelled folder to each recipient | `who` [{label, folder, at}] (max 2) |
 | `debate` | balance scale, supporter/critic figures, point cards (auto from `debate`) | — |
