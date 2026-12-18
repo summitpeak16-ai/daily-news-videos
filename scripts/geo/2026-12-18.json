@@ -1,0 +1,235 @@
+{
+ "date": "2026-12-18",
+ "slug": "2026-12-18-geo",
+ "format": "explainer",
+ "brand": [
+  "DONBRER",
+  "GEOPOLITICS"
+ ],
+ "handle": "@DonBrerStudios",
+ "tagline": "ONE MAP. ONE STORY. EVERY DAY.",
+ "arcs": false,
+ "hook": [
+  "24 HOURS TO",
+  "CROSS NATO"
+ ],
+ "title": "Russians Get 24 Hours to Cross NATO to Reach Their Own City 🇷🇺🇱🇹",
+ "question": "Is Lithuania right to tighten the Kaliningrad corridor, or is it poking the bear?",
+ "intro": "Russia's defense minister just told a meeting with Putin that Russia must stop a NATO *blockade* of *Kaliningrad*. And Lithuania wants Russian drivers headed there on just *two roads*.",
+ "stories": [
+  {
+   "country": "RUSSIA",
+   "place": "KALININGRAD",
+   "lat": 54.71,
+   "lon": 20.51,
+   "zoom": 2400,
+   "hl": [
+    [
+     "RUS",
+     "red"
+    ],
+    [
+     "LTU",
+     "blue"
+    ],
+    [
+     "POL",
+     "blue"
+    ]
+   ],
+   "pins": [
+    [
+     55.756,
+     37.617,
+     "MOSCOW"
+    ]
+   ],
+   "measure": [
+    {
+     "a": [
+      54.71,
+      20.51
+     ],
+     "b": [
+      55.756,
+      37.617
+     ],
+     "label": "≈680 MILES"
+    }
+   ],
+   "text": "Look at the map. This is *Moscow*, and this is *Kaliningrad*. It's Russian, but cut off between *Poland* and *Lithuania*, both in NATO, about *680 miles* away. Roughly New York to Chicago."
+  },
+  {
+   "country": "RUSSIA",
+   "place": "KÖNIGSBERG",
+   "lat": 54.71,
+   "lon": 20.51,
+   "zoom": 9000,
+   "year": "1945",
+   "hl": [
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "card": "Soviet troops stormed German Königsberg in April 1945; renamed Kaliningrad in 1946",
+   "sources": "Britannica · BBC",
+   "text": "In *April 1945*, the Soviet army stormed the German city of *Königsberg*. Stalin kept it and renamed it *Kaliningrad*. Today about *a million people* live there."
+  },
+  {
+   "country": "LITHUANIA",
+   "place": "KYBARTAI",
+   "lat": 54.637,
+   "lon": 22.758,
+   "zoom": 6000,
+   "hl": [
+    [
+     "LTU",
+     "blue"
+    ],
+    [
+     "BLR",
+     "red"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "pins": [],
+   "measure": [
+    {
+     "a": [
+      54.535,
+      25.7
+     ],
+     "b": [
+      54.637,
+      22.758
+     ],
+     "label": "≈120 MILES"
+    }
+   ],
+   "text": "To drive there from Russia, you cross *Belarus*, then *Lithuania*, about *120 miles*, to the border post at *Kybartai*. Russians get *24 hours* to get across."
+  },
+  {
+   "country": "LITHUANIA",
+   "place": "MARIJAMPOLĖ",
+   "lat": 54.56,
+   "lon": 23.35,
+   "zoom": 6500,
+   "hl": [
+    [
+     "LTU",
+     "blue"
+    ]
+   ],
+   "pins": [
+    [
+     54.535,
+     25.7,
+     "MEDININKAI"
+    ]
+   ],
+   "card": "Draft order: two fixed routes, stops only for fuel and food; violations rose from 360 (2024) to 1,493 (2025)",
+   "sources": "LRT · Newsweek · Meduza",
+   "text": "Now Lithuania has drafted an order: just *two routes*, stops only for fuel and food. Violations jumped from *360* to nearly *1,500* in a year, its border guards say."
+  },
+  {
+   "country": "LITHUANIA",
+   "place": "VILNIUS",
+   "lat": 54.687,
+   "lon": 25.28,
+   "zoom": 8000,
+   "year": "2022",
+   "hl": [
+    [
+     "LTU",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "card": "Lithuania halted EU-sanctioned goods on the Kaliningrad railway; Kremlin: 'unprecedented'",
+   "sources": "LRT · BBC",
+   "text": "This corridor nearly sparked a crisis before. In *2022*, Lithuania stopped sanctioned goods on the Kaliningrad railway. Moscow called it *unprecedented*."
+  },
+  {
+   "country": "RUSSIA",
+   "place": "BALTIYSK",
+   "lat": 54.65,
+   "lon": 19.91,
+   "zoom": 9000,
+   "hl": [
+    [
+     "RUS",
+     "red"
+    ],
+    [
+     "POL",
+     "blue"
+    ],
+    [
+     "LTU",
+     "blue"
+    ]
+   ],
+   "text": "But here's the strangest part. Kaliningrad hosts Russia's *Baltic Fleet* and nuclear-capable *Iskander* missiles. Yet its land lifeline runs through a *NATO country*."
+  },
+  {
+   "country": "RUSSIA · NATO",
+   "place": "KALININGRAD",
+   "lat": 54.71,
+   "lon": 20.51,
+   "zoom": 4500,
+   "hl": [
+    [
+     "RUS",
+     "red"
+    ],
+    [
+     "LTU",
+     "blue"
+    ],
+    [
+     "POL",
+     "blue"
+    ]
+   ],
+   "card": "Sept memo: Russia ready to use 'entire arsenal' if Kaliningrad is cut off; Belousov (Dec 17): Russia must prevent a 'blockade'",
+   "sources": "Reuters · Al Jazeera · Meduza",
+   "text": "In September, Russia warned it could use its *entire arsenal*, including nuclear weapons, if Kaliningrad were cut off. NATO said *stop the nuclear threats*. Lithuania says the routes just *catch violators*."
+  },
+  {
+   "country": "LITHUANIA · NATO",
+   "place": "LITHUANIA",
+   "lat": 55.2,
+   "lon": 23.9,
+   "zoom": 4500,
+   "hl": [
+    [
+     "LTU",
+     "blue"
+    ],
+    [
+     "POL",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ],
+    [
+     "BLR",
+     "red"
+    ]
+   ],
+   "card": "Lithuania joined NATO in 2004; US troops rotate through on NATO's eastern flank",
+   "sources": "AP · Reuters",
+   "text": "And Lithuania is in NATO. Under *Article 5*, an attack on it is an attack on *America* too. *US troops* rotate through there."
+  }
+ ],
+ "outro": "So, is Lithuania right to tighten the corridor, or is it *poking the bear*? Tell me in the comments, and subscribe for a new map every day."
+}
