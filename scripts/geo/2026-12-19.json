@@ -1,0 +1,217 @@
+{
+ "date": "2026-12-19",
+ "slug": "2026-12-19-geo",
+ "format": "explainer",
+ "brand": [
+  "DONBRER",
+  "GEOPOLITICS"
+ ],
+ "handle": "@DonBrerStudios",
+ "tagline": "ONE MAP. ONE STORY. EVERY DAY.",
+ "arcs": false,
+ "hook": [
+  "OURS FOREVER?",
+  "GREENLAND SAYS NO"
+ ],
+ "title": "Trump Says Greenland Is Ours Forever. Here's Why He Wants It 🇺🇸🇬🇱",
+ "question": "Should America own Greenland, or is a base deal enough?",
+ "intro": "Trump just said America has *Greenland* now, *forever*. Greenland's leader says that will *never happen*. So why does Washington want this frozen island so badly?",
+ "stories": [
+  {
+   "country": "GREENLAND",
+   "place": "NUUK",
+   "lat": 64.18,
+   "lon": -51.72,
+   "zoom": 1400,
+   "hl": [
+    [
+     "GRL",
+     "blue"
+    ],
+    [
+     "USA",
+     "blue"
+    ],
+    [
+     "DNK",
+     "blue"
+    ]
+   ],
+   "pins": [
+    [
+     40.71,
+     -74.0,
+     "NEW YORK"
+    ]
+   ],
+   "measure": [
+    {
+     "a": [
+      64.18,
+      -51.72
+     ],
+     "b": [
+      40.71,
+      -74.0
+     ],
+     "label": "≈1,850 MILES"
+    }
+   ],
+   "text": "Look at the map. This is *New York*, and this is *Greenland*. It belongs to *Denmark*, but its capital, *Nuuk*, is closer to New York than to *Copenhagen*."
+  },
+  {
+   "country": "GREENLAND",
+   "place": "GREENLAND",
+   "lat": 72.0,
+   "lon": -40.0,
+   "zoom": 4000,
+   "hl": [
+    [
+     "GRL",
+     "blue"
+    ]
+   ],
+   "text": "It's about *three times the size of Texas*, with fewer than *sixty thousand* people."
+  },
+  {
+   "country": "GREENLAND",
+   "place": "NARSARSUAQ",
+   "lat": 61.16,
+   "lon": -45.43,
+   "zoom": 8000,
+   "year": "1941",
+   "hl": [
+    [
+     "GRL",
+     "blue"
+    ]
+   ],
+   "card": "After Germany occupied Denmark, the US took over Greenland's defense and built Bluie West One",
+   "sources": "Britannica · US Air Force",
+   "text": "In *1941*, with Denmark occupied by *Hitler*, America took over Greenland's defense and built an air base here at *Narsarsuaq*, code-named *Bluie West One*."
+  },
+  {
+   "country": "GREENLAND",
+   "place": "PITUFFIK",
+   "lat": 76.53,
+   "lon": -68.7,
+   "zoom": 6000,
+   "year": "1946",
+   "hl": [
+    [
+     "GRL",
+     "blue"
+    ]
+   ],
+   "card": "Truman secretly offered Denmark $100 million in gold for Greenland; Denmark refused",
+   "sources": "BBC · NYT",
+   "text": "In *1946*, President *Truman* secretly offered Denmark *100 million dollars* in gold for the whole island. Denmark said no. So America built a giant base in the far north, now called *Pituffik*."
+  },
+  {
+   "country": "ARCTIC",
+   "place": "PITUFFIK",
+   "lat": 76.53,
+   "lon": -68.7,
+   "zoom": 1500,
+   "hl": [
+    [
+     "GRL",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ],
+    [
+     "USA",
+     "blue"
+    ]
+   ],
+   "card": "Pituffik's radar provides missile warning over the North Pole",
+   "sources": "US Space Force · BBC",
+   "text": "But here's the strangest part. Pituffik's radar watches the *North Pole*, because the shortest path for a missile from *Russia* to *America* runs right over the top of the world."
+  },
+  {
+   "country": "GREENLAND",
+   "place": "MESTERSVIG",
+   "lat": 72.24,
+   "lon": -23.93,
+   "zoom": 4000,
+   "hl": [
+    [
+     "GRL",
+     "blue"
+    ]
+   ],
+   "pins": [
+    [
+     61.16,
+     -45.43,
+     "NARSARSUAQ"
+    ]
+   ],
+   "card": "September deal: two new US bases; no Russian or Chinese bases; Danish sovereignty recognized",
+   "sources": "AFP · Reuters · Al Jazeera",
+   "text": "In September, America, Denmark and Greenland signed a security deal: *two new US bases*, at Narsarsuaq in the south and *Mestersvig* in the east, and *no Russian or Chinese* bases."
+  },
+  {
+   "country": "GREENLAND",
+   "place": "NUUK",
+   "lat": 64.18,
+   "lon": -51.72,
+   "zoom": 8000,
+   "hl": [
+    [
+     "GRL",
+     "blue"
+    ]
+   ],
+   "card": "Trump: 'We have Greenland now, forever.' Nielsen: 'It cannot, and that will never happen.'",
+   "sources": "BBC · AFP · Roll Call",
+   "text": "This week Trump said, 'We have Greenland now, *forever*.' Premier *Jens-Frederik Nielsen* answered that the deal is about *security*, not ownership, and says Washington still hasn't shared its base plans."
+  },
+  {
+   "country": "ARCTIC",
+   "place": "MESTERSVIG",
+   "lat": 72.24,
+   "lon": -23.93,
+   "zoom": 1500,
+   "hl": [
+    [
+     "GRL",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ],
+    [
+     "NOR",
+     "blue"
+    ]
+   ],
+   "pins": [
+    [
+     68.97,
+     33.08,
+     "MURMANSK"
+    ]
+   ],
+   "measure": [
+    {
+     "a": [
+      72.24,
+      -23.93
+     ],
+     "b": [
+      68.97,
+      33.08
+     ],
+     "label": "≈1,280 MILES"
+    }
+   ],
+   "text": "For America, it's about *Russia*. Mestersvig sits about *1,280 miles* from *Murmansk*, where Russia's powerful *Northern Fleet* is based."
+  }
+ ],
+ "outro": "So, should America *own* Greenland, or is a *base deal* enough? Tell me in the comments, and subscribe for a new map every day."
+}
