@@ -110,6 +110,8 @@ Change shots every 1–2 sentences (roughly every 8–15 s). Preview the busiest
 | `comply_or_court` | new law on a desk ("NOW LAW" ribbon), magnifier reviews it, then each part strip flies to a WILL COMPLY tray (check) or a COURT CHALLENGE folder (gavel taps); generic, never says which provisions | `title`, `parts` (max 5), `court` (indices sent to court), `law_at`, `review_at`, `sort_at`, `left`/`right`, `law_label` |
 | `right_to_sue` | labelled figures with folders walk up to a courthouse | `who` [{label (\n ok), at}] (max 3) |
 | `records_counter` | records counter: clerk slides a labelled folder to each recipient | `who` [{label, folder, at}] (max 2) |
+| `cost_shift` | who pays for food aid: coins arc from a columned FEDERAL building into a grocery bag; error-rate gauge needle swings past a threshold; a domed STATE capitol starts paying too (tag); a DELAYED stamp lands on the state with an optional calendar | `bag`, `gauge_at` (+ `threshold` 6, `limit` 15, `needle`, `line` "6%", `gauge`), `shift_at` + `tag`, `pause_at` + `pause` + `calendar` ["UNTIL OCT","2029"], `left`/`right` |
+| `beef_label` | grocery meat case with generic beef packages; shopper with cart walks in; a COUNTRY OF ORIGIN label slaps onto a big package (globe spins, lines fill), magnifier sweeps and a check appears (no country or brand named) | `sign`, `label_at` + `label`, `check_at`, `stamp` + `stamp_at` |
 | `debate` | balance scale, supporter/critic figures, point cards (auto from `debate`) | — |
 | `closing` | sunrise hilltop, question, comment/subscribe buttons (auto from `closing`) | — |
 

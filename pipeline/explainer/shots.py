@@ -3598,7 +3598,142 @@ def comply_or_court_shot(ctx, S):
     layer(ctx, S, 1.0, m, push=0.035)
 
 
+# =============================== FARM BILL / SNAP (Dec 19, 2026) ===============================
+def _grocery_bag(ctx, x, y, s, label):
+    ctx.save(); ctx.translate(x, y); ctx.scale(s, s)
+    frect(ctx, -110 + 8, -130 + 10, 220, 260, P["shadow"], 0.2, r=10)
+    for j, (dx, c) in enumerate(((-50, P["sage"]), (0, P["ochre"]), (50, P["brick"]))):
+        circle(ctx, dx, -130 - 10 * (j % 2), 40, c)
+    line(ctx, 18, -150, 30, -230, P["sage2"], 14); circle(ctx, 32, -236, 16, P["sage"])  # leafy top
+    frect(ctx, -110, -130, 220, 260, P["wood"], r=10); frect(ctx, -110, -130, 220, 20, shade(P["wood"], 1.2), r=8)
+    text(ctx, label, 0, 30, 54 if len(label) <= 5 else 40, P["white"], align="center")
+    ctx.restore()
+
+
+def cost_shift_shot(ctx, S):
+    """Who pays for food aid: coins arc from a columned FEDERAL building into a grocery bag (p['bag'], default "SNAP"). At gauge_at a
+    payment-error-rate meter pops up and its needle swings past the p['line'] mark ("6%"). At shift_at a small domed STATE capitol
+    starts sending coins too and a tag p['tag'] ("UP TO 15%") pops above it. At pause_at the state stream stops and a stamp
+    p['pause'] ("DELAYED") lands on it, with optional calendar p['calendar'] ["UNTIL OCT","2029"]. p: left, right (plates)."""
+    frect(ctx, -300, -300, W + 600, H + 600, P["cream"])
+    layer(ctx, S, 0.3, lambda: [circle(ctx, x, 380, 300, shade(P["cream"], 1.03)) for x in (500, 1250, 1900)])
+    ga, sa, pa = _at(S, "gauge_at"), _at(S, "shift_at"), _at(S, "pause_at")
+    fx, bx, sx = 760, 1230, 1660; by = 880
+    def plate(x, y, s_):
+        w = text_w(ctx, s_, 34) + 50; frect(ctx, x - w / 2, y, w, 56, P["navy2"], r=10); text(ctx, s_, x, y + 40, 34, P["white"], align="center")
+    def stream(x0, y0, x1, y1, n, ph0, a=1.0):
+        for q in range(n):
+            u = (S.t * 0.55 + q / n + ph0) % 1
+            x = lerp(x0, x1, u); y = lerp(y0, y1, u) - 230 * math.sin(math.pi * u)
+            coin(ctx, x, y, 22, a=a * min(1, 4 * min(u, 1 - u) + 0.2))
+    def m():
+        frect(ctx, -300, by, W + 600, 400, P["wood"]); frect(ctx, -300, by, W + 600, 14, shade(P["wood"], 1.2))
+        columns_facade(ctx, fx, by, 330, 230, 1.0, n=5); plate(fx, by - 420, S.p.get("left", "FEDERAL"))
+        capitol(ctx, sx, by, 0.42, c=P["stone"]); plate(sx, by - 330, S.p.get("right", "STATE"))
+        stream(fx + 200, by - 330, bx - 30, by - 300, 7, 0.0)
+        ks = ss(prog(S.lt, sa, 0.8)) * (1 - ss(prog(S.lt, pa + 0.2, 0.6)))
+        if ks > 0: stream(sx - 40, by - 300, bx + 40, by - 300, 3, 0.3, a=ks)
+        _grocery_bag(ctx, bx, by - 140, 1.05 + 0.02 * math.sin(S.t * 3), S.p.get("bag", "SNAP"))
+        kt = back(prog(S.lt, sa + 0.5, 0.5))
+        if kt > 0 and sa < 1e8:
+            ctx.save(); ctx.translate(sx, by - 430); ctx.scale(kt, kt); tg = S.p.get("tag", "UP TO 15%"); w = text_w(ctx, tg, 44) + 50
+            frect(ctx, -w / 2 + 6, -46, w, 80, P["shadow"], 0.2, r=12); frect(ctx, -w / 2, -52, w, 80, P["white"], r=12); text(ctx, tg, 0, 4, 44, P["brick2"], align="center"); ctx.restore()
+        kp = back(prog(S.lt, pa, 0.4))
+        if kp > 0 and pa < 1e8:
+            ctx.save(); ctx.translate(1660, by - 170); ctx.scale(1.6 - 0.6 * min(kp, 1), 1.6 - 0.6 * min(kp, 1))
+            stamp_mark(ctx, 0, 0, 1.3, S.p.get("pause", "DELAYED"), c=P["brick"], a=min(1, kp)); ctx.restore()
+            cal = S.p.get("calendar")
+            kc = back(prog(S.lt, pa + 0.6, 0.5))
+            if cal and kc > 0:
+                ctx.save(); ctx.translate(1740, 110); ctx.scale(kc, kc); calendar(ctx, 0, 0, 0.95, cal[0], cal[1], c=P["teal"]); ctx.restore()
+        kg = back(prog(S.lt, ga, 0.5))
+        if kg > 0 and ga < 1e8:
+            gx, gy, r = 1230, 330, 150
+            ctx.save(); ctx.translate(gx, gy); ctx.scale(kg, kg)
+            frect(ctx, -225, -235, 450, 290, P["white"], r=16)
+            lim = S.p.get("limit", 15.0); thr = S.p.get("threshold", 6.0)
+            for lo, hi, c in ((0, thr, P["sage"]), (thr, lim, P["brick"])):
+                ctx.new_path(); ctx.arc(0, 0, r - 20, math.pi + math.pi * lo / lim, math.pi + math.pi * hi / lim); ctx.set_line_width(34); col(ctx, c, 0.85); ctx.stroke()
+            ta = math.pi + math.pi * thr / lim
+            line(ctx, math.cos(ta) * (r - 50), math.sin(ta) * (r - 50), math.cos(ta) * (r + 8), math.sin(ta) * (r + 8), P["ink"], 5)
+            text(ctx, S.p.get("line", "6%"), math.cos(ta) * (r + 30) - 10, math.sin(ta) * (r + 30) - 4, 30, P["ink"], align="center")
+            v = 2.5 + (S.p.get("needle", 10.0) - 2.5) * ss(prog(S.lt, ga + 0.6, 1.4)) + 0.25 * math.sin(S.t * 5)
+            na = math.pi + math.pi * v / lim
+            line(ctx, 0, 0, math.cos(na) * (r - 40), math.sin(na) * (r - 40), P["navy"], 9); circle(ctx, 0, 0, 16, P["navy"])
+            text(ctx, S.p.get("gauge", "PAYMENT ERROR RATE"), 0, 34, 28, P["grey2"], align="center")
+            ctx.restore()
+    layer(ctx, S, 1.0, m, push=0.04, focus=(1230, 560))
+
+
+def _beef_pack(ctx, x, y, w, h, seed):
+    frect(ctx, x - w / 2 + 5, y - h / 2 + 7, w, h, P["shadow"], 0.18, r=10)
+    frect(ctx, x - w / 2, y - h / 2, w, h, P["white"], r=10)
+    rng = random.Random(seed); ctx.save(); ctx.translate(x, y)
+    ctx.save(); ctx.scale(w * 0.40, h * 0.34); ctx.arc(0, 0, 1, 0, 2 * math.pi); ctx.restore(); col(ctx, hx("b4473f")); ctx.fill()
+    for _ in range(5):
+        a = rng.uniform(0, 6.28); d = rng.uniform(0.1, 0.7)
+        line(ctx, math.cos(a) * w * 0.3 * d, math.sin(a) * h * 0.25 * d, math.cos(a + 0.6) * w * 0.3 * d, math.sin(a + 0.6) * h * 0.25 * d, hx("e8b2a6"), 5)
+    frect(ctx, -w / 2 + 10, -h / 2 + 8, w * 0.35, 10, P["white"], 0.6, r=5); ctx.restore()
+
+
+def beef_label_shot(ctx, S):
+    """Grocery meat case: rows of generic beef packages under a sign p['sign'] ("MEAT"); a shopper with a cart walks in. A big package sits
+    in front; at label_at a label p['label'] ("COUNTRY OF ORIGIN") slaps onto it, its lines fill in and a globe icon spins; at check_at
+    a magnifier sweeps over and a check mark appears. Optional stamp p['stamp'] at stamp_at. No real country or brand is named."""
+    frect(ctx, -300, -300, W + 600, H + 600, hx("dfe7e2"))
+    layer(ctx, S, 0.3, lambda: [frect(ctx, x, y, 118, 58, hx("e9efeb"), r=3) for x in range(-240, W + 300, 124) for y in range(-200, 560, 64)])
+    la, ca, sa = _at(S, "label_at"), _at(S, "check_at"), _at(S, "stamp_at")
+    def m():
+        frect(ctx, 800, 120, 800, 100, P["brick2"], r=14); text(ctx, S.p.get("sign", "MEAT"), 1200, 192, 64, P["white"], align="center", family="Gelasio")
+        frect(ctx, 620, 280, 1170, 420, hx("c9d6d4")); frect(ctx, 620, 280, 1170, 24, shade(hx("c9d6d4"), 0.85))
+        for r_ in range(2):
+            for c_ in range(6):
+                _beef_pack(ctx, 725 + c_ * 192, 380 + r_ * 170, 150, 110, r_ * 10 + c_)
+        frect(ctx, 620, 280, 1170, 420, P["white"], 0.18); line(ctx, 620, 300, 1790, 300, P["white"], 6, a=0.6)
+        frect(ctx, -300, 700, W + 600, 500, P["stone"]); frect(ctx, 600, 690, 1210, 40, P["grey2"], r=6)
+        # shopper with cart walks in from the right and stops
+        u = ss(prog(S.lt, 0.2, 2.6)); px = lerp(2200, 1760, u); walking = 0 < u < 1
+        frect(ctx, px - 250, 860, 200, 110, P["grey"], 0.0)
+        line(ctx, px - 270, 840, px - 70, 840, P["grey2"], 8); line(ctx, px - 270, 840, px - 250, 950, P["grey2"], 8); line(ctx, px - 70, 840, px - 90, 950, P["grey2"], 8)
+        line(ctx, px - 250, 950, px - 90, 950, P["grey2"], 8); line(ctx, px - 70, 840, px - 30, 800, P["grey2"], 8)
+        for wx in (px - 235, px - 105): circle(ctx, wx, 975, 18, P["ink"])
+        person(ctx, px, 1000, 1.05, suit=P["teal"], t=S.t, seed=41, walk=S.lt * 5 if walking else None, facing=-1, hairstyle=1, ra=(0.9, 0.3), la=(0.7, 0.2))
+        # hero package
+        kb = back(prog(S.lt, 0.4, 0.6))
+        if kb > 0:
+            ctx.save(); ctx.translate(1130, 830); ctx.scale(kb, kb); ctx.rotate(-0.03)
+            _beef_pack(ctx, 0, 0, 520, 300, 99)
+            kl = back(prog(S.lt, la, 0.45))
+            if kl > 0 and la < 1e8:
+                ctx.save(); ctx.translate(150, 40); ctx.scale(kl, kl); ctx.rotate(0.05)
+                frect(ctx, -170 + 6, -95 + 8, 340, 190, P["shadow"], 0.2, r=8); frect(ctx, -170, -95, 340, 190, P["gold"], r=8)
+                text(ctx, S.p.get("label", "COUNTRY OF ORIGIN"), 0, -52, 26, P["ink"], align="center")
+                ga = S.t * 1.2; circle(ctx, -110, 20, 38, P["water"])
+                for k in range(3):
+                    xo = math.sin(ga + k * 2.1) * 30; line(ctx, -110 + xo, -10, -110 + xo * 0.6, 50, P["sage2"], 7, a=0.9 if math.cos(ga + k * 2.1) > 0 else 0)
+                circle(ctx, -110, 20, 38, P["ink"], 0.0); ctx.new_path(); ctx.arc(-110, 20, 38, 0, 6.29); ctx.set_line_width(4); col(ctx, P["ink"]); ctx.stroke()
+                f = ss(prog(S.lt, la + 0.4, 1.2))
+                for j in range(3):
+                    line(ctx, -50, -8 + j * 34, -50 + 190 * clamp(f * 3 - j), -8 + j * 34, P["ink"], 8, a=0.75)
+                kc = back(prog(S.lt, ca + 0.8, 0.4))
+                if kc > 0 and ca < 1e8: check_mark(ctx, 130, 70, 1.1 * kc, P["teal"])
+                ctx.restore()
+            ctx.restore()
+        if ca < 1e8:
+            u2 = ss(prog(S.lt, ca, 1.2)); k2 = 1 - ss(prog(S.lt, ca + 2.2, 0.5))
+            if u2 > 0 and k2 > 0:
+                mx = lerp(870, 1280, u2); my = 820 + 30 * math.sin(u2 * 6)
+                ctx.save(); ctx.push_group()
+                line(ctx, mx + 60, my + 60, mx + 140, my + 140, P["wood2"], 26); ctx.new_path(); ctx.arc(mx, my, 85, 0, 6.29); col(ctx, P["white"], 0.25); ctx.fill_preserve(); ctx.set_line_width(16); col(ctx, P["navy"]); ctx.stroke()
+                ctx.pop_group_to_source(); ctx.paint_with_alpha(k2); ctx.restore()
+        ks = back(prog(S.lt, sa, 0.4))
+        if ks > 0 and sa < 1e8:
+            ctx.save(); ctx.translate(1560, 560); ctx.scale(1.7 - 0.7 * min(ks, 1), 1.7 - 0.7 * min(ks, 1)); stamp_mark(ctx, 0, 0, 1.4, S.p.get("stamp", "REQUIRED"), c=P["brick"], a=min(1, ks)); ctx.restore()
+    layer(ctx, S, 1.0, m, push=0.05, focus=(1250, 700))
+
+
 SHOTS = {
+    "cost_shift": cost_shift_shot, "beef_label": beef_label_shot,
     "comply_or_court": comply_or_court_shot,
     "veto_stamp": veto_stamp_shot, "override_path": override_path_shot, "file_vault": file_vault_shot, "right_to_sue": right_to_sue_shot, "records_counter": records_counter_shot,
     "balance_pans": balance_pans_shot,

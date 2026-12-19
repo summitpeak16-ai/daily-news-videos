@@ -1,0 +1,188 @@
+{
+  "date": "2026-12-19",
+  "slug": "2026-12-19-congress-passes-farm-bill-snap-delay",
+  "tag": "POLITICS",
+  "title": "Congress Passes Its First Farm Bill Since 2018",
+  "subtitle": "A two-year pause on SNAP cost shifts, and what farmers get",
+  "title_caption": "Daily Political Briefing  |  December 19, 2026",
+  "title_narration": "Welcome to today's political briefing. On Friday, the Senate passed a five year farm bill by a vote of eighty eight to nine, sending it to President Trump. It is the first full farm bill to clear Congress since twenty eighteen. It sets policy for farmers and ranchers, and it delays a costly change to food assistance for two years. Here is what is in it, and why some lawmakers still object.",
+  "title_shots": [
+    {"type": "capitol", "at": 0, "mood": "day"},
+    {"type": "vote_threshold", "at": 1, "label": "SENATE, FRIDAY DEC. 18", "yes": 88, "no": 9, "seats": 100, "count_at": 1.15, "x": 1250},
+    {"type": "farm", "at": 2.5},
+    {"type": "cost_shift", "at": 3.4, "shift_at": 3.6}
+  ],
+  "thumb_line1": "FARM BILL",
+  "thumb_line2": "SNAP CUTS PAUSED",
+  "thumb": {"unit": 0, "t": 22},
+  "slides": [
+    {
+      "title": "Eight Years in the Making",
+      "bullets": [
+        "House passed the five-year farm bill 376-43 on Friday, Dec. 11",
+        "Senate passed it 88-9 on Friday, Dec. 18",
+        "First full farm bill since 2018; programs ran on temporary extensions since 2023",
+        "President Trump has said he will sign it"
+      ],
+      "caption": "Sources: AP via PBS NewsHour, ABC News, USA Today, The National News Desk, Just The News",
+      "narration": "The House passed the bill on December eleventh, three hundred seventy six to forty three. One week later, the Senate followed, eighty eight to nine. Farm bills are usually renewed every five years, but the last full one passed in twenty eighteen. Since twenty twenty three, farm programs have run on temporary extensions. The president has said he will sign this one.",
+      "shots": [
+        {"type": "vote_threshold", "at": 0, "label": "HOUSE, FRIDAY DEC. 11", "yes": 376, "no": 43, "seats": 435, "count_at": 0.2, "x": 1250},
+        {"type": "vote_threshold", "at": 1, "label": "SENATE, FRIDAY DEC. 18", "yes": 88, "no": 9, "seats": 100, "count_at": 1.1, "x": 1250},
+        {"type": "timeline", "at": 2, "y": 720, "pad": 340, "nodes": [
+          {"year": "2018", "label": "Last full farm bill", "at": 2.4},
+          {"year": "2023", "label": "Extensions begin", "at": 3.1},
+          {"year": "2026", "label": "New five-year bill", "at": 3.6}
+        ]},
+        {"type": "law_building", "at": 4, "doc_at": 4.1, "check_at": 99, "doc_title": "FARM BILL"}
+      ],
+      "facts": [
+        {"text": "House: 376–43", "sub": "Friday, Dec. 11", "at": 0, "delay": 1.5},
+        {"text": "Senate: 88–9", "sub": "Friday, Dec. 18", "at": 1, "delay": 1.2, "color": "2f6f73"},
+        {"text": "First full farm bill since 2018", "at": 2, "delay": 1.0}
+      ]
+    },
+    {
+      "title": "The Food Aid Fight",
+      "bullets": [
+        "The 2025 tax and spending law makes states with high SNAP payment error rates pay part of benefit costs",
+        "Error rates count overpayments and underpayments; USDA says they are not a measure of fraud",
+        "States at 6% or higher would pay 5% to 15% of benefit costs",
+        "The cost share was set to start in October 2027"
+      ],
+      "caption": "Sources: AP via PBS NewsHour, The National News Desk, Fox23, USA Today, Newsweek",
+      "narration": "The biggest fight was over SNAP, the food assistance program once known as food stamps. Under the tax and spending law President Trump signed in twenty twenty five, states with high payment error rates must start paying part of the cost of benefits. Those error rates count overpayments and underpayments, and they are not a measure of fraud. States at six percent or higher would pay a share, from five percent up to fifteen percent of benefit costs. That was set to begin in October of twenty twenty seven.",
+      "shots": [
+        {"type": "farm", "at": 0, "bag_at": 0.3},
+        {"type": "cost_shift", "at": 1, "gauge_at": 2.0, "shift_at": 3.0, "tag": "5% TO 15%"}
+      ],
+      "facts": [
+        {"text": "Error rate 6% or higher: states pay", "sub": "From 5% up to 15% of benefit costs", "at": 3, "delay": 0.8},
+        {"text": "Was set to start Oct. 2027", "at": 4, "delay": 0.5, "color": "2f6f73"}
+      ]
+    },
+    {
+      "title": "A Two-Year Pause",
+      "bullets": [
+        "The farm bill delays the state cost share to October 2029",
+        "Democrats wanted the cost shift repealed but settled for a delay",
+        "Sen. Amy Klobuchar (D-Minn.) estimates the delay saves Minnesota $260 million",
+        "Expanded work requirements and a higher state share of administrative costs remain"
+      ],
+      "caption": "Sources: AP via PBS NewsHour, The National News Desk, Fox23, Just The News, Ballotpedia",
+      "narration": "The farm bill pushes that start date back two years, to October of twenty twenty nine. Democrats wanted the cost shift repealed entirely, but settled for the delay. Minnesota Senator Amy Klobuchar, the top Democrat on the Senate Agriculture Committee, estimated it would save her state two hundred sixty million dollars. Other parts of the twenty twenty five law stay in place, including expanded work requirements, and a bigger state share of the cost of running the program.",
+      "shots": [
+        {"type": "deadline_shift", "at": 0, "rows": [{"from": ["OCT", "2027"], "to": ["OCT", "2029"], "label": "STATE COST SHARE BEGINS", "at": 0.3}]},
+        {"type": "cost_shift", "at": 1, "shift_at": 0.9, "pause_at": 1.5, "tag": "5% TO 15%", "calendar": ["UNTIL OCT", "2029"]},
+        {"type": "states_map", "at": 2, "states": [{"name": "Minnesota", "text": "MINNESOTA", "label": "$260 MILLION SAVED", "color": "teal", "at": 2.4, "dx": 330, "dy": -40}], "view": [-96, 40, 1.0], "view_to": [-94, 44, 1.6]},
+        {"type": "law_building", "at": 3, "doc_at": 3.1, "check_at": 3.6, "doc_title": "STILL IN EFFECT"}
+      ],
+      "facts": [
+        {"text": "Delayed to October 2029", "at": 0, "delay": 2.0},
+        {"text": "Klobuchar: Minnesota saves $260M", "sub": "Her estimate", "at": 2, "delay": 3.0, "color": "2f6f73"},
+        {"text": "Work requirements still apply", "at": 3, "delay": 1.5}
+      ]
+    },
+    {
+      "title": "What Farmers Get",
+      "bullets": [
+        "Expanded disaster aid for crop farmers and livestock producers",
+        "More money for conservation and rural infrastructure",
+        "Year-round nationwide sales of E15, a 15% ethanol gasoline blend",
+        "Some lawmakers tied to the oil industry opposed the E15 change"
+      ],
+      "caption": "Sources: AP via PBS NewsHour, The National News Desk, ABC News, USA Today via AgWeb",
+      "narration": "For farmers and ranchers, the bill expands disaster aid for crop farmers and livestock producers. It also puts more money into conservation and rural infrastructure. And it allows year round sales of E fifteen nationwide, a gasoline blend with fifteen percent ethanol. Some lawmakers tied to the oil industry opposed that change.",
+      "shots": [
+        {"type": "farm", "at": 0},
+        {"type": "capitol", "at": 1, "mood": "day", "calendar": ["FARM BILL", "5 YRS"], "calendar_at": 1.2},
+        {"type": "farm", "at": 2, "pump_at": 2.2},
+        {"type": "coalition", "at": 3, "support_at": 99, "oppose_at": 3.1, "label_l": "", "label_r": "OIL-TIED CRITICS", "plain": true}
+      ],
+      "facts": [
+        {"text": "More disaster aid", "sub": "For crop farmers and livestock producers", "at": 0, "delay": 1.0},
+        {"text": "Year-round E15 sales", "sub": "A 15% ethanol gasoline blend", "at": 2, "delay": 1.5, "color": "2f6f73"}
+      ]
+    },
+    {
+      "title": "Labels on Beef",
+      "bullets": [
+        "Country-of-origin labeling returns for certain beef products",
+        "Congress repealed the earlier labeling rule in 2015 after World Trade Organization rulings",
+        "Certain beef sold in stores will have to list where it came from",
+        "The provision is part of the five-year farm bill now headed to the president"
+      ],
+      "caption": "Sources: AP via PBS NewsHour, ABC News, USA Today",
+      "narration": "The bill also brings back country of origin labels for beef. Congress dropped that requirement about a decade ago, after rulings at the World Trade Organization. Now certain beef sold in stores will have to say where it came from.",
+      "shots": [
+        {"type": "beef_label", "at": 0},
+        {"type": "timeline", "at": 1, "y": 720, "pad": 380, "nodes": [
+          {"year": "2015", "label": "Labels dropped", "at": 1.3},
+          {"year": "2026", "label": "Labels return", "at": 1.7}
+        ]},
+        {"type": "beef_label", "at": 2, "label_at": 2.05, "check_at": 2.5}
+      ],
+      "facts": [
+        {"text": "Beef origin labels return", "at": 0, "delay": 1.0},
+        {"text": "Dropped about a decade ago", "sub": "After World Trade Organization rulings", "at": 1, "delay": 1.0, "color": "2f6f73"}
+      ]
+    },
+    {
+      "title": "Who Objected",
+      "bullets": [
+        "Most of the 43 House no votes came from conservative Republicans",
+        "House Freedom Caucus: the delay would \"undo a historic win\" from the 2025 law",
+        "Some Republicans say the cost share pushes states to reduce errors",
+        "Anti-hunger advocates call the delay a win but say new hurdles remain"
+      ],
+      "caption": "Sources: ABC News, Newsweek, Maryland Matters, Yahoo News, AP via PBS NewsHour, Ballotpedia",
+      "narration": "Not everyone was on board. Most of the forty three House no votes came from conservative Republicans. The House Freedom Caucus said delaying the cost shift would undo a historic win from the twenty twenty five law. Some Republicans argue the cost share gives states a reason to cut their error rates. On the other side, anti hunger advocates call the delay a win, but say families still face new hurdles under the work requirements.",
+      "shots": [
+        {"type": "chamber", "at": 0, "house_at": 0.6, "senate_at": 1.2, "house": [376, 43], "senate": [88, 9]},
+        {"type": "statements", "at": 2, "left": "UNDOES A HISTORIC WIN", "left_at": 2.2, "left_head": "FREEDOM CAUCUS", "right": "A WIN, BUT HURDLES REMAIN", "right_at": 4.1, "right_head": "ANTI-HUNGER ADVOCATES", "drop": 215}
+      ],
+      "facts": [
+        {"text": "43 House no votes", "sub": "Mostly conservative Republicans", "at": 1, "delay": 0.4}
+      ]
+    }
+  ],
+  "debate": {
+    "title": "Supporters vs Critics",
+    "left_head": "FOR THE DELAY",
+    "left": [
+      "States need time to cut errors",
+      "Protects state budgets",
+      "Keeps eligible families fed"
+    ],
+    "right_head": "AGAINST THE DELAY",
+    "right": [
+      "Undoes a 2025 reform",
+      "States need skin in the game",
+      "Taxpayers cover state errors"
+    ],
+    "caption": "Sources: Maryland Matters, AP via PBS NewsHour, Newsweek, ABC News, Ballotpedia",
+    "narration": "Supporters of the delay, including Democrats and anti hunger groups, say states need time to lower their error rates, that the cost shift would squeeze state budgets, and that it could push eligible families off food aid. Critics, including the House Freedom Caucus and other conservatives, say the delay undoes a key reform, that states need skin in the game, and that taxpayers should not pay for states' mistakes.",
+    "left_at": 0,
+    "right_at": 1
+  },
+  "closing": {
+    "question": "Should states pay when food aid errors run high?",
+    "caption": "Next: the president's signature, and SNAP error rates in 2027",
+    "narration": "The bill now heads to the president's desk. So what do you think? Should states have to pay more when their food aid error rates run high? Let us know in the comments, and subscribe for a balanced political briefing every day.",
+    "question_at": 2
+  },
+  "sources": [
+    "AP via PBS NewsHour - Senate approves 5-year farm bill, sending it to Trump to sign (Dec. 18, 2026) - https://www.pbs.org/newshour/politics/senate-passes-5-year-farm-bill-to-shore-up-food-and-agriculture-support-sending-it-to-trump",
+    "AP via PBS NewsHour - Congress could delay making states pay for SNAP benefits based on errors in the food aid program (Dec. 9, 2026) - https://www.pbs.org/newshour/politics/congress-could-delay-making-states-pay-for-snap-benefits-based-on-errors-in-the-food-aid-program",
+    "ABC News - House passes farm bill that delays SNAP cuts for 2 years (Dec. 11, 2026) - https://abcnews.com/Politics/house-passes-farm-bill-delays-snap-cuts-2/story?id=138857397",
+    "USA Today via Yahoo News - Congress passes farm bill for first time in 8 years, delaying SNAP cuts (Dec. 18, 2026) - https://www.yahoo.com/news/politics/articles/congress-passes-farm-bill-first-154802137.html",
+    "USA Today via AgWeb - House passes long-awaited farm bill, pleasing ranchers and delaying SNAP cuts (Dec. 11, 2026) - https://www.agweb.com/news/policy/house-passes-long-awaited-farm-bill-pleasing-ranchers-and-delaying-snap-cuts",
+    "The National News Desk via Local 12 - Congress passes first farm bill in years, delaying new costs for states running SNAP (Dec. 18, 2026) - https://local12.com/news/nation-world/congress-passes-first-farm-bill-in-years-delaying-new-costs-for-states-running-snap",
+    "Just The News - Senate passes farm bill, includes delays on SNAP cuts (Dec. 18, 2026) - https://justthenews.com/government/congress/senate-passes-farm-bill-includes-delays-snap-cuts",
+    "Fox23 - Farm bill delays potential SNAP cost shift for Oklahoma until 2029 (Dec. 18, 2026) - https://fox23.com/news/in-depth/in-depth-farm-bill-delays-potential-snap-cost-shift-for-oklahoma-until-2029",
+    "Yahoo News - The farm bill will delay major changes to SNAP until 2029 (Dec. 18, 2026) - https://www.yahoo.com/news/us/article/the-farm-bill-will-delay-major-changes-to-snap-until-2029-experts-warn-the-hurdles-for-recipients-arent-going-away-155417324.html",
+    "Newsweek - Full list of Republicans who voted against farm bill amid SNAP revolt (Dec. 11, 2026) - https://newsweek.com/full-list-of-republicans-who-voted-against-farm-bill-amid-snap-revolt-12817707",
+    "Maryland Matters (States Newsroom) - Farm bill deal would delay increased state cost-share for nutrition assistance (Dec. 8, 2026) - https://marylandmatters.org/2026/12/08/repub/farm-bill-deal-would-delay-increased-state-cost-share-for-nutrition-assistance/",
+    "Ballotpedia News - Agriculture committee leaders negotiate 2-year delay in state benefit cost share (Dec. 15, 2026) - https://news.ballotpedia.org/2026/12/15/senate-house-agriculture-committee-leaders-negotiate-2-year-delay-in-state-benefit-cost-share/"
+  ]
+}
