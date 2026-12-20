@@ -1,0 +1,389 @@
+{
+  "date": "2026-12-20",
+  "slug": "2026-12-20-congress-passes-protect-college-sports-act",
+  "tag": "POLITICS",
+  "title": "Congress Passes a College Sports Overhaul",
+  "subtitle": "What the Protect College Sports Act changes, and why it split both parties",
+  "title_caption": "Daily Political Briefing  |  December 20, 2026",
+  "title_narration": "Welcome to today's political briefing. Early Sunday morning, the Senate gave final approval to the Protect College Sports Act, a sweeping overhaul of college athletics, and sent it to President Trump. Here is what the bill does, why it divided members of both parties, and what comes next.",
+  "title_shots": [
+    {
+      "type": "stadium",
+      "mood": "night",
+      "at": 0,
+      "title_until": 1
+    },
+    {
+      "type": "capitol",
+      "mood": "night",
+      "at": 1
+    }
+  ],
+  "thumb_line1": "COLLEGE SPORTS",
+  "thumb_line2": "NEW U.S. RULES",
+  "thumb_icon": "gavel",
+  "thumb": {
+    "unit": 1,
+    "t": 6.0
+  },
+  "slides": [
+    {
+      "title": "What Happened",
+      "bullets": [
+        "Senate gave final approval 71-27 in a post-midnight session early Sunday, Dec. 20",
+        "House passed its amended version 218-205 on Tuesday, Dec. 15",
+        "Written by Sens. Ted Cruz (R-Texas) and Maria Cantwell (D-Wash.)",
+        "Trump supports it; backers say he hopes to sign it at a College Football Playoff game"
+      ],
+      "caption": "Sources: AP, ESPN, CBS Sports, Reuters, U.S. Senate",
+      "narration": "In a rare session after midnight, the Senate voted seventy one to twenty seven to give the bill final approval. That vote accepted the version the House passed on Tuesday, two hundred eighteen to two hundred five. The bill was written by Republican Senator Ted Cruz of Texas and Democratic Senator Maria Cantwell of Washington. It first passed the Senate in September, but the House made changes, which required this second vote. President Trump supports the bill, and senators who back it say he hopes to sign it at a College Football Playoff game.",
+      "shots": [
+        {
+          "type": "stadium",
+          "mood": "night",
+          "at": 0,
+          "board": [
+            "SENATE FINAL VOTE",
+            "71 - 27"
+          ],
+          "board_at": 0.25
+        },
+        {
+          "type": "chamber",
+          "at": 1,
+          "house": [
+            218,
+            205
+          ],
+          "senate": [
+            71,
+            27
+          ],
+          "house_at": 1,
+          "senate_at": 0.2
+        },
+        {
+          "type": "coalition",
+          "at": 2,
+          "plain": true,
+          "support_at": 99,
+          "oppose_at": 99
+        },
+        {
+          "type": "timeline",
+          "at": 3,
+          "y": 700,
+          "nodes": [
+            {
+              "year": "SEPT",
+              "label": "Senate passes its version",
+              "at": 3
+            },
+            {
+              "year": "DEC 15",
+              "label": "House passes changes",
+              "at": 3.4
+            },
+            {
+              "year": "DEC 20",
+              "label": "Senate gives final approval",
+              "at": 3.75
+            }
+          ],
+          "pad": 340
+        },
+        {
+          "type": "stadium",
+          "mood": "night",
+          "at": 4,
+          "doc_at": 4.3,
+          "doc": "AWAITING SIGNATURE"
+        }
+      ],
+      "facts": [
+        {
+          "text": "Senate: 71-27, early Sunday",
+          "sub": "Final approval sends the bill to President Trump",
+          "at": 0,
+          "delay": 1.0
+        },
+        {
+          "text": "House: 218-205 on Tuesday",
+          "at": 1
+        },
+        {
+          "text": "Written by Sens. Cruz (R) and Cantwell (D)",
+          "at": 2
+        }
+      ]
+    },
+    {
+      "title": "Why Congress Stepped In",
+      "bullets": [
+        "Years of lawsuits and name, image and likeness deals reshaped college sports",
+        "A 2025 legal settlement lets schools share revenue directly with athletes",
+        "The NCAA and the bill's authors back one set of national rules",
+        "Supporters say the goal is stability"
+      ],
+      "caption": "Sources: AP, ESPN, CBS Sports, Reuters",
+      "narration": "College sports have been changing fast. Years of lawsuits, and new deals that let athletes earn money from their name, image and likeness, have upended the old rules. Under a legal settlement in twenty twenty five, schools can already share some of their revenue directly with athletes. Supporters, including the N C A A, say the industry now needs one set of national rules to bring stability.",
+      "shots": [
+        {
+          "type": "stadium",
+          "mood": "day",
+          "at": 0
+        },
+        {
+          "type": "courthouse",
+          "at": 1,
+          "days": 0
+        },
+        {
+          "type": "cap_jar",
+          "at": 2,
+          "layers": [
+            {
+              "label": "REVENUE SHARING",
+              "v": 0.4,
+              "color": "teal",
+              "at": 2.2
+            }
+          ]
+        },
+        {
+          "type": "rule_shield",
+          "at": 3,
+          "book": "ONE SET OF\nNATIONAL\nRULES",
+          "tabs_at": 99
+        }
+      ],
+      "facts": [
+        {
+          "text": "2025 settlement: revenue sharing",
+          "sub": "Schools can share some revenue directly with athletes",
+          "at": 2
+        }
+      ]
+    },
+    {
+      "title": "Pay Limits and a Legal Shield",
+      "bullets": [
+        "Schools may spend an extra $27.5 million a year to retain athletes, $5 million tied to women's and Olympic sports",
+        "In all, close to $50 million per school",
+        "Endorsement deals must be real endorsements, not pay-for-play by boosters",
+        "Limited antitrust exemption to enforce rules on pay, transfers and eligibility"
+      ],
+      "caption": "Sources: AP, ESPN, CBS Sports, Reuters",
+      "narration": "The bill sets national limits on what schools can pay athletes. On top of revenue sharing, schools could spend an additional twenty seven and a half million dollars a year to keep athletes, with five million of that tied to women's and Olympic sports. In all, that comes to close to fifty million dollars per school. Athletes can still earn endorsement money, but deals must be real endorsements, not pay for play arranged by boosters. And the bill gives colleges a limited antitrust exemption, which means more legal protection when they enforce national rules on pay, transfers and eligibility.",
+      "shots": [
+        {
+          "type": "cap_jar",
+          "at": 0,
+          "x": 1120,
+          "layers": [
+            {
+              "label": "REVENUE SHARING",
+              "v": 0.4,
+              "color": "teal",
+              "at": 0
+            },
+            {
+              "label": "+$22.5M RETENTION",
+              "v": 0.3,
+              "color": "ochre2",
+              "at": 1
+            },
+            {
+              "label": "+$5M WOMEN'S & OLYMPIC",
+              "v": 0.12,
+              "color": "brick",
+              "at": 1.5
+            }
+          ],
+          "lid_at": 2,
+          "lid": "CAP",
+          "total_at": 2.2,
+          "total": [
+            "NEARLY $50M",
+            "PER SCHOOL, PER YEAR"
+          ]
+        },
+        {
+          "type": "stadium",
+          "mood": "day",
+          "at": 3
+        },
+        {
+          "type": "rule_shield",
+          "at": 4,
+          "book": "NATIONAL\nRULES",
+          "tabs": [
+            "PAY",
+            "TRANSFERS",
+            "ELIGIBILITY"
+          ],
+          "tabs_at": 4.4,
+          "shield_at": 4.2,
+          "suits_at": 4.7
+        }
+      ],
+      "facts": [
+        {
+          "text": "+$27.5M a year to retain athletes",
+          "sub": "$5M of it tied to women's and Olympic sports",
+          "at": 1
+        },
+        {
+          "text": "Close to $50M per school",
+          "at": 2
+        },
+        {
+          "text": "Limited antitrust exemption",
+          "at": 4.3
+        }
+      ]
+    },
+    {
+      "title": "Eligibility, Transfers and Jobs",
+      "bullets": [
+        "Five years of eligibility",
+        "One transfer without penalty",
+        "The wealthiest athletic programs cannot cut women's or Olympic teams for nine years",
+        "Whether athletes are school employees is left unresolved"
+      ],
+      "caption": "Sources: AP, ESPN, CBS Sports, Reuters",
+      "narration": "The bill also writes national eligibility rules. Athletes would get five years to play, and one transfer without a penalty. Schools with the biggest athletic budgets could not cut women's or Olympic teams for nine years. But the bill leaves one big question unresolved, whether college athletes are employees of their schools.",
+      "shots": [
+        {
+          "type": "eligibility",
+          "at": 0,
+          "years_at": 1,
+          "transfer_at": 1.5
+        },
+        {
+          "type": "roster_board",
+          "at": 2,
+          "heading": "PROTECTED TEAMS",
+          "teams": [
+            "SWIMMING",
+            "TENNIS",
+            "SOCCER",
+            "ROWING",
+            "TRACK",
+            "GOLF"
+          ],
+          "lock_at": 2.4,
+          "lock_tag": "NO CUTS FOR 9 YEARS"
+        },
+        {
+          "type": "crossroads",
+          "at": 3,
+          "left": "EMPLOYEES?",
+          "right": "STUDENTS?",
+          "cargo": "ATHLETES",
+          "roll_at": 3,
+          "ask_at": 3.5
+        }
+      ],
+      "facts": [
+        {
+          "text": "5 years to play, 1 free transfer",
+          "at": 1
+        },
+        {
+          "text": "Employee status left unresolved",
+          "at": 3,
+          "delay": 1.0
+        }
+      ],
+      "facts_pos": "tl"
+    },
+    {
+      "title": "The House Changes",
+      "bullets": [
+        "Buyouts for fired coaches limited to about one year of base salary",
+        "National coaches' groups opposed the buyout change",
+        "International athletes capped at 20% of a roster, starting in 2029",
+        "Some Democrats plan to revisit it when they take control of Congress in January"
+      ],
+      "caption": "Sources: AP, ESPN, CBS Sports",
+      "narration": "The House added two provisions that drew pushback. One limits what a school owes a coach it fires to roughly one year of the coach's base salary. National coaches' groups opposed that change. The other caps international athletes at twenty percent of a team's roster, starting in twenty twenty nine. Critics warned it could upend sports like hockey and tennis, and some Democrats say they will try to change it when their party takes control of Congress in January.",
+      "shots": [
+        {
+          "type": "coach_buyout",
+          "at": 0,
+          "check_at": 0.3,
+          "cap_at": 1,
+          "stamp_at": 1.6
+        },
+        {
+          "type": "roster_board",
+          "at": 3,
+          "n": 10,
+          "badges": [
+            3,
+            8
+          ],
+          "badge_at": 3.1,
+          "cap_at": 3.4,
+          "cap_label": "20% MAX"
+        },
+        {
+          "type": "capitol",
+          "mood": "dusk",
+          "at": 4,
+          "calendar": [
+            "JANUARY",
+            "2027"
+          ],
+          "calendar_at": 4.5
+        }
+      ],
+      "facts": [
+        {
+          "text": "Coach buyouts: about 1 year of salary",
+          "at": 1,
+          "delay": 0.8
+        },
+        {
+          "text": "International athletes: 20% cap",
+          "sub": "Starting in 2029",
+          "at": 3
+        }
+      ]
+    }
+  ],
+  "debate": {
+    "title": "Supporters vs Critics",
+    "left_head": "SUPPORTERS SAY",
+    "left": [
+      "One set of national rules brings stability",
+      "Keeps women's and Olympic teams in place",
+      "Closes pay-for-play loopholes"
+    ],
+    "right_head": "CRITICS SAY",
+    "right": [
+      "Caps athlete pay but not coach salaries",
+      "Weakens athletes' bargaining power",
+      "Does too little to protect athletes"
+    ],
+    "caption": "Sources: AP, ESPN, CBS Sports, Reuters",
+    "narration": "Supporters, including Senators Cruz and Cantwell and the N C A A, argue the bill brings stability with one set of national rules, keeps women's and Olympic teams in place, and closes loopholes that let boosters disguise pay for play as endorsements. Critics, including the Congressional Black Caucus, many House Democrats and some coaches, argue it caps what athletes can earn while placing no cap on coaches' salaries, weakens athletes' bargaining power, and does too little to protect the athletes themselves.",
+    "left_at": 0,
+    "right_at": 1
+  },
+  "closing": {
+    "question": "Will national rules bring stability to college sports, or limit what athletes can earn?",
+    "caption": "Next: watch for the president's signature and whether the new Congress revisits the House changes",
+    "narration": "Next, watch for the president's signature, and whether the new Congress tries to rewrite the coaching and international provisions. So what do you think? Will national rules bring stability to college sports, or do they limit what athletes can earn? Let us know in the comments, and subscribe for a balanced political briefing every day.",
+    "question_at": 1
+  },
+  "sources": [
+    "Associated Press (via ABC News) - Congress approves sweeping overhaul of college sports, sending it to Trump (Dec. 20, 2026) - https://abcnews.com/US/wireStory/congress-approves-sweeping-overhaul-college-sports-sending-trump-139070339",
+    "ESPN - Senate passes Protect College Sports Act; NCAA calls it 'huge win' for athletes (Dec. 20, 2026) - https://www.espn.com/college-sports/story/_/id/50835734/senate-passes-protect-college-sports-act-ncaa-calls-huge-win",
+    "CBS Sports - Congress passes Protect College Sports Act: Historic bill heads to President Trump for signature (Dec. 20, 2026) - https://www.cbssports.com/college-football/news/congress-protect-college-sports-act-trump-ncaa/",
+    "Reuters (via Yahoo Sports) - US Senate sends college sports overhaul to Trump (Dec. 20, 2026) - https://sports.yahoo.com/college-sports/articles/us-senate-sends-college-sports-065422284.html",
+    "ESPN - House passes amended Protect College Sports Act in bid to 'restore stability' (Dec. 15, 2026) - https://www.espn.com/college-sports/story/_/id/50794272/house-passes-protect-college-sports-act-bid-restore-stability",
+    "U.S. Senate Daily Press - Floor log, Saturday, December 19, 2026 - https://dailypress.senate.gov/saturday-december-19-2026"
+  ]
+}

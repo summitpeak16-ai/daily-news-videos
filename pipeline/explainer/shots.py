@@ -3732,7 +3732,347 @@ def beef_label_shot(ctx, S):
     layer(ctx, S, 1.0, m, push=0.05, focus=(1250, 700))
 
 
+# =============================== COLLEGE SPORTS (Dec 20, 2026) ===============================
+def _crowd_stands(ctx, y0, y1, t, seed, night):
+    rows = 8; rh = (y1 - y0) / rows; rng = random.Random(seed)
+    for r in range(rows):
+        y = y0 + r * rh
+        frect(ctx, -300, y, W + 600, rh - 4, shade(P["navy2"] if night else P["stone2"], 0.85 + 0.03 * r))
+        for i in range(72):
+            x = -280 + i * 33 + (r % 2) * 16
+            c = [P["teal"], P["brick"], P["ochre"], P["white"], P["sage"], P["rose"]][rng.randrange(6)]
+            bob = 4 * max(0, math.sin(t * 5 + i * 0.9 + r * 1.7)) if rng.random() < 0.45 else 0
+            circle(ctx, x, y + rh * 0.55 - bob, 8.5, c, 0.85 if night else 0.95)
+
+
+def stadium_shot(ctx, S):
+    """College football stadium: stands with a bobbing crowd, light towers, players jogging across the field, a ball arcing between them.
+    p['mood'] night/day; p['board'] ["HEADER","BIG"] scoreboard (pops at board_at); p['doc_at'] a small signing table with a paper,
+    pen and pulsing "?" appears on the field, tagged p['doc'] (default "AWAITING SIGNATURE")."""
+    night = S.p.get("mood", "night") == "night"
+    if night: sky(ctx, P["navy"], P["navy2"])
+    else: sky(ctx, P["sky"], P["sky2"])
+    ba = _at(S, "board_at", 0); da = _at(S, "doc_at")
+    def back_():
+        if not night: drift_clouds(ctx, S, 120, 3, 5, 0.8)
+        for x in (150, 1770):  # light towers
+            frect(ctx, x - 9, 120, 18, 260, P["grey2"])
+            frect(ctx, x - 90, 60, 180, 80, P["ink"], r=8)
+            on = ss(prog(S.lt, 0.2, 0.6)) if night else 0.0
+            for i in range(4):
+                for j in range(2):
+                    circle(ctx, x - 66 + i * 44, 82 + j * 36, 14, P["gold"] if night else P["stone"])
+            if on > 0:
+                circle(ctx, x, 100, 220, P["gold"], 0.08 * on); circle(ctx, x, 100, 120, P["gold"], 0.12 * on)
+        _crowd_stands(ctx, 330, 640, S.t, 7, night)
+        frect(ctx, -300, 624, W + 600, 22, P["brick2"])
+    layer(ctx, S, 0.4, back_)
+    def field():
+        frect(ctx, -300, 646, W + 600, H, P["sage2"])
+        for k in range(-3, 16):
+            x = k * 160
+            frect(ctx, x, 646, 80, H, P["sage"], 0.25)
+            line(ctx, x, 650, x + (x - 960) * 0.35, H + 20, P["white"], 5, a=0.65)
+        # players jogging both ways (generic, no logos)
+        pa = 1 - ss(prog(S.lt, da - 0.6, 0.6)) if da < 1e8 else 1.0
+        for i in range(6 if pa > 0 else 0):
+            d = 1 if i % 2 == 0 else -1; sp = 70 + 12 * i
+            x = ((300 * i + S.t * sp * d) % (W + 500)) - 250
+            y = 800 + (i % 3) * 70
+            ctx.save(); ctx.push_group()
+            person(ctx, x, y, 0.62 + (i % 3) * 0.06, suit=P["teal"] if d > 0 else P["brick"], t=S.t, seed=40 + i, facing=d, walk=S.t * 9 + i,
+                   hat="helmet", pants=P["white"])
+            ctx.pop_group_to_source(); ctx.paint_with_alpha(pa); ctx.restore()
+        u = (S.t * 0.45) % 1.0  # ball arc
+        bx = lerp(520, 1400, u); by = 760 - 260 * math.sin(math.pi * u)
+        ctx.save(); ctx.translate(bx, by); ctx.rotate(S.t * 6); ctx.scale(1.0, 0.6); circle(ctx, 0, 0, 22, P["wood"]); ctx.restore()
+        if da < 1e8:
+            k = back(prog(S.lt, da, 0.6))
+            if k > 0:
+                ctx.save(); ctx.translate(1160, 900); ctx.scale(k, k)
+                frect(ctx, -230, -40, 460, 30, P["wood"], r=6); frect(ctx, -200, -10, 22, 150, P["wood2"]); frect(ctx, 178, -10, 22, 150, P["wood2"])
+                paper_sheet(ctx, -30, -60, 150, 40, -0.05, 2)
+                line(ctx, 70, -64, 140, -110, P["ink"], 7)
+                q = 1 + 0.08 * math.sin(S.t * 5)
+                circle(ctx, 120, -250, 62 * q, P["white"]); poly(ctx, [(90, -200), (120, -200), (80, -160)], P["white"])
+                text(ctx, "?", 120, -222, 80, P["brick"], align="center", family="Gelasio")
+                lab = S.p.get("doc", "AWAITING SIGNATURE"); w = text_w(ctx, lab, 34) + 50
+                frect(ctx, -w / 2, 160, w, 60, P["navy2"], r=30); text(ctx, lab, 0, 202, 34, P["white"], align="center")
+                ctx.restore()
+    layer(ctx, S, 1.0, field, push=0.05)
+    if "board" in S.p:
+        k = back(prog(S.lt, ba, 0.6))
+        if k > 0:
+            hd, big = S.p["board"]
+            ctx.save(); ctx.translate(1280, 190); ctx.scale(k, k)
+            frect(ctx, -330 + 10, -130 + 12, 660, 280, P["shadow"], 0.3, r=14)
+            frect(ctx, -330, -130, 660, 280, P["ink"], r=14); frect(ctx, -310, -110, 620, 240, P["navy"], r=10)
+            for i in range(22):
+                on = (int(S.t * 6) + i) % 3 != 0
+                circle(ctx, -300 + i * 28.5, -120, 5, P["gold"], 0.9 if on else 0.3); circle(ctx, -300 + i * 28.5, 140, 5, P["gold"], 0.3 if on else 0.9)
+            text(ctx, hd, 0, -50, 44, P["white"], align="center")
+            text(ctx, big, 0, 90, 118, P["gold"], align="center", family="Gelasio")
+            frect(ctx, -30, 150, 18, 140, P["grey2"]); frect(ctx, 12, 150, 18, 140, P["grey2"])
+            ctx.restore()
+
+
+def cap_jar_shot(ctx, S):
+    """Spending cap as a glass jar on a desk: coloured coin layers p['layers'] [{"label", "v" (share of jar height), "color", "at"}] fill
+    from the bottom (coins drop in) with labels on the right; at lid_at a lid p['lid'] (default "CAP") drops on; at total_at a tag
+    p['total'] ["BIG","small"] pops below the jar. p['x'] jar centre (default 1150)."""
+    frect(ctx, -300, -300, W + 600, H + 600, hx("dfe3d2")); layer(ctx, S, 0.3, lambda: [circle(ctx, x, 300, 260, hx("e6e9db")) for x in (200, 900, 1600)])
+    cx = S.p.get("x", 1150); layers = S.p.get("layers", []); la = _at(S, "lid_at"); ta = _at(S, "total_at")
+    top, base, hw = 330, 880, 230
+    def m():
+        frect(ctx, -300, 900, W + 600, 500, P["wood"]); frect(ctx, -300, 900, W + 600, 14, shade(P["wood"], 1.2))
+        frect(ctx, cx - hw + 14, top + 18, 2 * hw, base - top + 20, P["shadow"], 0.15, r=40)
+        y = base; filling = False
+        for i, L in enumerate(layers):
+            t0 = S.bt(L.get("at", i)); u = eo(prog(S.lt, t0, 1.4)); h = (base - top - 40) * L.get("v", 0.3) * u
+            if 0 < u < 1: filling = True
+            if h > 0:
+                c = P.get(L.get("color", ["teal", "ochre2", "brick"][i % 3]), P["teal"])
+                ctx.save(); rrect(ctx, cx - hw + 10, top + 10, 2 * hw - 20, base - top - 10, 34); ctx.clip()
+                frect(ctx, cx - hw, y - h, 2 * hw, h, c)
+                ctx.rectangle(cx - hw, y - h, 2 * hw, h); ctx.clip()
+                for q in range(int(h / 44) + 2):
+                    for j in range(5): coin(ctx, cx - hw + 50 + j * 92 + (q % 2) * 40, y - 22 - q * 44, 20, a=0.5)
+                ctx.restore()
+                k = back(prog(S.lt, t0 + 0.6, 0.5))
+                if k > 0 and L.get("label"):
+                    lab = L["label"]; w = text_w(ctx, lab, 34) + 44; ly = y - h / 2
+                    line(ctx, cx + hw - 10, ly, cx + hw + 40, ly, P["ink"], 4, a=k)
+                    ctx.save(); ctx.translate(cx + hw + 40 + w / 2, ly); ctx.scale(k, k)
+                    frect(ctx, -w / 2, -32, w, 64, P["white"], r=10); frect(ctx, -w / 2, -32, 12, 64, c, r=4)
+                    text(ctx, lab, 6, 12, 34, P["ink"], align="center"); ctx.restore()
+            y -= h
+        if filling:  # coins dropping in
+            for q in range(4):
+                u = (S.t * 1.6 + q * 0.25) % 1.0
+                coin(ctx, cx - 60 + q * 40, lerp(top - 120, y - 20, u * u), 20)
+        # glass
+        rrect(ctx, cx - hw, top, 2 * hw, base - top, 40); col(ctx, P["white"], 0.18); ctx.fill_preserve(); ctx.set_line_width(8); col(ctx, P["grey2"], 0.8); ctx.stroke()
+        frect(ctx, cx - hw + 30, top + 40, 18, base - top - 120, P["white"], 0.45, r=9)
+        frect(ctx, cx - hw + 20, top - 34, 2 * hw - 40, 40, P["white"], 0.25, r=8)
+        k = prog(S.lt, la, 0.5)
+        if la < 1e8 and k > 0:
+            ly = lerp(-200, top - 60, eo(k)) + (6 * math.sin(min(1, (S.lt - la - 0.5) * 8) * math.pi) if k >= 1 and S.lt - la < 0.62 else 0)
+            frect(ctx, cx - hw - 20 + 6, ly + 8, 2 * hw + 40, 80, P["shadow"], 0.2, r=12)
+            frect(ctx, cx - hw - 20, ly, 2 * hw + 40, 80, P["navy2"], r=12)
+            text(ctx, S.p.get("lid", "CAP"), cx, ly + 58, 50, P["white"], align="center")
+        kt = back(prog(S.lt, ta, 0.5))
+        if ta < 1e8 and kt > 0:
+            big, sm = (S.p.get("total", ["", ""]) + [""])[:2]
+            w = max(text_w(ctx, big, 64, family="Gelasio"), text_w(ctx, sm, 30)) + 70
+            ctx.save(); ctx.translate(cx, 990); ctx.scale(kt, kt); ctx.rotate(-0.02)
+            frect(ctx, -w / 2 + 6, -62, w, 124, P["shadow"], 0.25, r=12); frect(ctx, -w / 2, -68, w, 124, P["gold"], r=12)
+            text(ctx, big, 0, -8, 64, P["ink"], align="center", family="Gelasio"); text(ctx, sm, 0, 38, 30, P["ink"], align="center")
+            ctx.restore()
+    layer(ctx, S, 1.0, m, push=0.04, focus=(cx, 600))
+
+
+def _folder(ctx, x, y, s, lab, rot=0.0, a=1.0):
+    ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s)
+    frect(ctx, -90, -70, 70, 22, P["ochre2"], a, r=5); frect(ctx, -90, -58, 180, 120, P["gold"], a, r=6)
+    text(ctx, lab, 0, 14, 26, P["ink"], align="center", a=a); ctx.restore()
+
+
+def rule_shield_shot(ctx, S):
+    """A national rulebook on a lectern: coloured tabs p['tabs'] (e.g. PAY / TRANSFERS / ELIGIBILITY) slide out at tabs_at; at shield_at a
+    gold shield p['shield'] (label below, default "ANTITRUST EXEMPTION") rises in front; from suits_at folders p['suit'] (default "LAWSUIT")
+    fly in from the right and bounce off the shield. p['book'] cover title (\\n allowed)."""
+    frect(ctx, -300, -300, W + 600, H + 600, P["cream"])
+    layer(ctx, S, 0.3, lambda: [frect(ctx, x, -300, 60, H + 600, P["paper"]) for x in range(-240, W + 300, 150)])
+    tb, sh, su = _at(S, "tabs_at", 0.3), _at(S, "shield_at"), _at(S, "suits_at")
+    bx, by = 1080, 560
+    def m():
+        frect(ctx, -300, 940, W + 600, 300, P["wood2"]); frect(ctx, -300, 940, W + 600, 14, P["wood"])
+        poly(ctx, [(bx - 200, 940), (bx + 200, 940), (bx + 150, 760), (bx - 150, 760)], P["wood"])
+        poly(ctx, [(bx - 260, 790), (bx + 260, 790), (bx + 230, 740), (bx - 230, 740)], P["wood2"])
+        ka = max(0.001, back(prog(S.lt, 0.15, 0.6)))
+        ctx.save(); ctx.translate(bx, by); ctx.scale(ka, ka); ctx.rotate(0.01 * math.sin(S.t))
+        tabs = S.p.get("tabs", [])
+        for i, lab in enumerate(tabs):
+            u = eo(prog(S.lt, tb + i * 0.35, 0.6)); c = [P["teal"], P["brick"], P["ochre2"], P["sage2"]][i % 4]
+            w = text_w(ctx, lab, 30) + 50; x0 = 160 - w + (w + 40) * u
+            frect(ctx, x0, -190 + i * 95, w, 70, c, r=10); text(ctx, lab, x0 + w / 2 + 10, -144 + i * 95, 30, P["white"], align="center")
+        frect(ctx, -220 + 10, -260 + 12, 420, 500, P["shadow"], 0.25, r=12)
+        frect(ctx, -220, -260, 420, 500, P["navy2"], r=12); frect(ctx, -220, -260, 40, 500, P["navy"], r=12)
+        frect(ctx, -150, -200, 300, 6, P["gold"]); frect(ctx, -150, 150, 300, 6, P["gold"])
+        for j, ln in enumerate(S.p.get("book", "NATIONAL\nRULES").split("\n")): text(ctx, ln, 10, -80 + j * 70, 56, P["white"], align="center", family="Gelasio")
+        ctx.restore()
+        ks = back(prog(S.lt, sh, 0.6)); sx, sy = bx + 560, 600
+        if sh < 1e8 and ks > 0:
+            glow = 0.15 + 0.08 * math.sin(S.t * 4)
+            circle(ctx, sx, sy, 220 * ks, P["gold"], glow)
+            ctx.save(); ctx.translate(sx, sy); ctx.scale(ks * 2.2, ks * 2.2); _shield(ctx, 0, 0, 1.0, P["ochre"]); _shield(ctx, 0, 4, 0.78, P["gold"]); ctx.restore()
+            check_mark(ctx, sx, sy + 10, 1.6 * ks, P["white"])
+            lab = S.p.get("shield", "ANTITRUST EXEMPTION"); w = text_w(ctx, lab, 36) + 60
+            frect(ctx, sx - w / 2, 800, w, 66, P["navy2"], min(1, ks), r=33); text(ctx, lab, sx, 846, 36, P["white"], align="center", a=min(1, ks))
+        if su < 1e8:
+            for q in range(6):
+                t0 = su + q * 0.75; u = prog(S.lt, t0, 1.0)
+                if u <= 0: continue
+                y0 = 420 + (q % 3) * 120
+                if u < 0.55:
+                    f = u / 0.55; x = lerp(W + 160, sx + 210, f); y = y0 + (sy - 60 - y0) * f * 0.3; r = -0.2
+                else:
+                    f = (u - 0.55) / 0.45; x = sx + 210 + 260 * f; y = y0 + (sy - 60 - y0) * 0.3 - 120 * math.sin(f * 2.2) + 500 * f * f; r = 2.5 * f
+                _folder(ctx, x, y, 1.0, S.p.get("suit", "LAWSUIT"), r, 1 - max(0, u - 0.8) * 5 if sh < 1e8 else 1)
+    layer(ctx, S, 1.0, m, push=0.04, focus=(1100, 600))
+
+
+def eligibility_shot(ctx, S):
+    """Eligibility clock and a transfer: five year tiles p['n'] (default 5) fill one by one from years_at (label p['years'], default
+    "5 YEARS TO PLAY"); an athlete with a duffel bag walks from SCHOOL A to SCHOOL B along a dashed arc at transfer_at, tag p['tag']
+    (default "1 FREE TRANSFER")."""
+    sky(ctx, P["sky"], P["sky2"]); layer(ctx, S, 0.2, lambda: drift_clouds(ctx, S, 380, 3, 21, 0.7))
+    ya, ta = _at(S, "years_at", 0.3), _at(S, "transfer_at"); n = S.p.get("n", 5)
+    layer(ctx, S, 0.5, lambda: hills(ctx, 780, 30, P["hill"], 11))
+    def m():
+        ground(ctx, 860, P["sage"]); frect(ctx, -300, 860, W + 600, 14, shade(P["sage"], 0.85))
+        for x, c, lab in ((330, P["teal"], "SCHOOL A"), (1590, P["brick"], "SCHOOL B")):
+            columns_facade(ctx, x, 860, 440, 230, 0.8, 5)
+            line(ctx, x + 250, 860, x + 250, 520, P["grey2"], 7)
+            wv = math.sin(S.t * 4 + x) * 10
+            poly(ctx, [(x + 254, 530), (x + 254, 610), (x + 390, 570 + wv)], c)
+            w = text_w(ctx, lab, 34) + 40; frect(ctx, x - w / 2, 900, w, 56, c, r=10); text(ctx, lab, x, 940, 34, P["white"], align="center")
+        # year tiles
+        tw = 150; gap = 22; x0 = 1060 - (n * tw + (n - 1) * gap) / 2 + 300
+        ky = back(prog(S.lt, ya - 0.3, 0.5))
+        if ky > 0:
+            lab = S.p.get("years", "5 YEARS TO PLAY"); text(ctx, lab, x0 + (n * tw + (n - 1) * gap) / 2, 120, 44, P["navy2"], align="center", a=min(1, ky))
+        for i in range(n):
+            k = back(prog(S.lt, ya + i * 0.35, 0.45))
+            if k <= 0: continue
+            x = x0 + i * (tw + gap)
+            ctx.save(); ctx.translate(x + tw / 2, 220); ctx.scale(k, k)
+            frect(ctx, -tw / 2 + 5, -55 + 7, tw, 110, P["shadow"], 0.2, r=10); frect(ctx, -tw / 2, -55, tw, 110, P["white"], r=10)
+            frect(ctx, -tw / 2, -55, tw, 30, P["teal"], r=10); frect(ctx, -tw / 2, -40, tw, 15, P["teal"])
+            text(ctx, f"YEAR {i + 1}", 0, -32, 22, P["white"], align="center")
+            text(ctx, str(i + 1), 0, 40, 56, P["ink"], align="center", family="Gelasio")
+            ctx.restore()
+        # athlete + transfer arc
+        u = ss(prog(S.lt, ta, 3.2)) if ta < 1e8 else 0.0
+        ax0, ax1 = 600, 1330
+        if ta < 1e8:
+            kk = ss(prog(S.lt, ta - 0.4, 0.6))
+            ctx.save(); ctx.set_dash([22, 16]); ctx.set_line_width(7); col(ctx, P["ochre2"], kk)
+            ctx.move_to(ax0, 600); ctx.curve_to(ax0 + 200, 420, ax1 - 200, 420, ax1, 600); ctx.stroke(); ctx.restore()
+            poly(ctx, [(ax1 + 18, 612), (ax1 - 30, 590), (ax1 - 4, 560)], P["ochre2"], kk)
+            kt = back(prog(S.lt, ta + 0.4, 0.5))
+            if kt > 0:
+                lab = S.p.get("tag", "1 FREE TRANSFER"); w = text_w(ctx, lab, 38) + 60
+                ctx.save(); ctx.translate((ax0 + ax1) / 2, 470); ctx.scale(kt, kt); frect(ctx, -w / 2 + 5, -40 + 7, w, 72, P["shadow"], 0.2, r=36)
+                frect(ctx, -w / 2, -40, w, 72, P["navy2"], r=36); text(ctx, lab, 0, 10, 38, P["white"], align="center"); ctx.restore()
+        x = lerp(ax0, ax1, u); moving = 0 < u < 1
+        hb, hf = person(ctx, x, 880, 1.1, suit=P["teal"] if u < 0.5 else P["brick"], t=S.t, seed=17, walk=S.t * 8 if moving else None, pants=P["navy"], ra=(0.1, 0.1))
+        frect(ctx, hf[0] - 40, hf[1] - 4, 80, 44, P["navy"], r=16); frect(ctx, hf[0] - 12, hf[1] - 18, 24, 18, P["navy"], r=6)
+    layer(ctx, S, 1.0, m, push=0.04)
+
+
+def _jersey(ctx, x, y, s, c, num):
+    poly(ctx, [(x - 50 * s, y - 60 * s), (x - 20 * s, y - 70 * s), (x, y - 58 * s), (x + 20 * s, y - 70 * s), (x + 50 * s, y - 60 * s), (x + 78 * s, y - 30 * s),
+               (x + 56 * s, y - 12 * s), (x + 44 * s, y - 24 * s), (x + 44 * s, y + 60 * s), (x - 44 * s, y + 60 * s), (x - 44 * s, y - 24 * s), (x - 56 * s, y - 12 * s),
+               (x - 78 * s, y - 30 * s)], c)
+    text(ctx, str(num), x, y + 32 * s, 52 * s, P["white"], align="center", family="Gelasio")
+
+
+def roster_board_shot(ctx, S):
+    """Locker room with a roster board of jersey cards. p['n'] cards (default 10, two rows); p['teams'] labels (sport names) shown under the
+    jerseys instead of numbers. p['badges'] indices get a small globe badge at badge_at; at cap_at a dashed bracket groups them and tag
+    p['cap_label'] (e.g. "20% MAX") pops. At lock_at a padlock drops on the board with tag p['lock_tag']. p['heading']."""
+    frect(ctx, -300, -300, W + 600, H + 600, P["stone2"])
+    def lockers():
+        for i in range(-2, 16):
+            x = i * 150; frect(ctx, x + 6, 0, 138, 860, shade(P["teal2"], 0.9)); frect(ctx, x + 6, 0, 138, 860, P["white"], 0.04)
+            for j in range(4): frect(ctx, x + 40, 120 + j * 22, 70, 8, P["shadow"], 0.25, r=4)
+            frect(ctx, x + 112, 400, 14, 50, P["grey"], r=5)
+        frect(ctx, -300, 860, W + 600, 400, P["wood"]); frect(ctx, -300, 860, W + 600, 14, shade(P["wood"], 1.2))
+    layer(ctx, S, 0.35, lockers)
+    teams = S.p.get("teams"); n = len(teams) if teams else S.p.get("n", 10)
+    badges = S.p.get("badges", []); bda, cpa, lka = _at(S, "badge_at"), _at(S, "cap_at"), _at(S, "lock_at")
+    bx, by, bw, bh = 700, 150, 1120, 740
+    cols = (n + 1) // 2
+    def m():
+        frect(ctx, bx + 12, by + 14, bw, bh, P["shadow"], 0.25, r=12); frect(ctx, bx, by, bw, bh, P["white"], r=12)
+        frect(ctx, bx, by, bw, 92, P["navy2"], r=12); frect(ctx, bx, by + 72, bw, 20, P["navy2"])
+        text(ctx, S.p.get("heading", "TEAM ROSTER"), bx + bw / 2, by + 64, 44, P["white"], align="center", family="Gelasio")
+        pos = []
+        for i in range(n):
+            r_, c_ = divmod(i, cols); x = bx + bw / 2 + (c_ - (cols - 1) / 2) * (bw - 120) / max(cols, 1); y = by + 260 + r_ * 300
+            pos.append((x, y)); k = back(prog(S.lt, 0.2 + i * 0.08, 0.45))
+            if k <= 0: continue
+            ctx.save(); ctx.translate(x, y); ctx.scale(k, k)
+            _jersey(ctx, 0, 0, 1.0, [P["teal"], P["brick"], P["ochre2"], P["sage2"], P["navy2"]][i % 5] if teams else P["teal"], "" if teams else [3, 7, 11, 14, 22, 5, 9, 18, 24, 30, 1, 8][i % 12])
+            if teams:
+                text(ctx, teams[i], 0, 108, 30, P["ink"], align="center")
+            ctx.restore()
+            if i in badges and bda < 1e8:
+                kb = back(prog(S.lt, bda + badges.index(i) * 0.3, 0.45))
+                if kb > 0:
+                    gx, gy = x + 52, y - 60; circle(ctx, gx, gy, 30 * kb, P["water"]); ctx.new_path(); ctx.arc(gx, gy, 30 * kb, 0, 6.29); ctx.set_line_width(4); col(ctx, P["ink"]); ctx.stroke()
+                    ga = S.t * 1.5
+                    for q in range(2):
+                        xo = math.sin(ga + q * 3.1) * 18 * kb; line(ctx, gx + xo, gy - 22 * kb, gx + xo * 0.6, gy + 22 * kb, P["sage2"], 5, a=0.9 if math.cos(ga + q * 3.1) > 0 else 0.2)
+                    line(ctx, gx - 30 * kb, gy, gx + 30 * kb, gy, P["ink"], 3)
+        if cpa < 1e8 and badges:
+            k = ss(prog(S.lt, cpa, 0.6))
+            if k > 0:
+                xs = [pos[i][0] for i in badges]; ys = [pos[i][1] for i in badges]
+                x0, x1, y0, y1 = min(xs) - 100, max(xs) + 100, min(ys) - 110, max(ys) + 90
+                ctx.save(); ctx.set_dash([18, 12]); rrect(ctx, x0, y0, x1 - x0, y1 - y0, 16); ctx.set_line_width(7); col(ctx, P["brick"], k); ctx.stroke(); ctx.restore()
+                kt = back(prog(S.lt, cpa + 0.3, 0.5))
+                if kt > 0:
+                    lab = S.p.get("cap_label", "20% MAX"); w = text_w(ctx, lab, 44) + 60
+                    ctx.save(); ctx.translate((x0 + x1) / 2, y1 + 50); ctx.scale(kt, kt); frect(ctx, -w / 2, -36, w, 70, P["brick"], r=35); text(ctx, lab, 0, 14, 44, P["white"], align="center"); ctx.restore()
+        if lka < 1e8:
+            u = prog(S.lt, lka, 0.5)
+            if u > 0:
+                ly = lerp(-200, by + bh / 2 - 20, eo(u)); ctx.new_path(); padlock(ctx, bx + bw / 2, ly, 2.2, closed=ss(prog(S.lt, lka + 0.5, 0.4)))
+                kt = back(prog(S.lt, lka + 0.7, 0.5))
+                if kt > 0:
+                    lab = S.p.get("lock_tag", "PROTECTED"); w = text_w(ctx, lab, 42) + 60
+                    ctx.save(); ctx.translate(bx + bw / 2, by + bh + 70); ctx.scale(kt, kt); frect(ctx, -w / 2, -38, w, 72, P["navy2"], r=36); text(ctx, lab, 0, 14, 42, P["white"], align="center"); ctx.restore()
+    layer(ctx, S, 1.0, m, push=0.04, focus=(1260, 520))
+
+
+def coach_buyout_shot(ctx, S):
+    """Coach buyouts: a generic coach (cap, whistle, clipboard) on the sideline beside a giant check "BUYOUT"; at cap_at the long amount bar
+    shrinks to a short one labelled p['cap'] (default "ABOUT 1 YEAR OF BASE SALARY"); stamp p['stamp'] lands at stamp_at."""
+    sky(ctx, P["sky"], P["sky2"]); layer(ctx, S, 0.2, lambda: drift_clouds(ctx, S, 150, 3, 33))
+    ca, sa = _at(S, "cap_at"), _at(S, "stamp_at"); kc0 = _at(S, "check_at", 0.3)
+    layer(ctx, S, 0.45, lambda: (_crowd_stands(ctx, 420, 640, S.t, 9, False), frect(ctx, -300, 624, W + 600, 22, P["brick2"])))
+    def m():
+        frect(ctx, -300, 646, W + 600, H, P["sage2"])
+        for k in range(-3, 16): frect(ctx, k * 160, 646, 80, H, P["sage"], 0.25)
+        _, hf = person(ctx, 470, 960, 1.3, suit=P["navy2"], t=S.t, seed=5, hat="cap", pants=P["grey2"], ra=(0.9 + 0.15 * math.sin(S.t * 2), 1.2), la=(0.2, 0.3))
+        frect(ctx, hf[0] - 30, hf[1] - 60, 60, 80, P["wood"], r=5); frect(ctx, hf[0] - 22, hf[1] - 48, 44, 60, P["white"])
+        circle(ctx, 470, 960 - 1.3 * 170, 9, P["grey"])
+        k = back(prog(S.lt, kc0, 0.6))
+        if k <= 0: return
+        ctx.save(); ctx.translate(1230, 520); ctx.scale(k, k); ctx.rotate(-0.02)
+        frect(ctx, -440 + 10, -200 + 12, 880, 400, P["shadow"], 0.25, r=14); frect(ctx, -440, -200, 880, 400, hx("e8f0e4"), r=14)
+        ctx.set_line_width(4); col(ctx, P["teal2"]); rrect(ctx, -420, -180, 840, 360, 10); ctx.stroke()
+        text(ctx, "BUYOUT", -390, -110, 52, P["teal"], family="Gelasio")
+        text(ctx, "PAY TO: FIRED HEAD COACH", -390, -50, 30, P["grey2"])
+        u = ss(prog(S.lt, ca, 1.2)) if ca < 1e8 else 0.0
+        wbar = lerp(760, 260, u)
+        frect(ctx, -390, 10, wbar, 80, P["ochre"] if u < 1 else P["teal"], r=10)
+        nd = max(1, int(round(lerp(9, 2, u)))); text(ctx, "$" * nd, -390 + wbar / 2, 70, 56, P["ink"], align="center")
+        if u > 0.6:
+            text(ctx, S.p.get("cap", "ABOUT 1 YEAR OF BASE SALARY"), -390, 145, 32, P["ink"], a=ss((u - 0.6) / 0.4))
+        line(ctx, 160, 140, 400, 140, P["grey2"], 3)
+        ctx.restore()
+        ks = back(prog(S.lt, sa, 0.4))
+        if sa < 1e8 and ks > 0:
+            ctx.save(); ctx.translate(1500, 380); ctx.scale(1.7 - 0.7 * min(ks, 1), 1.7 - 0.7 * min(ks, 1)); stamp_mark(ctx, 0, 0, 1.4, S.p.get("stamp", "CAPPED"), c=P["brick"], a=min(1, ks)); ctx.restore()
+    layer(ctx, S, 1.0, m, push=0.04, focus=(1000, 600))
+
+
 SHOTS = {
+    "stadium": stadium_shot, "cap_jar": cap_jar_shot, "rule_shield": rule_shield_shot, "eligibility": eligibility_shot,
+    "roster_board": roster_board_shot, "coach_buyout": coach_buyout_shot,
     "cost_shift": cost_shift_shot, "beef_label": beef_label_shot,
     "comply_or_court": comply_or_court_shot,
     "veto_stamp": veto_stamp_shot, "override_path": override_path_shot, "file_vault": file_vault_shot, "right_to_sue": right_to_sue_shot, "records_counter": records_counter_shot,

@@ -112,6 +112,12 @@ Change shots every 1–2 sentences (roughly every 8–15 s). Preview the busiest
 | `records_counter` | records counter: clerk slides a labelled folder to each recipient | `who` [{label, folder, at}] (max 2) |
 | `cost_shift` | who pays for food aid: coins arc from a columned FEDERAL building into a grocery bag; error-rate gauge needle swings past a threshold; a domed STATE capitol starts paying too (tag); a DELAYED stamp lands on the state with an optional calendar | `bag`, `gauge_at` (+ `threshold` 6, `limit` 15, `needle`, `line` "6%", `gauge`), `shift_at` + `tag`, `pause_at` + `pause` + `calendar` ["UNTIL OCT","2029"], `left`/`right` |
 | `beef_label` | grocery meat case with generic beef packages; shopper with cart walks in; a COUNTRY OF ORIGIN label slaps onto a big package (globe spins, lines fill), magnifier sweeps and a check appears (no country or brand named) | `sign`, `label_at` + `label`, `check_at`, `stamp` + `stamp_at` |
+| `stadium` | college football stadium: bobbing crowd in the stands, light towers, players jogging, ball arcing; scoreboard; optional signing table with "?" | `mood` night/day, `board` ["HEADER","BIG"] + `board_at`, `doc_at` + `doc` (tag, default "AWAITING SIGNATURE"; players fade out) |
+| `cap_jar` | spending cap as a glass jar: coin layers fill from the bottom with side labels, a CAP lid drops on, total tag below | `layers` [{label, v (share of height), color, at}], `lid_at` + `lid`, `total_at` + `total` ["BIG","small"], `x` |
+| `rule_shield` | national rulebook on a lectern: coloured tabs slide out; a gold shield rises beside it and LAWSUIT folders bounce off | `book` (\n ok), `tabs` + `tabs_at`, `shield_at` + `shield` (label), `suits_at` + `suit` |
+| `eligibility` | five YEAR tiles fill one by one; an athlete with a duffel walks from SCHOOL A to SCHOOL B along a dashed arc with a tag | `n`, `years_at`, `years` (heading), `transfer_at`, `tag` |
+| `roster_board` | locker room roster board of jersey cards; globe badges + dashed "20% MAX" bracket; or sport-name cards with a padlock dropping on | `n` or `teams` [labels], `badges` [indices] + `badge_at`, `cap_at` + `cap_label`, `lock_at` + `lock_tag`, `heading` |
+| `coach_buyout` | sideline coach (cap, clipboard) beside a giant BUYOUT check whose amount bar shrinks; CAPPED stamp | `check_at`, `cap_at` + `cap` (label), `stamp_at` + `stamp` |
 | `debate` | balance scale, supporter/critic figures, point cards (auto from `debate`) | — |
 | `closing` | sunrise hilltop, question, comment/subscribe buttons (auto from `closing`) | — |
 
