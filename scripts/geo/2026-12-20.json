@@ -1,0 +1,221 @@
+{
+ "date": "2026-12-20",
+ "slug": "2026-12-20-geo",
+ "format": "explainer",
+ "brand": [
+  "DONBRER",
+  "GEOPOLITICS"
+ ],
+ "handle": "@DonBrerStudios",
+ "tagline": "ONE MAP. ONE STORY. EVERY DAY.",
+ "arcs": false,
+ "hook": [
+  "LEAVE KOREA?",
+  "30 MILES FROM KIM"
+ ],
+ "title": "Why America Keeps 28,500 Troops Next to North Korea 🇺🇸🇰🇷",
+ "question": "Should US troops stay in Korea, or is it time to come home?",
+ "intro": "Trump just warned that American troops in *South Korea* may have to *leave*. Look how close Seoul sits to *North Korea*, and you'll see why that rattles the South.",
+ "stories": [
+  {
+   "country": "SOUTH KOREA · NORTH KOREA",
+   "place": "SEOUL",
+   "lat": 37.5665,
+   "lon": 126.978,
+   "zoom": 42000,
+   "hl": [
+    [
+     "KOR",
+     "blue"
+    ],
+    [
+     "PRK",
+     "red"
+    ]
+   ],
+   "pins": [
+    [
+     37.9561,
+     126.6772,
+     "DMZ"
+    ]
+   ],
+   "measure": [
+    {
+     "a": [
+      37.5665,
+      126.978
+     ],
+     "b": [
+      37.9561,
+      126.6772
+     ],
+     "label": "≈30 MILES"
+    }
+   ],
+   "text": "Look at the map. This is *South Korea*, and this is *North Korea*. Seoul, home to about half of South Koreans, sits only about *thirty miles* from the border. That's less than Washington to Baltimore."
+  },
+  {
+   "country": "KOREAN WAR",
+   "place": "SEOUL",
+   "lat": 37.5665,
+   "lon": 126.978,
+   "zoom": 6000,
+   "year": "1950",
+   "hl": [
+    [
+     "KOR",
+     "blue"
+    ],
+    [
+     "PRK",
+     "red"
+    ]
+   ],
+   "card": "June 25, 1950: North Korea invades; Seoul falls on June 28",
+   "sources": "Britannica · US Dept. of Defense",
+   "text": "In *1950*, North Korean tanks crossed that line and took *Seoul* in just *three days*. Nearly *37,000 Americans* died in the war that followed."
+  },
+  {
+   "country": "THE DMZ",
+   "place": "PANMUNJOM",
+   "lat": 37.9561,
+   "lon": 126.6772,
+   "zoom": 12000,
+   "year": "1953",
+   "hl": [
+    [
+     "KOR",
+     "blue"
+    ],
+    [
+     "PRK",
+     "red"
+    ]
+   ],
+   "text": "The fighting stopped in *1953* with an armistice, never a peace treaty. A buffer *two and a half miles wide*, the DMZ, still splits Korea, and American troops never went home."
+  },
+  {
+   "country": "SOUTH KOREA",
+   "place": "SEOUL",
+   "lat": 37.5665,
+   "lon": 126.978,
+   "zoom": 5000,
+   "year": "1977",
+   "hl": [
+    [
+     "KOR",
+     "blue"
+    ],
+    [
+     "PRK",
+     "red"
+    ]
+   ],
+   "card": "Carter ordered US ground forces out; reversed in 1979 after intelligence showed a bigger North Korean army",
+   "sources": "AP · 38 North",
+   "text": "This has happened before. In *1977*, President *Carter* ordered US ground troops out of Korea. Then intelligence found the North's army was far bigger than thought, and by *1979* he backed down."
+  },
+  {
+   "country": "SOUTH KOREA",
+   "place": "CAMP HUMPHREYS",
+   "lat": 36.9632,
+   "lon": 127.0311,
+   "zoom": 20000,
+   "hl": [
+    [
+     "KOR",
+     "blue"
+    ],
+    [
+     "PRK",
+     "red"
+    ]
+   ],
+   "pins": [
+    [
+     37.9561,
+     126.6772,
+     "DMZ"
+    ]
+   ],
+   "measure": [
+    {
+     "a": [
+      37.9561,
+      126.6772
+     ],
+     "b": [
+      36.9632,
+      127.0311
+     ],
+     "label": "≈70 MILES"
+    }
+   ],
+   "card": "America's largest overseas base, built partly to move troops out of North Korean artillery range",
+   "sources": "US Army · Military Times",
+   "text": "But here's the strangest part. Most US troops aren't at the border anymore. They moved to *Camp Humphreys*, about *seventy miles* from the DMZ, partly to get away from North Korean *artillery*. It's now America's *largest overseas base*."
+  },
+  {
+   "country": "UNITED STATES",
+   "place": "MAR-A-LAGO",
+   "lat": 26.6758,
+   "lon": -80.037,
+   "zoom": 2400,
+   "hl": [
+    [
+     "USA",
+     "blue"
+    ]
+   ],
+   "card": "Trump: Korea got 'essentially free military'; cites $90 billion trade deficit. 'If we can't, we'll have to leave.'",
+   "sources": "AP · Al Jazeera · Euronews",
+   "text": "On Friday at *Mar-a-Lago*, Trump said Korea gets *essentially free military* while America runs a *ninety billion dollar* trade deficit with it. If no deal is reached, he said, *we'll have to leave*."
+  },
+  {
+   "country": "SOUTH KOREA",
+   "place": "SEOUL",
+   "lat": 37.5665,
+   "lon": 126.978,
+   "zoom": 6000,
+   "hl": [
+    [
+     "KOR",
+     "blue"
+    ]
+   ],
+   "card": "Seoul pays about $1.1 billion in 2026 toward US forces; Lee targets defense spending of 3.5% of GDP",
+   "sources": "Al Jazeera · Euronews",
+   "text": "Under its cost-sharing deal, Seoul pays about *1.1 billion dollars* this year toward US forces, and President *Lee* promised to raise defense spending to *3.5 percent* of GDP. Congress also limits how far Trump can cut troops."
+  },
+  {
+   "country": "EAST ASIA",
+   "place": "PYONGYANG",
+   "lat": 39.0392,
+   "lon": 125.7625,
+   "zoom": 2400,
+   "hl": [
+    [
+     "PRK",
+     "red"
+    ],
+    [
+     "CHN",
+     "red"
+    ],
+    [
+     "KOR",
+     "blue"
+    ],
+    [
+     "JPN",
+     "blue"
+    ]
+   ],
+   "card": "Trump plans to meet Kim Jong Un 'sometime next year', first since 2019",
+   "sources": "Al Jazeera · Euronews",
+   "text": "Meanwhile, Trump says he'll meet *Kim Jong Un* sometime next year, their first meeting since *2019*."
+  }
+ ],
+ "outro": "So, should US troops *stay* in Korea, or is it time to *come home*? Tell me in the comments, and subscribe for a new map every day."
+}
