@@ -1,0 +1,179 @@
+{
+ "date": "2026-12-21",
+ "slug": "2026-12-21-geo",
+ "format": "v4",
+ "brand": [
+  "DONBRER",
+  "GEOPOLITICS"
+ ],
+ "handle": "@DonBrerStudios",
+ "arcs": false,
+ "subscribe_beat": 4,
+ "hook": [
+  "DID JFK PROMISE",
+  "HANDS OFF CUBA?"
+ ],
+ "title": "Did America Really Promise Never to Invade Cuba? 🇺🇸🇨🇺",
+ "question": "Does Kennedy's word still protect Cuba, or is that deal dead?",
+ "open": {
+  "country": "CUBA",
+  "place": "CUBA",
+  "lat": 22.4,
+  "lon": -79.7,
+  "zoom": 5200,
+  "hl": [
+   [
+    "CUB",
+    "red"
+   ],
+   [
+    "USA",
+    "blue"
+   ]
+  ],
+  "text": "You've heard *Kennedy* promised never to invade *Cuba*. Declassified memos say that deal was *never finished*."
+ },
+ "stories": [
+  {
+   "country": "UNITED STATES · CUBA",
+   "place": "KEY WEST",
+   "lat": 24.5465,
+   "lon": -81.7975,
+   "zoom": 17000,
+   "hl": [
+    [
+     "USA",
+     "blue"
+    ],
+    [
+     "CUB",
+     "red"
+    ]
+   ],
+   "text": "And it matters now. US officials say the Pentagon is reviewing plans for a possible *operation* in Cuba, just *ninety miles* from Key West.",
+   "pins": [
+    [
+     23.1136,
+     -82.3666,
+     "HAVANA"
+    ]
+   ],
+   "measure": [
+    {
+     "a": [
+      24.5465,
+      -81.7975
+     ],
+     "b": [
+      23.2,
+      -81.45
+     ],
+     "label": "≈90 MILES"
+    }
+   ]
+  },
+  {
+   "country": "CUBA",
+   "place": "BAY OF PIGS",
+   "lat": 22.2,
+   "lon": -81.15,
+   "zoom": 6500,
+   "hl": [
+    [
+     "CUB",
+     "red"
+    ]
+   ],
+   "text": "In *1961*, about fourteen hundred CIA-backed exiles landed at the *Bay of Pigs*. They were crushed in *three days*.",
+   "year": "1961",
+   "cam2": {
+    "lat": 22.2,
+    "lon": -81.15,
+    "zoom": 13000
+   }
+  },
+  {
+   "country": "CUBA",
+   "place": "SAN CRISTÓBAL",
+   "lat": 22.717,
+   "lon": -83.05,
+   "zoom": 9000,
+   "hl": [
+    [
+     "CUB",
+     "red"
+    ],
+    [
+     "USA",
+     "blue"
+    ]
+   ],
+   "text": "A year later came Soviet *nuclear missiles*. Kennedy offered a trade. Pull them out under *UN inspection*, and America gives assurances against *invasion*.",
+   "year": "1962",
+   "cam2": {
+    "lat": 25.5,
+    "lon": -82.0,
+    "zoom": 5000
+   }
+  },
+  {
+   "country": "WASHINGTON",
+   "place": "WASHINGTON",
+   "lat": 38.9,
+   "lon": -77.04,
+   "zoom": 3000,
+   "hl": [
+    [
+     "USA",
+     "blue"
+    ],
+    [
+     "CUB",
+     "red"
+    ]
+   ],
+   "text": "But here's the strangest part. Castro *refused* the inspectors. And in *1970*, Henry Kissinger told Nixon, we never made a *formal* non-invasion pledge.",
+   "year": "1970",
+   "card": "Kissinger memo to Nixon: the understanding 'was never formally buttoned down'",
+   "sources": "US State Dept. · AP"
+  },
+  {
+   "country": "CUBA",
+   "place": "GUANTANAMO BAY",
+   "lat": 19.905,
+   "lon": -75.12,
+   "zoom": 5200,
+   "hl": [
+    [
+     "CUB",
+     "red"
+    ]
+   ],
+   "text": "And US troops are *already* in Cuba. Washington has leased *Guantanamo Bay* since 1903. Havana refuses to cash the *rent checks*.",
+   "cam2": {
+    "lat": 19.905,
+    "lon": -75.12,
+    "zoom": 12000
+   }
+  },
+  {
+   "country": "CUBA",
+   "place": "HAVANA",
+   "lat": 23.1136,
+   "lon": -82.3666,
+   "zoom": 6000,
+   "hl": [
+    [
+     "CUB",
+     "red"
+    ]
+   ],
+   "text": "No operation has been announced, and both sides still talk about *diplomacy*. But Cuba's president warns of *hell on earth* for any invader.",
+   "card": "Díaz-Canel, Saturday: 'hell on earth for any invader', but open to 'serious and responsible dialogue'",
+   "sources": "AFP · Al Jazeera"
+  }
+ ],
+ "close": {
+  "text": "So, does *Kennedy's word* still protect Cuba, or is that deal *dead*?"
+ }
+}

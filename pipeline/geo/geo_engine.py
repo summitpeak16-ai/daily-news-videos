@@ -237,8 +237,12 @@ def main():
     a = ap.parse_args()
     S = json.load(open(a.script)); os.makedirs(a.out, exist_ok=True)
     stories = S["stories"]
+    V4 = S.get("format") == "v4"                      # v4: opens on the map, no globe intro, no logo outro, ends on the question
+    if V4:
+        first = dict(S["open"]); last_ = {**{q: first[q] for q in ("country", "place", "lat", "lon", "zoom", "hl")}, **S["close"]}
+        stories = [first] + stories + [last_]
     # ---- narration timeline ----
-    segs = [("intro", S["intro"])] + [("story", s["text"]) for s in stories] + \
+    segs = [("story", s["text"]) for s in stories] if V4 else [("intro", S["intro"])] + [("story", s["text"]) for s in stories] + \
            ([("take", S["take"])] if S.get("take") else []) + [("outro", S["outro"])]
     cache = os.path.join(a.out, S["slug"] + "_narr.npz")
     if os.path.exists(cache):
@@ -246,16 +250,16 @@ def main():
     else:
         clips = [tts(clean(t), a.voice, a.speed) for _, t in segs]
         np.savez(cache, clips=np.array(clips, dtype=object))
-    lead = {"intro": 0.3, "story": 0.45, "take": 0.5, "outro": 0.4}
+    lead = {"intro": 0.3, "story": 0.28 if V4 else 0.45, "take": 0.5, "outro": 0.4}
     t, seg_t, words = 0.0, [], []
     for (kind, text), c in zip(segs, clips):
-        st = t + lead[kind]; d = len(c) / SR
+        st = t + (0.05 if V4 and not seg_t else lead[kind]); d = len(c) / SR
         seg_t.append((t, st, st + d))
         ws = words_with_keys(text); tot = sum(len(w) + 1 for w, _ in ws); u = st
         for w, k in ws:
             dw = d * (len(w) + 1) / tot; words.append((u, u + dw, w, k)); u += dw
-        t = st + d + 0.12
-    total = math.ceil((t + 1.2) * FPS) / FPS
+        t = st + d + (0.05 if V4 else 0.12)
+    total = math.ceil((t + (0.15 if V4 else 1.2)) * FPS) / FPS
     print("starts", [round(x[0],1) for x in seg_t], "total", round(total,1))
     voice = np.zeros(int(total * SR) + SR, np.float32)
     for (s0, st, en), c in zip(seg_t, clips): i = int(st * SR); voice[i:i + len(c)] += c
@@ -269,11 +273,27 @@ def main():
     # ---- camera keyframes ----
     START = (20.0, -40.0)
     cam_ll = [START] + [(s["lat"], s["lon"]) for s in stories]
-    story_start = [seg_t[i + 1][0] for i in range(len(stories))]
-    outro_start = seg_t[-1][0]
+    story_start = [seg_t[i + (0 if V4 else 1)][0] for i in range(len(stories))]
+    outro_start = total + 1 if V4 else seg_t[-1][0]
     take_start = seg_t[-2][0] if S.get("take") else outro_start
-    FLY = 1.15
+    FLY = 0.8 if V4 else 1.15
+    def fly(k): return 0.1 if V4 and k == 0 else FLY
+    def pose(k, tt):                                  # v4 camera while a beat holds: push in, then glide to optional cam2
+        s_ = stories[k]; t0 = story_start[k]; t1 = story_start[k + 1] if k + 1 < len(stories) else total
+        u = max(0.0, tt - t0); z = s_["zoom"] * (1 + 0.03 * u); ll = (s_["lat"], s_["lon"])
+        if k == 0: z *= 0.6 + 0.4 * eo(u / 0.9)
+        if s_.get("cam2"):
+            c2 = s_["cam2"]; q = eio((tt - (t0 + 0.4 * (t1 - t0))) / 1.4)
+            ll = slerp_ll(ll, (c2["lat"], c2["lon"]), q); z = z ** (1 - q) * (c2["zoom"] * (1 + 0.03 * u)) ** q
+        return ll, z
     def camera(tt):
+        if V4:
+            k = max(i for i in range(len(stories)) if tt >= story_start[i])
+            b_, zb = pose(k, tt)
+            if k == 0 or tt - story_start[k] >= FLY: return b_, zb
+            a_, za = pose(k - 1, story_start[k]); p = eio((tt - story_start[k]) / FLY)
+            dist = math.degrees(math.acos(max(-1, min(1, float(vec(*a_) @ vec(*b_))))))
+            return slerp_ll(a_, b_, p), (za ** (1 - p) * zb ** p) * (1 - min(0.75, dist / 70) * math.sin(math.pi * p))
         if tt < story_start[0]:                      # intro: zoom from space to first story
             p = eio(tt / story_start[0])
             ll = slerp_ll(START, cam_ll[1], eio(max(0, (tt - 0.3) / (story_start[0] - 0.3))))
@@ -324,7 +344,10 @@ def main():
         im_ = Image.new("RGBA", (int(tw_) + 40, 60), (0, 0, 0, 0)); dd_ = ImageDraw.Draw(im_)
         dd_.rounded_rectangle([0, 0, im_.width - 1, 59], radius=12, fill=(255, 214, 64, 245))
         dd_.text((20, 10), txt, font=f_, fill=(15, 15, 20)); return im_
-    cf = F("black", 70)
+    cf = F("black", 78 if V4 else 70)
+    subchip = Image.new("RGBA", (640, 84), (0, 0, 0, 0)); sd_ = ImageDraw.Draw(subchip)
+    sd_.rounded_rectangle([0, 0, 639, 83], radius=42, fill=RED + (245,))
+    sd_.text((320, 42), "SUBSCRIBE  ·  NEW MAP DAILY", font=F("black", 32), fill=WHITE, anchor="mm")
     # ---- render ----
     nf = int(total * FPS)
     want = None
@@ -339,7 +362,7 @@ def main():
     i = int(0.1 * SR); w_ = whoosh(1.4); sfx[i:i + len(w_)] += w_
     i = int(outro_start * SR); w_ = whoosh(1.0); sfx[i:i + len(w_)] += w_[: len(sfx) - i]
     for k in range(len(stories)):
-        i = int((story_start[k] + FLY + 0.05) * SR); p_ = pop(); sfx[i:i + len(p_)] += p_[: len(sfx) - i]
+        i = int((story_start[k] + fly(k) + 0.05) * SR); p_ = pop(); sfx[i:i + len(p_)] += p_[: len(sfx) - i]
     frames = range(nf) if not want else sorted(want)
     for fi in frames:
         tt = fi / FPS
@@ -348,13 +371,13 @@ def main():
         in_outro = tt >= outro_start
         hl = []
         if 0 <= k and not in_outro:
-            fade = eo((tt - story_start[k] - FLY * 0.6) / 0.5)
+            fade = eo((tt - story_start[k] - fly(k) * 0.6) / 0.5)
             hl = [(c, COL[col], 0.5 * fade) for c, col in stories[k]["hl"]]
         frame = render_globe(la0, lo0, R, hl)
         d = ImageDraw.Draw(frame)
         if R >= 1400 and BORDERS: draw_borders(d, la0, lo0, R, int(min(150, (R - 1400) / 6 + 60)))
         if 0 <= k and not in_outro:
-            s_ = stories[k]; t_in = tt - story_start[k] - FLY
+            s_ = stories[k]; t_in = tt - story_start[k] - fly(k)
             for m_ in s_.get("measure", []):
                 mp = eo((t_in - 0.2) / 0.8)
                 if mp <= 0: continue
@@ -398,7 +421,7 @@ def main():
         # pin + label
         if 0 <= k and not in_outro:
             s = stories[k]; x, y, vis = project(s["lat"], s["lon"], la0, lo0, R)
-            pp = eo((tt - story_start[k] - FLY + 0.1) / 0.35)
+            pp = eo((tt - story_start[k] - fly(k) + 0.1) / 0.35)
             if vis and pp > 0:
                 pulse = 1 + 0.35 * (0.5 + 0.5 * math.sin(tt * 6))
                 rr = 16 * pp
@@ -408,7 +431,7 @@ def main():
                 lx = min(max(30, x - lab.width / 2), W - 30 - lab.width)
                 frame.alpha_composite(lab, (int(lx), int(y - 100)))
             # news card
-            cp = eo((tt - story_start[k] - FLY - 0.05) / 0.35)
+            cp = eo((tt - story_start[k] - fly(k) - 0.05) / 0.35)
             nxt = story_start[k + 1] if k + 1 < len(stories) else take_start
             co = 1 - eo((tt - (nxt - 0.25)) / 0.25)
             if cp > 0 and cards[k] is not None:
@@ -416,7 +439,16 @@ def main():
                 cl = c.resize((int(c.width * sc), int(c.height * sc)), Image.BILINEAR) if sc < 0.999 else c
                 frame.alpha_composite(opac(cl, cp * co), (int((W - cl.width) / 2), int(1190 + (1 - cp) * 40)))
         # intro title
-        if tt < story_start[0] + 0.6:
+        if V4 and tt < story_start[1] + 0.3:          # hook card is readable on the very first frame
+            op = 1 - eo((tt - story_start[1]) / 0.3); gr = 1 + 0.18 * (1 - eo(tt / 0.35)); y0 = 200
+            for im_ in (t1, t3):
+                g_ = im_.resize((int(im_.width * gr), int(im_.height * gr)), Image.BILINEAR)
+                g_ = g_ if g_.width <= W else im_
+                frame.alpha_composite(opac(g_, op), (int((W - g_.width) / 2), y0)); y0 += im_.height + 8
+        if V4 and S.get("subscribe_beat") and k == S["subscribe_beat"]:
+            u = tt - story_start[k + 1] + 3.0; q = eo(u / 0.3) * (1 - eo((u - 2.7) / 0.3))
+            if q > 0: frame.alpha_composite(opac(subchip, q), (int((W - subchip.width) / 2), 1500))
+        if not V4 and tt < story_start[0] + 0.6:
             op = eo(tt / 0.35) * (1 - eo((tt - story_start[0]) / 0.5))
             y0 = 230
             row = Image.new("RGBA", (t1.width + t2.width, max(t1.height, t2.height)), (0, 0, 0, 0))
@@ -434,7 +466,7 @@ def main():
                     x = (W - tw * scale) / 2; pop_ = eo((tt - g[0][0]) / 0.1)
                     for p in parts:
                         pr = p.resize((int(p.width * scale * (0.92 + 0.08 * pop_)), int(p.height * scale * (0.92 + 0.08 * pop_))), Image.BILINEAR)
-                        frame.alpha_composite(pr, (int(x), int(300 - pr.height / 2)))
+                        frame.alpha_composite(pr, (int(x), int((530 if V4 and tt < story_start[1] else 300) - pr.height / 2)))
                         x += (p.width + sp) * scale
                     break
         # outro brand + follow button

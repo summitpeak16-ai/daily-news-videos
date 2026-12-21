@@ -1,4 +1,38 @@
-# DonBrer GeoPolitics — daily ONE-MAP explainer Short (FORMAT v3, from 2026-12-04)
+# DonBrer GeoPolitics — daily ONE-MAP explainer Short (FORMAT v4, from 2026-12-21)
+
+## FORMAT v4 — READ FIRST (approved by the user 2026-12-20; where it conflicts with anything below, v4 wins)
+**Why.** 22 Shorts in a row stopped at 1,008–2,236 views (median ~1,200). Only ~65% of views are "engaged"; 25–32% of the audience was gone
+a fifth of the way in (v3 spent ~9 s zooming over dark ocean with no captions); 40–45% of the remaining viewers left during the logo/subscribe outro.
+This is the "1K view jail": the test audience does not stay, so the feed stops. Lessons came from five creator videos plus our own analytics.
+
+**The 10-Short test (2026-12-21 to about 2026-12-30).** Keep the format constant so the result means something. Judge on stayed-to-watch (Studio, goal 80%+),
+average percentage viewed, subscribers per 1,000 views, and views at 24 h. If the median is still under 2,000 after 10 Shorts,
+tell the user and propose a change of visual style or voice (their own recorded voice is an option they have not decided on). Never promise 10k views.
+
+**Script rules**
+1. **60–75 seconds, about 150–175 words**, at `--speed 1.15`. Hard limits 55–80 s.
+2. **`open` = the paradox in the first 2 seconds, 12–20 words, on the map.** No greeting, no "Look at the map", no scene-setting. The news peg goes in beat 1.
+   A stranger with no background must see why it matters. It must be true as stated.
+3. **5–6 beats** (`stories`), 1–2 short sentences each, every beat adding something new. Keep one or two history beats with a `year`,
+   "But here's the strangest part" at about 50–60%, one attributed both-sides beat and, where it fits, the US stakes.
+4. **Something moves every 2–3 seconds:** use `cam2`, `measure`, `pins`, `year` or a card in any beat longer than ~7 s.
+5. **`close` = the binary question only, under ~15 words. End there.** No "tell me in the comments", no "subscribe", no thanks, no logo.
+   The camera returns to the opening shot so the Short loops. The question and comment prompt go in the description.
+6. **Subscribe prompt = the on-screen chip only** (`subscribe_beat`: 1-based index of the twist beat in `stories`). Do not say it aloud.
+
+**Topics.** The strongest hooks are broad and nearly evergreen, with a news peg from the last 7 days: nuclear sites, hidden or strange bases, submarines and gaps,
+"why can't X…", "could X…", US vs Russia. Plain news recaps and stories needing background usually flop, for us and for Great Circle
+(19 of its last 40 passed 10k; 11 of 40 stayed under 3k, so misses are normal). Add an angle nobody else has: a document, a number, an odd fact.
+The fact, attribution and no-invented-escalation rules below are unchanged. The Dec 12–18 campaign is over; none of its Shorts passed 10k.
+
+**Channel focus.** Only map geopolitics on this channel. The daily Congress explainers are paused during the test.
+
+**JSON** (`pipeline/geo/reference_v4.json` is the reference): `format` "v4", `hook` [2 lines ≤18 chars], `title`, `question`, `subscribe_beat`,
+`open` {country, place, lat, lon, zoom, hl, text}, `stories` [5–6 beats, same fields as v3 plus optional `cam2` {lat, lon, zoom}: the camera glides there mid-beat],
+`close` {text}. No `intro`/`outro`. In stills check 0 s, 1.5 s, each beat, each `cam2` position, the chip and the last frame.
+
+---
+# Background: FORMAT v3 (2026-12-04 to 2026-12-20). Audience, visual grammar, build, editorial and publishing rules still apply.
 
 Daily 9:16 YouTube Short (~90–120 s) on our 3D globe: ONE news-pegged story explained through geography.
 Free tools only (Kokoro TTS, numpy/Pillow, ffmpeg). Channel: Don Brer Politics, handle **@DonBrerStudios**.
