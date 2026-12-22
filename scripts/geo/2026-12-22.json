@@ -1,0 +1,189 @@
+{
+ "date": "2026-12-22",
+ "slug": "2026-12-22-geo",
+ "format": "v4",
+ "brand": [
+  "DONBRER",
+  "GEOPOLITICS"
+ ],
+ "handle": "@DonBrerStudios",
+ "arcs": false,
+ "subscribe_beat": 4,
+ "hook": [
+  "WILL PUTIN'S",
+  "BRIDGE SURVIVE?"
+ ],
+ "title": "Stalin's Bridge to Crimea Lasted Months. Will Putin's? 🇷🇺🇺🇦",
+ "question": "Will Putin's bridge outlast Stalin's, or end up the same way?",
+ "open": {
+  "country": "KERCH STRAIT",
+  "place": "CRIMEAN BRIDGE",
+  "lat": 45.3086,
+  "lon": 36.5061,
+  "zoom": 20000,
+  "hl": [
+   [
+    "RUS",
+    "red"
+   ],
+   [
+    "UKR",
+    "blue"
+   ]
+  ],
+  "text": "Russia's only bridge to *Crimea* was hit *twice in three days*. The last bridge here lasted just *months*."
+ },
+ "stories": [
+  {
+   "country": "RUSSIA · CRIMEA",
+   "place": "CRIMEAN BRIDGE",
+   "lat": 45.3086,
+   "lon": 36.5061,
+   "zoom": 42000,
+   "hl": [],
+   "text": "On Friday, Crimea's Moscow-installed governor said Ukraine had *attacked again*. By Sunday, *trains* across the twelve-mile bridge were halted once more.",
+   "measure": [
+    {
+     "a": [
+      45.275,
+      36.425
+     ],
+     "b": [
+      45.205,
+      36.66
+     ],
+     "label": "≈12 MILES"
+    }
+   ],
+   "card": "Aksyonov, Friday: 'The enemy has once again attacked the Crimean Bridge'",
+   "sources": "CBS News · AP · Kyiv Post"
+  },
+  {
+   "country": "OCCUPIED UKRAINE",
+   "place": "SEA OF AZOV",
+   "lat": 45.9,
+   "lon": 36.9,
+   "zoom": 9000,
+   "hl": [
+    [
+     "RUS",
+     "red"
+    ],
+    [
+     "UKR",
+     "blue"
+    ]
+   ],
+   "text": "Why it matters. Without it, Russia's supplies take the long road through *occupied southern Ukraine*, within range of Ukrainian *drones*.",
+   "pins": [
+    [
+     46.85,
+     35.37,
+     "MELITOPOL"
+    ],
+    [
+     47.1,
+     37.55,
+     "MARIUPOL"
+    ]
+   ],
+   "cam2": {
+    "lat": 46.6,
+    "lon": 36.3,
+    "zoom": 10000
+   }
+  },
+  {
+   "country": "KERCH STRAIT",
+   "place": "KERCH",
+   "lat": 45.357,
+   "lon": 36.468,
+   "zoom": 20000,
+   "hl": [
+    [
+     "RUS",
+     "red"
+    ],
+    [
+     "UKR",
+     "blue"
+    ]
+   ],
+   "text": "In *1943*, Hitler ordered a bridge here to push into the *Caucasus*. His retreating army *blew it up* before it was finished.",
+   "year": "1943"
+  },
+  {
+   "country": "KERCH STRAIT",
+   "place": "1944 RAIL BRIDGE",
+   "lat": 45.3284,
+   "lon": 36.6375,
+   "zoom": 20000,
+   "hl": [
+    [
+     "RUS",
+     "red"
+    ],
+    [
+     "UKR",
+     "blue"
+    ]
+   ],
+   "text": "But here's the strangest part. In *1944*, Stalin's engineers opened a rail bridge, partly from German parts. By February, *ice* from the Sea of Azov had *torn it apart*.",
+   "year": "1944",
+   "cam2": {
+    "lat": 45.3284,
+    "lon": 36.6375,
+    "zoom": 32000
+   },
+   "card": "Soviet rail bridge: first train November 1944, wrecked by drifting ice February 1945",
+   "sources": "Russian state archives · The Moscow Times"
+  },
+  {
+   "country": "RUSSIA · CRIMEA",
+   "place": "CRIMEAN BRIDGE",
+   "lat": 45.3086,
+   "lon": 36.5061,
+   "zoom": 20000,
+   "hl": [
+    [
+     "RUS",
+     "red"
+    ],
+    [
+     "UKR",
+     "blue"
+    ]
+   ],
+   "text": "Putin opened today's bridge in *2018*, four years after seizing Crimea. Ukraine claimed blasts on it in *2022* and *2023*.",
+   "year": "2018",
+   "cam2": {
+    "lat": 45.3086,
+    "lon": 36.5061,
+    "zoom": 22000
+   }
+  },
+  {
+   "country": "CRIMEA",
+   "place": "KERCH",
+   "lat": 45.357,
+   "lon": 36.468,
+   "zoom": 16000,
+   "hl": [
+    [
+     "RUS",
+     "red"
+    ],
+    [
+     "UKR",
+     "blue"
+    ]
+   ],
+   "text": "The Kremlin says the bridge is only for *peaceful* purposes and will be *rebuilt*. Kyiv has not claimed these latest strikes.",
+   "card": "Peskov: the bridge will be 'rebuilt, and it will be even better than before'",
+   "sources": "CBS News · TASS"
+  }
+ ],
+ "close": {
+  "text": "So, will *Putin's bridge* outlast Stalin's, or end up the *same way*?"
+ }
+}
