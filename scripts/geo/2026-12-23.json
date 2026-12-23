@@ -1,0 +1,201 @@
+{
+ "date": "2026-12-23",
+ "slug": "2026-12-23-geo",
+ "format": "v4",
+ "brand": [
+  "DONBRER",
+  "GEOPOLITICS"
+ ],
+ "handle": "@DonBrerStudios",
+ "arcs": false,
+ "subscribe_beat": 4,
+ "hook": [
+  "IRAN'S STRAIT?",
+  "IT'S OMAN'S WATER"
+ ],
+ "title": "Why Iran's Hormuz Attacks Happen in Oman's Waters 🇮🇷🇴🇲",
+ "question": "Who really holds Hormuz: Iran's guns, or Oman's map?",
+ "open": {
+  "country": "STRAIT OF HORMUZ",
+  "place": "STRAIT OF HORMUZ",
+  "lat": 26.55,
+  "lon": 56.45,
+  "zoom": 6500,
+  "hl": [
+   [
+    "IRN",
+    "red"
+   ],
+   [
+    "OMN",
+    "blue"
+   ]
+  ],
+  "text": "Iran keeps attacking ships in the *Strait of Hormuz*. But the shipping lanes mostly run through *Oman's* waters."
+ },
+ "stories": [
+  {
+   "country": "OMAN · MUSANDAM",
+   "place": "MUSANDAM",
+   "lat": 25.95,
+   "lon": 56.25,
+   "zoom": 30000,
+   "hl": [
+    [
+     "IRN",
+     "red"
+    ],
+    [
+     "OMN",
+     "blue"
+    ]
+   ],
+   "text": "This week, more ships *burned* here, just over *thirty miles* from Iran. Many attacks cluster off Oman's *Musandam*.",
+   "card": "UKMTO, Monday: a bulk carrier and a tanker struck by projectiles in the strait, both caught fire",
+   "sources": "Reuters · Al Jazeera · UKMTO",
+   "measure": [
+    {
+     "a": [
+      26.39,
+      56.38
+     ],
+     "b": [
+      26.85,
+      56.36
+     ],
+     "label": "≈32 MILES"
+    }
+   ]
+  },
+  {
+   "country": "OMAN · UAE",
+   "place": "MUSANDAM (OMAN)",
+   "lat": 26.05,
+   "lon": 56.2,
+   "zoom": 4200,
+   "hl": [
+    [
+     "OMN",
+     "blue"
+    ],
+    [
+     "IRN",
+     "red"
+    ]
+   ],
+   "text": "Musandam belongs to Oman, but the *UAE* cuts it off from the rest of Oman. US-guided tankers now hug its *coast*.",
+   "pins": [
+    [
+     25.27,
+     55.3,
+     "UAE"
+    ]
+   ],
+   "cam2": {
+    "lat": 25.7,
+    "lon": 56.2,
+    "zoom": 9000
+   }
+  },
+  {
+   "country": "PERSIAN GULF",
+   "place": "ABU MUSA",
+   "lat": 25.875,
+   "lon": 55.03,
+   "zoom": 30000,
+   "hl": [
+    [
+     "IRN",
+     "red"
+    ],
+    [
+     "ARE",
+     "blue"
+    ]
+   ],
+   "text": "In *1971*, just before the UAE was born, the Shah seized three islands here: *Abu Musa* and the two *Tunbs*. The UAE still claims them.",
+   "year": "1971",
+   "pins": [
+    [
+     26.25,
+     55.22,
+     "THE TUNBS"
+    ]
+   ]
+  },
+  {
+   "country": "OMAN · UAE",
+   "place": "MADHA (OMAN)",
+   "lat": 25.284,
+   "lon": 56.325,
+   "zoom": 6000,
+   "hl": [
+    [
+     "OMN",
+     "blue"
+    ],
+    [
+     "ARE",
+     "red"
+    ]
+   ],
+   "text": "But here's the strangest part. Inside the UAE sits *another* piece of Oman, *Madha*. And inside Madha, a UAE village, *Nahwa*. One of only *two* like it on Earth.",
+   "pins": [
+    [
+     25.268,
+     56.272,
+     "NAHWA (UAE)"
+    ]
+   ],
+   "cam2": {
+    "lat": 25.28,
+    "lon": 56.3,
+    "zoom": 16000
+   },
+   "card": "Nahwa: a UAE village inside Oman's Madha, itself inside the UAE",
+   "sources": "CNN · Rough Guides"
+  },
+  {
+   "country": "PERSIAN GULF",
+   "place": "SIRRI ISLAND",
+   "lat": 25.91,
+   "lon": 54.54,
+   "zoom": 16000,
+   "hl": [
+    [
+     "IRN",
+     "red"
+    ],
+    [
+     "USA",
+     "blue"
+    ]
+   ],
+   "text": "In *1988*, after an Iranian mine hit a US frigate, the Navy struck Iranian oil platforms near *Sirri Island*. Its biggest sea battle since *World War Two*.",
+   "year": "1988"
+  },
+  {
+   "country": "STRAIT OF HORMUZ",
+   "place": "STRAIT OF HORMUZ",
+   "lat": 26.55,
+   "lon": 56.45,
+   "zoom": 7000,
+   "hl": [
+    [
+     "IRN",
+     "red"
+    ],
+    [
+     "OMN",
+     "blue"
+    ]
+   ],
+   "text": "Tehran calls it a *new phase* and says tankers hit *mines*. Washington says the lanes are *cleared*. Oman talks to *both*.",
+   "card": "IRGC Navy, Dec 16: a 'new phase of management' of Hormuz. CENTCOM: primary routes cleared of mines",
+   "sources": "Al Jazeera · Reuters · gCaptain"
+  }
+ ],
+ "close": {
+  "text": "So, who really holds Hormuz: *Iran's guns*, or *Oman's map*?"
+ }
+}
