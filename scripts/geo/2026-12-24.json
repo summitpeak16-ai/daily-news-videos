@@ -1,0 +1,84 @@
+{
+ "date": "2026-12-24",
+ "slug": "2026-12-24-geo",
+ "format": "v4",
+ "brand": ["DONBRER", "GEOPOLITICS"],
+ "handle": "@DonBrerStudios",
+ "arcs": false,
+ "subscribe_beat": 4,
+ "hook": ["NATO ALLY BOUGHT", "RUSSIAN MISSILES"],
+ "title": "Why a NATO Country Owns Russian Missiles It Won't Use 🇹🇷🇷🇺",
+ "question": "Is Turkey a real NATO ally, or does it keep one foot in Moscow?",
+ "open": {
+  "country": "TURKEY",
+  "place": "TURKEY",
+  "lat": 39.3,
+  "lon": 34.5,
+  "zoom": 3400,
+  "hl": [["TUR", "blue"], ["RUS", "red"]],
+  "text": "A *NATO* country paid Russia about *two and a half billion dollars* for missiles. Then it barely *switched them on*."
+ },
+ "stories": [
+  {
+   "country": "TURKEY · ANKARA",
+   "place": "MURTED AIR BASE",
+   "lat": 40.078,
+   "lon": 32.566,
+   "zoom": 5000,
+   "hl": [["TUR", "blue"]],
+   "text": "Last Friday, Turkey's defense minister told parliament Ankara wants to *get rid* of its Russian *S-400s*. They landed here, near Ankara, in *2019*.",
+   "card": "Defense Minister Yaşar Güler, Dec 18: 'we want to dispose of them'",
+   "sources": "Reuters · The Defense Post",
+   "cam2": {"lat": 40.078, "lon": 32.566, "zoom": 9000}
+  },
+  {
+   "country": "BLACK SEA",
+   "place": "SINOP",
+   "lat": 42.03,
+   "lon": 35.15,
+   "zoom": 4200,
+   "hl": [["TUR", "blue"], ["RUS", "red"]],
+   "text": "Washington warned the Russian radar could learn the secrets of the *F-35*. So Turkey was thrown out of the jet program, then *sanctioned*. Russia's navy sits just across the *Black Sea*.",
+   "pins": [[44.6, 33.52, "SEVASTOPOL"]],
+   "measure": [{"a": [42.03, 35.15], "b": [44.6, 33.52], "label": "≈195 MILES"}]
+  },
+  {
+   "country": "TURKEY · İZMİR",
+   "place": "İZMİR",
+   "lat": 38.42,
+   "lon": 27.14,
+   "zoom": 6000,
+   "hl": [["TUR", "blue"]],
+   "text": "It's not the first time missiles in Turkey became a bargaining chip. In *1962*, America had nuclear *Jupiter* missiles here. To end the Cuban crisis, Kennedy *secretly* agreed to pull them out.",
+   "year": "1962",
+   "cam2": {"lat": 38.42, "lon": 27.14, "zoom": 8500}
+  },
+  {
+   "country": "TURKEY · MALATYA",
+   "place": "KÜRECIK RADAR",
+   "lat": 38.354,
+   "lon": 37.794,
+   "zoom": 4200,
+   "hl": [["TUR", "blue"], ["IRN", "red"]],
+   "text": "But here's the strangest part. About *three hundred miles* east sits a *US radar* that warns NATO of missiles from *Iran*. Russia's air defense and America's, in *one country*.",
+   "pins": [[40.078, 32.566, "S-400s"]],
+   "measure": [{"a": [40.0, 32.75], "b": [38.42, 37.6], "label": "≈300 MILES"}],
+   "card": "Kürecik: a US-owned AN/TPY-2 radar in NATO's missile defense",
+   "sources": "Defense News · NATO"
+  },
+  {
+   "country": "TURKEY · RUSSIA",
+   "place": "ANKARA",
+   "lat": 39.93,
+   "lon": 32.86,
+   "zoom": 2800,
+   "hl": [["TUR", "blue"], ["RUS", "red"], ["USA", "blue"]],
+   "text": "Trump says the missiles are *going to another country*, and Ankara wants at least *forty* F-35s. But Moscow says any new owner must be *friendly to Russia*.",
+   "card": "Trump: S-400s 'going to another country'. Lavrov: only to a country friendly to Russia",
+   "sources": "Reuters · AFP"
+  }
+ ],
+ "close": {
+  "text": "So, is Turkey a *real NATO ally*, or does it keep *one foot in Moscow*?"
+ }
+}
