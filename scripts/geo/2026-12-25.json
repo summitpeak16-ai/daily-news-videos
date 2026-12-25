@@ -1,0 +1,194 @@
+{
+ "date": "2026-12-25",
+ "slug": "2026-12-25-geo",
+ "format": "v4",
+ "brand": [
+  "DONBRER",
+  "GEOPOLITICS"
+ ],
+ "handle": "@DonBrerStudios",
+ "arcs": false,
+ "subscribe_beat": 4,
+ "hook": [
+  "RUSSIA BLEW UP",
+  "ITS OWN ALLY?"
+ ],
+ "title": "Did Russia Just Blow Up Its Own Ally's Bomb Factory? 🇷🇺🇷🇸",
+ "question": "Is Serbia still Russia's ally, or its next target?",
+ "open": {
+  "country": "SERBIA",
+  "place": "BARIC",
+  "lat": 44.65,
+  "lon": 20.26,
+  "zoom": 4200,
+  "hl": [
+   [
+    "SRB",
+    "red"
+   ]
+  ],
+  "text": "Serbia refuses to sanction *Russia*. Yet Western intelligence suspects Russian *drones* blew up a Serbian *explosives factory*."
+ },
+ "stories": [
+  {
+   "country": "SERBIA",
+   "place": "PRVA ISKRA PLANT",
+   "lat": 44.65,
+   "lon": 20.26,
+   "zoom": 9000,
+   "hl": [
+    [
+     "SRB",
+     "red"
+    ]
+   ],
+   "text": "On December twelfth, blasts tore through a plant outside *Belgrade*. Serbia says *twenty* people died and more than *seventeen hundred* were hurt.",
+   "cam2": {
+    "lat": 44.7,
+    "lon": 20.33,
+    "zoom": 16000
+   },
+   "card": "Serbian Interior Ministry: 20 dead, more than 1,700 injured in the Dec. 12 blasts",
+   "sources": "AP · Kyiv Independent"
+  },
+  {
+   "country": "SERBIA",
+   "place": "BELGRADE",
+   "lat": 44.8176,
+   "lon": 20.4569,
+   "zoom": 6000,
+   "hl": [
+    [
+     "SRB",
+     "red"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "text": "And Serbia is Moscow's oldest friend here. In *1999*, NATO bombed Belgrade for *78 days*, and Russia loudly *opposed* it.",
+   "year": "1999",
+   "cam2": {
+    "lat": 50.0,
+    "lon": 30.0,
+    "zoom": 2200
+   }
+  },
+  {
+   "country": "SERBIA · NATO",
+   "place": "SERBIA",
+   "lat": 44.0,
+   "lon": 20.9,
+   "zoom": 3400,
+   "hl": [
+    [
+     "SRB",
+     "red"
+    ],
+    [
+     "HUN",
+     "blue"
+    ],
+    [
+     "ROU",
+     "blue"
+    ],
+    [
+     "BGR",
+     "blue"
+    ],
+    [
+     "MKD",
+     "blue"
+    ],
+    [
+     "MNE",
+     "blue"
+    ],
+    [
+     "HRV",
+     "blue"
+    ]
+   ],
+   "text": "Today Serbia is almost an *island*. *Six* of its neighbors are in *NATO*, yet it still runs on Russian *gas*.",
+   "cam2": {
+    "lat": 44.2,
+    "lon": 21.0,
+    "zoom": 4600
+   }
+  },
+  {
+   "country": "SERBIA · UKRAINE",
+   "place": "PRVA ISKRA",
+   "lat": 44.65,
+   "lon": 20.26,
+   "zoom": 2600,
+   "hl": [
+    [
+     "SRB",
+     "red"
+    ],
+    [
+     "UKR",
+     "blue"
+    ]
+   ],
+   "text": "But here's the strangest part. Serbian ammunition kept turning up in *Ukraine*, through *third countries*. In September, Moscow called such factories *potential targets*.",
+   "measure": [
+    {
+     "a": [
+      44.65,
+      20.26
+     ],
+     "b": [
+      48.1,
+      22.85
+     ],
+     "label": "≈270 MILES"
+    }
+   ],
+   "card": "Russian Foreign Ministry, Sept.: European factories making arms for Ukraine are 'potential military targets'",
+   "sources": "AP · Kyiv Independent"
+  },
+  {
+   "country": "CZECHIA",
+   "place": "VRBETICE",
+   "lat": 49.08,
+   "lon": 17.88,
+   "zoom": 6000,
+   "hl": [
+    [
+     "CZE",
+     "blue"
+    ]
+   ],
+   "text": "It wouldn't be the first time. In *2014*, ammo depots exploded in *Czechia*. Prague later blamed Russia's *GRU*.",
+   "year": "2014",
+   "cam2": {
+    "lat": 49.08,
+    "lon": 17.88,
+    "zoom": 12000
+   }
+  },
+  {
+   "country": "SERBIA",
+   "place": "BELGRADE",
+   "lat": 44.8176,
+   "lon": 20.4569,
+   "zoom": 5000,
+   "hl": [
+    [
+     "SRB",
+     "red"
+    ]
+   ],
+   "text": "US officials call the findings *preliminary*. The Kremlin calls them *baseless*, and Serbia hasn't named a cause.",
+   "card": "Kremlin: claims 'baseless'. Serbia has not ruled out sabotage; cause not yet determined",
+   "sources": "AP · NYT"
+  }
+ ],
+ "close": {
+  "text": "So, is Serbia still Russia's *ally*, or its next *target*?"
+ }
+}
