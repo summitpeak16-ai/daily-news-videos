@@ -1,0 +1,260 @@
+{
+ "date": "2026-12-26",
+ "slug": "2026-12-26-geo",
+ "format": "v4",
+ "brand": [
+  "DONBRER",
+  "GEOPOLITICS"
+ ],
+ "handle": "@DonBrerStudios",
+ "arcs": false,
+ "subscribe_beat": 4,
+ "hook": [
+  "WHO OWNS THE SEA",
+  "NEXT TO TAIWAN?"
+ ],
+ "title": "Japan and the Philippines Are Splitting the Sea Next to Taiwan 🇯🇵🇵🇭",
+ "question": "Should Japan and Manila split this sea, or wait for Taiwan?",
+ "open": {
+  "country": "TAIWAN",
+  "place": "TAIWAN",
+  "lat": 23.7,
+  "lon": 121.0,
+  "zoom": 3600,
+  "hl": [
+   [
+    "TWN",
+    "blue"
+   ],
+   [
+    "JPN",
+    "blue"
+   ],
+   [
+    "PHL",
+    "blue"
+   ]
+  ],
+  "text": "*Japan* and the *Philippines* are drawing a sea border right off *Taiwan's* coast. Taiwan isn't at the table."
+ },
+ "stories": [
+  {
+   "country": "EAST OF TAIWAN",
+   "place": "EAST OF TAIWAN",
+   "lat": 22.8,
+   "lon": 122.6,
+   "zoom": 5000,
+   "hl": [
+    [
+     "CHN",
+     "red"
+    ],
+    [
+     "TWN",
+     "blue"
+    ]
+   ],
+   "text": "On Wednesday, Beijing hit back. China's Transport Ministry sent ships on a second *law enforcement* operation east of Taiwan, calling it a *necessary response*.",
+   "cam2": {
+    "lat": 24.0,
+    "lon": 120.5,
+    "zoom": 3000
+   },
+   "card": "China, Dec 23: a 'necessary response' to the Japan-Philippines border talks",
+   "sources": "Reuters · SCMP"
+  },
+  {
+   "country": "JAPAN · PHILIPPINES",
+   "place": "YONAGUNI",
+   "lat": 24.45,
+   "lon": 122.99,
+   "zoom": 7000,
+   "hl": [
+    [
+     "JPN",
+     "blue"
+    ],
+    [
+     "PHL",
+     "blue"
+    ],
+    [
+     "TWN",
+     "blue"
+    ]
+   ],
+   "text": "Look how tight it is. Japan's *Yonaguni* island is about *70 miles* from Taiwan. The Philippines' northernmost island, about *90*.",
+   "measure": [
+    {
+     "a": [
+      24.45,
+      121.8
+     ],
+     "b": [
+      24.44,
+      122.88
+     ],
+     "label": "≈70 MILES"
+    },
+    {
+     "a": [
+      21.902,
+      120.853
+     ],
+     "b": [
+      21.17,
+      121.86
+     ],
+     "label": "≈90 MILES"
+    }
+   ],
+   "cam2": {
+    "lat": 22.9,
+    "lon": 121.9,
+    "zoom": 5000
+   }
+  },
+  {
+   "country": "BASHI CHANNEL",
+   "place": "BASHI CHANNEL",
+   "lat": 21.45,
+   "lon": 121.25,
+   "zoom": 6000,
+   "hl": [
+    [
+     "TWN",
+     "red"
+    ],
+    [
+     "PHL",
+     "blue"
+    ]
+   ],
+   "text": "In *1895*, Japan took Taiwan. Three years later, America took the *Philippines*. This channel became the line between *two empires*.",
+   "year": "1895",
+   "pins": [
+    [
+     14.6,
+     120.98,
+     "MANILA"
+    ]
+   ],
+   "cam2": {
+    "lat": 19.5,
+    "lon": 121.3,
+    "zoom": 2600
+   }
+  },
+  {
+   "country": "EAST OF TAIWAN",
+   "place": "EAST OF TAIWAN",
+   "lat": 22.0,
+   "lon": 124.2,
+   "zoom": 4200,
+   "hl": [
+    [
+     "CHN",
+     "red"
+    ],
+    [
+     "TWN",
+     "blue"
+    ],
+    [
+     "JPN",
+     "blue"
+    ],
+    [
+     "PHL",
+     "blue"
+    ]
+   ],
+   "text": "But here's the strangest part. Taiwan says this zone *overlaps its own*. And Beijing claims Taiwan's waters as *China's*. That's *four* governments, one sea.",
+   "pins": [
+    [
+     24.45,
+     122.99,
+     "YONAGUNI"
+    ],
+    [
+     21.115,
+     121.945,
+     "MAVULIS"
+    ]
+   ],
+   "card": "Taiwan: the area 'substantially overlaps with Taiwan's exclusive economic zone'",
+   "sources": "AFP · Reuters"
+  },
+  {
+   "country": "BEIJING · TOKYO · TAIPEI",
+   "place": "BEIJING",
+   "lat": 39.9,
+   "lon": 116.4,
+   "zoom": 3000,
+   "hl": [
+    [
+     "CHN",
+     "red"
+    ],
+    [
+     "JPN",
+     "blue"
+    ],
+    [
+     "TWN",
+     "blue"
+    ]
+   ],
+   "text": "Beijing calls the talks *illegal and invalid*. Tokyo says any line would *not bind* third parties. Taipei says Beijing can't *speak for it*.",
+   "pins": [
+    [
+     35.68,
+     139.69,
+     "TOKYO"
+    ],
+    [
+     25.03,
+     121.56,
+     "TAIPEI"
+    ]
+   ],
+   "cam2": {
+    "lat": 31.5,
+    "lon": 128.0,
+    "zoom": 2000
+   },
+   "card": "China: 'entirely illegal and invalid' · Japan: 'not legally binding on third parties'",
+   "sources": "AFP · Reuters"
+  },
+  {
+   "country": "OKINAWA",
+   "place": "OKINAWA",
+   "lat": 26.35,
+   "lon": 127.77,
+   "zoom": 5000,
+   "hl": [
+    [
+     "JPN",
+     "blue"
+    ],
+    [
+     "PHL",
+     "blue"
+    ],
+    [
+     "USA",
+     "blue"
+    ]
+   ],
+   "text": "And Japan and the Philippines are both *US treaty allies*. America keeps thousands of troops on *Okinawa*, right next door.",
+   "cam2": {
+    "lat": 24.0,
+    "lon": 124.0,
+    "zoom": 3000
+   }
+  }
+ ],
+ "close": {
+  "text": "So should Japan and Manila *split this sea*, or wait for *Taiwan*?"
+ }
+}
