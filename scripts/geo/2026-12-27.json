@@ -1,0 +1,241 @@
+{
+ "date": "2026-12-27",
+ "slug": "2026-12-27-geo",
+ "format": "v4",
+ "brand": [
+  "DONBRER",
+  "GEOPOLITICS"
+ ],
+ "handle": "@DonBrerStudios",
+ "arcs": false,
+ "subscribe_beat": 4,
+ "hook": [
+  "RUSSIAN MISSILE,",
+  "RUSSIAN WARNING?"
+ ],
+ "title": "Why Did Russia Warn Finland Its Missile Was Coming? 🇷🇺🇫🇮",
+ "question": "Was this missile a mistake, or a message?",
+ "open": {
+  "country": "FINLAND",
+  "place": "FINLAND",
+  "lat": 63.0,
+  "lon": 27.5,
+  "zoom": 3800,
+  "hl": [
+   [
+    "FIN",
+    "blue"
+   ],
+   [
+    "RUS",
+    "red"
+   ]
+  ],
+  "text": "Finland says a *Russian* cruise missile just flew into *NATO*. And *Russia's own* air traffic control *warned* it was coming."
+ },
+ "stories": [
+  {
+   "country": "CENTRAL FINLAND",
+   "place": "SHOT DOWN",
+   "lat": 63.5,
+   "lon": 25.8,
+   "zoom": 6000,
+   "hl": [
+    [
+     "FIN",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "text": "On Wednesday, Finnish fighter jets shot it down over a *forest* in central Finland. It had flown about *35 minutes* through Finnish skies.",
+   "pins": [
+    [
+     63.37,
+     25.57,
+     "PIHTIPUDAS"
+    ]
+   ],
+   "cam2": {
+    "lat": 63.5,
+    "lon": 25.8,
+    "zoom": 11000
+   },
+   "card": "Stubb: 'highly likely' a Russian Kh-101 cruise missile carrying explosives",
+   "sources": "AP · AFP"
+  },
+  {
+   "country": "FINLAND · RUSSIA",
+   "place": "SHOT DOWN",
+   "lat": 63.5,
+   "lon": 25.8,
+   "zoom": 4500,
+   "hl": [
+    [
+     "FIN",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "text": "It fell about *130 miles* inside Finland, from the nearest Russian border. And *St Petersburg* controllers had called ahead.",
+   "measure": [
+    {
+     "a": [
+      63.735,
+      29.99
+     ],
+     "b": [
+      63.5,
+      25.8
+     ],
+     "label": "≈130 MILES"
+    }
+   ],
+   "pins": [
+    [
+     59.94,
+     30.31,
+     "ST PETERSBURG"
+    ]
+   ],
+   "cam2": {
+    "lat": 61.8,
+    "lon": 28.5,
+    "zoom": 3600
+   },
+   "card": "Finland: air traffic control in the St Petersburg region warned before the object entered Finnish airspace",
+   "sources": "AFP · Al Jazeera"
+  },
+  {
+   "country": "KARELIA",
+   "place": "VYBORG",
+   "lat": 60.71,
+   "lon": 28.75,
+   "zoom": 6500,
+   "hl": [
+    [
+     "FIN",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "text": "This border has been hot before. In *1939*, Stalin invaded Finland. The *Winter War* cost Finland *Vyborg*, then its second-biggest city.",
+   "year": "1939",
+   "pins": [
+    [
+     60.17,
+     24.94,
+     "HELSINKI"
+    ]
+   ],
+   "cam2": {
+    "lat": 60.6,
+    "lon": 27.2,
+    "zoom": 4800
+   }
+  },
+  {
+   "country": "FINLAND",
+   "place": "SHOT DOWN",
+   "lat": 63.5,
+   "lon": 25.8,
+   "zoom": 5000,
+   "hl": [
+    [
+     "FIN",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "text": "But here's the strangest part. Finland's air force says it's the *first time* it has fired on a hostile target at home since *World War Two*.",
+   "cam2": {
+    "lat": 63.5,
+    "lon": 25.8,
+    "zoom": 9000
+   },
+   "card": "Air Force Cmdr. Timo Herranen: believed to be the first such engagement on Finnish soil since WWII",
+   "sources": "AP · Al Jazeera"
+  },
+  {
+   "country": "HELSINKI · MOSCOW",
+   "place": "HELSINKI",
+   "lat": 60.17,
+   "lon": 24.94,
+   "zoom": 3200,
+   "hl": [
+    [
+     "FIN",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ]
+   ],
+   "text": "President Stubb says there's *no reason* to think it was a *deliberate* act against Finland. The Kremlin awaits an *investigation*. NATO's Rutte blames Russia's *war in Ukraine*.",
+   "pins": [
+    [
+     55.75,
+     37.62,
+     "MOSCOW"
+    ]
+   ],
+   "cam2": {
+    "lat": 58.5,
+    "lon": 31.0,
+    "zoom": 2400
+   },
+   "card": "Peskov: no comment 'until a proper investigation has been conducted'",
+   "sources": "AFP · Times of Israel"
+  },
+  {
+   "country": "NATO'S EASTERN EDGE",
+   "place": "FINLAND",
+   "lat": 64.5,
+   "lon": 27.0,
+   "zoom": 2600,
+   "hl": [
+    [
+     "FIN",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ],
+    [
+     "USA",
+     "blue"
+    ]
+   ],
+   "text": "Since *2023*, Finland is in *NATO*. Its border with Russia runs about *830 miles*, and under *Article 5*, America has pledged to defend it.",
+   "year": "2023",
+   "cam2": {
+    "lat": 52.0,
+    "lon": -30.0,
+    "zoom": 700
+   },
+   "pins": [
+    [
+     38.9,
+     -77.04,
+     "WASHINGTON"
+    ]
+   ]
+  }
+ ],
+ "close": {
+  "text": "So was this missile a *mistake*, or a *message*?"
+ }
+}
