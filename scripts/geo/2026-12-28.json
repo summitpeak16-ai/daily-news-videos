@@ -1,0 +1,139 @@
+{
+ "date": "2026-12-28",
+ "slug": "2026-12-28-geo",
+ "format": "v4",
+ "brand": [
+  "DONBRER",
+  "GEOPOLITICS"
+ ],
+ "handle": "@DonBrerStudios",
+ "arcs": false,
+ "subscribe_beat": 4,
+ "hook": [
+  "BIGGEST EMBASSY",
+  "WHY IN BAGHDAD?"
+ ],
+ "title": "Why America's Biggest Embassy Is a Fortress in Baghdad 🇺🇸🇮🇶",
+ "question": "Should America keep its biggest embassy in Baghdad, or bring it home?",
+ "open": {
+  "country": "IRAQ",
+  "place": "US EMBASSY",
+  "lat": 33.299,
+  "lon": 44.386,
+  "zoom": 9000,
+  "hl": [
+   [
+    "IRQ",
+    "blue"
+   ]
+  ],
+  "text": "America's biggest embassy is almost as big as *Vatican City*. This week, a militia told its neighbors to *keep away*."
+ },
+ "stories": [
+  {
+   "country": "BAGHDAD · IRAQ",
+   "place": "US EMBASSY",
+   "lat": 33.299,
+   "lon": 44.386,
+   "zoom": 14000,
+   "hl": [],
+   "text": "On Saturday, *Kataib Hezbollah*, an Iran-backed militia, warned residents to stay *250 meters* from the embassy. Iraq put its forces on *highest alert*.",
+   "card": "Kataib Hezbollah told residents to stay at least 250 m from the US Embassy from 6 p.m. Saturday",
+   "sources": "Al Jazeera · The National",
+   "cam2": {
+    "lat": 33.299,
+    "lon": 44.386,
+    "zoom": 24000
+   }
+  },
+  {
+   "country": "BAGHDAD · IRAQ",
+   "place": "US EMBASSY",
+   "lat": 33.299,
+   "lon": 44.386,
+   "zoom": 24000,
+   "hl": [],
+   "text": "It opened in *2008* on the Tigris River. *104 acres*, 21 buildings, about *three quarters of a billion* dollars. Built to ride out a war.",
+   "year": "2008",
+   "cam2": {
+    "lat": 33.3,
+    "lon": 44.37,
+    "zoom": 12000
+   }
+  },
+  {
+   "country": "BAGHDAD · IRAQ",
+   "place": "BAGHDAD AIRPORT",
+   "lat": 33.2625,
+   "lon": 44.2346,
+   "zoom": 20000,
+   "hl": [],
+   "text": "On New Year's Eve *2019*, the same militia's supporters smashed a door and *burned* a reception area. Three days later, a US drone killed Iran's *Qassem Soleimani* by the airport, about *nine miles* away.",
+   "year": "2019"
+  },
+  {
+   "country": "IRAQ",
+   "place": "BAGHDAD",
+   "lat": 33.3152,
+   "lon": 44.3661,
+   "zoom": 6000,
+   "hl": [
+    [
+     "IRQ",
+     "blue"
+    ]
+   ],
+   "text": "But here's the strangest part. This time the militia's main target is Iraq's *own prime minister*. Angry over arrests of its members, it gave depositors at a bank linked to him *three days* to pull their money.",
+   "card": "The ultimatum: customers of a bank tied to PM Ali al-Zaidi had three days to withdraw their funds",
+   "sources": "Al Jazeera · The National",
+   "cam2": {
+    "lat": 33.3152,
+    "lon": 44.3661,
+    "zoom": 11000
+   }
+  },
+  {
+   "country": "IRAQ · IRAN",
+   "place": "BAGHDAD",
+   "lat": 33.3152,
+   "lon": 44.3661,
+   "zoom": 2600,
+   "hl": [
+    [
+     "IRQ",
+     "blue"
+    ],
+    [
+     "IRN",
+     "red"
+    ]
+   ],
+   "text": "Baghdad promises more *arrests*. The militia says it won't disarm while *foreign troops* stay in Iraq. And Iran's foreign minister is urging *restraint*.",
+   "pins": [
+    [
+     35.6892,
+     51.389,
+     "TEHRAN"
+    ]
+   ],
+   "card": "Iran FM Araghchi urged restraint in a call with Iraq's foreign minister",
+   "sources": "Al Jazeera · The National",
+   "measure": [
+    {
+     "a": [
+      33.3152,
+      44.3661
+     ],
+     "b": [
+      35.66,
+      51.3
+     ],
+     "label": "≈430 MILES"
+    }
+   ]
+  }
+ ],
+ "close": {
+  "text": "So, should America keep its *biggest embassy* in Baghdad, or bring it *home*?"
+ }
+}
