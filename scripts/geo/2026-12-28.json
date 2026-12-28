@@ -8,132 +8,195 @@
  ],
  "handle": "@DonBrerStudios",
  "arcs": false,
- "subscribe_beat": 4,
+ "subscribe_beat": 5,
  "hook": [
-  "BIGGEST EMBASSY",
-  "WHY IN BAGHDAD?"
+  "US JETS HIT",
+  "HAVANA. WHY?"
  ],
- "title": "Why America's Biggest Embassy Is a Fortress in Baghdad 🇺🇸🇮🇶",
- "question": "Should America keep its biggest embassy in Baghdad, or bring it home?",
+ "title": "Why America Just Struck Havana, 90 Miles From Florida 🇺🇸🇨🇺",
+ "question": "Was this a one-time warning, or the first shot of something bigger?",
  "open": {
-  "country": "IRAQ",
-  "place": "US EMBASSY",
-  "lat": 33.299,
-  "lon": 44.386,
-  "zoom": 9000,
+  "country": "CUBA",
+  "place": "HAVANA",
+  "lat": 23.135,
+  "lon": -82.345,
+  "zoom": 5200,
   "hl": [
    [
-    "IRQ",
+    "CUB",
+    "red"
+   ],
+   [
+    "USA",
     "blue"
    ]
   ],
-  "text": "America's biggest embassy is almost as big as *Vatican City*. This week, a militia told its neighbors to *keep away*."
+  "text": "Sixty-four years after the missile crisis, America just struck Cuba over a new threat: *attack drones*."
  },
  "stories": [
   {
-   "country": "BAGHDAD · IRAQ",
-   "place": "US EMBASSY",
-   "lat": 33.299,
-   "lon": 44.386,
-   "zoom": 14000,
-   "hl": [],
-   "text": "On Saturday, *Kataib Hezbollah*, an Iran-backed militia, warned residents to stay *250 meters* from the embassy. Iraq put its forces on *highest alert*.",
-   "card": "Kataib Hezbollah told residents to stay at least 250 m from the US Embassy from 6 p.m. Saturday",
-   "sources": "Al Jazeera · The National",
+   "country": "HAVANA · CUBA",
+   "place": "PORT OF HAVANA",
+   "lat": 23.135,
+   "lon": -82.345,
+   "zoom": 9000,
+   "hl": [
+    [
+     "CUB",
+     "red"
+    ],
+    [
+     "USA",
+     "blue"
+    ]
+   ],
+   "text": "Overnight, US *F-35s* hit the *Port of Havana*. President Trump says they destroyed a *naval shipyard* where Cuba was building attack drones.",
+   "card": "Trump: 'We have destroyed the Military Facility and Naval Shipyard in the Port of Havana'",
+   "sources": "CBS News · Jerusalem Post",
    "cam2": {
-    "lat": 33.299,
-    "lon": 44.386,
-    "zoom": 24000
+    "lat": 23.135,
+    "lon": -82.345,
+    "zoom": 16000
    }
   },
   {
-   "country": "BAGHDAD · IRAQ",
-   "place": "US EMBASSY",
-   "lat": 33.299,
-   "lon": 44.386,
-   "zoom": 24000,
-   "hl": [],
-   "text": "It opened in *2008* on the Tigris River. *104 acres*, 21 buildings, about *three quarters of a billion* dollars. Built to ride out a war.",
-   "year": "2008",
+   "country": "UNITED STATES · CUBA",
+   "place": "KEY WEST",
+   "lat": 24.5465,
+   "lon": -81.7975,
+   "zoom": 9000,
+   "hl": [
+    [
+     "CUB",
+     "red"
+    ],
+    [
+     "USA",
+     "blue"
+    ]
+   ],
+   "text": "Defense Secretary Hegseth says Cuba was secretly *testing* air and sea attack drones, about *a hundred miles* from Key West.",
+   "measure": [
+    {
+     "a": [
+      24.5465,
+      -81.7975
+     ],
+     "b": [
+      23.16,
+      -82.33
+     ],
+     "label": "≈100 MILES"
+    }
+   ]
+  },
+  {
+   "country": "CUBA",
+   "place": "SAN CRISTÓBAL",
+   "lat": 22.717,
+   "lon": -83.05,
+   "zoom": 7000,
+   "hl": [
+    [
+     "CUB",
+     "red"
+    ],
+    [
+     "USA",
+     "blue"
+    ]
+   ],
+   "text": "In *1962*, the threat was Soviet *nuclear missiles*. Kennedy chose a naval *quarantine* instead of airstrikes.",
+   "year": "1962",
    "cam2": {
-    "lat": 33.3,
-    "lon": 44.37,
+    "lat": 24.0,
+    "lon": -81.5,
+    "zoom": 4200
+   }
+  },
+  {
+   "country": "CUBA",
+   "place": "GUANTANAMO BAY",
+   "lat": 19.905,
+   "lon": -75.12,
+   "zoom": 5200,
+   "hl": [
+    [
+     "CUB",
+     "red"
+    ],
+    [
+     "USA",
+     "blue"
+    ]
+   ],
+   "text": "And America already holds a corner of Cuba. The US Navy has leased *Guantanamo Bay* since *1903*, about *five hundred miles* from Havana.",
+   "measure": [
+    {
+     "a": [
+      23.135,
+      -82.345
+     ],
+     "b": [
+      19.95,
+      -75.2
+     ],
+     "label": "≈500 MILES"
+    }
+   ],
+   "cam2": {
+    "lat": 21.6,
+    "lon": -78.8,
+    "zoom": 3600
+   }
+  },
+  {
+   "country": "HAVANA · CUBA",
+   "place": "HAVANA",
+   "lat": 23.135,
+   "lon": -82.345,
+   "zoom": 6000,
+   "hl": [
+    [
+     "CUB",
+     "red"
+    ],
+    [
+     "USA",
+     "blue"
+    ]
+   ],
+   "text": "But here's the strangest part. Washington *told Cuba*. US officials say they explained to Havana that the strikes were *localized*, and that no more are planned.",
+   "card": "US officials told Cuban officials the strikes were 'localized'; no further strikes planned",
+   "sources": "CBS News · ABC Australia",
+   "cam2": {
+    "lat": 23.135,
+    "lon": -82.345,
     "zoom": 12000
    }
   },
   {
-   "country": "BAGHDAD · IRAQ",
-   "place": "BAGHDAD AIRPORT",
-   "lat": 33.2625,
-   "lon": 44.2346,
-   "zoom": 20000,
-   "hl": [],
-   "text": "On New Year's Eve *2019*, the same militia's supporters smashed a door and *burned* a reception area. Three days later, a US drone killed Iran's *Qassem Soleimani* by the airport, about *nine miles* away.",
-   "year": "2019"
-  },
-  {
-   "country": "IRAQ",
-   "place": "BAGHDAD",
-   "lat": 33.3152,
-   "lon": 44.3661,
-   "zoom": 6000,
+   "country": "UNITED STATES · CUBA",
+   "place": "HAVANA",
+   "lat": 23.135,
+   "lon": -82.345,
+   "zoom": 3000,
    "hl": [
     [
-     "IRQ",
-     "blue"
-    ]
-   ],
-   "text": "But here's the strangest part. This time the militia's main target is Iraq's *own prime minister*. Angry over arrests of its members, it gave depositors at a bank linked to him *three days* to pull their money.",
-   "card": "The ultimatum: customers of a bank tied to PM Ali al-Zaidi had three days to withdraw their funds",
-   "sources": "Al Jazeera · The National",
-   "cam2": {
-    "lat": 33.3152,
-    "lon": 44.3661,
-    "zoom": 11000
-   }
-  },
-  {
-   "country": "IRAQ · IRAN",
-   "place": "BAGHDAD",
-   "lat": 33.3152,
-   "lon": 44.3661,
-   "zoom": 2600,
-   "hl": [
-    [
-     "IRQ",
-     "blue"
+     "CUB",
+     "red"
     ],
     [
-     "IRN",
-     "red"
+     "USA",
+     "blue"
     ]
    ],
-   "text": "Baghdad promises more *arrests*. The militia says it won't disarm while *foreign troops* stay in Iraq. And Iran's foreign minister is urging *restraint*.",
-   "pins": [
-    [
-     35.6892,
-     51.389,
-     "TEHRAN"
-    ]
-   ],
-   "card": "Iran FM Araghchi urged restraint in a call with Iraq's foreign minister",
-   "sources": "Al Jazeera · The National",
-   "measure": [
-    {
-     "a": [
-      33.3152,
-      44.3661
-     ],
-     "b": [
-      35.66,
-      51.3
-     ],
-     "label": "≈430 MILES"
-    }
-   ]
+   "text": "Trump warns any Cuban move brings a *much more powerful* attack. Cuba's president vows to defend its *sovereignty*. And lawmakers in both parties warned strikes without Congress could be *unconstitutional*.",
+   "card": "Trump: 'a much more powerful and severe attack' if Cuba makes 'any offensive moves'",
+   "sources": "CBS News · Jerusalem Post"
   }
  ],
  "close": {
-  "text": "So, should America keep its *biggest embassy* in Baghdad, or bring it *home*?"
+  "text": "So, was this a *one-time warning*, or the first shot of something *bigger*?"
  }
 }
