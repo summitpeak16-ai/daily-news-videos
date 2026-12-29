@@ -248,7 +248,11 @@ def main():
     if os.path.exists(cache):
         z = np.load(cache, allow_pickle=True); clips = list(z["clips"])
     else:
-        clips = [tts(clean(t), a.voice, a.speed) for _, t in segs]
+        say = S.get("say", {})                       # optional {"Written": "spoken"} pronunciation fixes, TTS only (captions keep the written form)
+        def _say(x):
+            for k, v in say.items(): x = x.replace(k, v)
+            return x
+        clips = [tts(_say(clean(t)), a.voice, a.speed) for _, t in segs]
         np.savez(cache, clips=np.array(clips, dtype=object))
     lead = {"intro": 0.3, "story": 0.28 if V4 else 0.45, "take": 0.5, "outro": 0.4}
     t, seg_t, words = 0.0, [], []

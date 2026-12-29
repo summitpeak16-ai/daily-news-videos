@@ -1,0 +1,227 @@
+{
+ "date": "2026-12-29",
+ "slug": "2026-12-29-geo",
+ "format": "v4",
+ "brand": [
+  "DONBRER",
+  "GEOPOLITICS"
+ ],
+ "handle": "@DonBrerStudios",
+ "arcs": false,
+ "subscribe_beat": 5,
+ "hook": [
+  "RUSSIAN DRONES",
+  "KEEP FALLING HERE"
+ ],
+ "title": "Why Russian Drones Keep Falling in This Corner of Poland 🇷🇺🇵🇱",
+ "question": "Should Poland shoot them down over Ukraine, or wait until they cross?",
+ "say": {
+  "Hrubieszów": "Hroo-BYEH-shoof",
+  "Przewodów": "Psheh-VOH-doof",
+  "Rzeszów": "ZHEH-shoof",
+  "Sikorski": "Sih-KOR-skee",
+  "Geran": "Geh-RAHN",
+  "Lutsk": "Lootsk"
+ },
+ "open": {
+  "country": "POLAND",
+  "place": "SOUTHEAST POLAND",
+  "lat": 50.75,
+  "lon": 23.6,
+  "zoom": 4200,
+  "hl": [
+   [
+    "POL",
+    "blue"
+   ],
+   [
+    "RUS",
+    "red"
+   ],
+   [
+    "BLR",
+    "red"
+   ]
+  ],
+  "text": "Russia is *not at war* with Poland. Yet its drones and missiles keep falling in this *one corner* of it."
+ },
+ "stories": [
+  {
+   "country": "LUBLIN PROVINCE · POLAND",
+   "place": "HRUBIESZÓW",
+   "lat": 50.805,
+   "lon": 23.892,
+   "zoom": 11000,
+   "hl": [
+    [
+     "POL",
+     "blue"
+    ]
+   ],
+   "text": "On Saturday night, a jet-powered *Geran-5* drone crashed near *Hrubieszów*, a few miles from Ukraine. Prosecutors say it carried a *warhead*.",
+   "pins": [
+    [
+     50.69,
+     23.88,
+     "CRASH SITE"
+    ]
+   ],
+   "card": "Defense Minister Kosiniak-Kamysz: about 2½ minutes in Polish airspace, crashed far from buildings",
+   "sources": "AP · Kyiv Independent",
+   "cam2": {
+    "lat": 50.72,
+    "lon": 23.88,
+    "zoom": 16000
+   }
+  },
+  {
+   "country": "POLAND · UKRAINE",
+   "place": "LUTSK",
+   "lat": 50.747,
+   "lon": 25.325,
+   "zoom": 13000,
+   "hl": [
+    [
+     "POL",
+     "blue"
+    ]
+   ],
+   "text": "Why here? Russia keeps striking western Ukraine. *Lutsk* is about sixty miles away, *Lviv* seventy. And ninety miles west sits *Rzeszów*, the hub for Western weapons.",
+   "pins": [
+    [
+     49.842,
+     24.031,
+     "LVIV"
+    ],
+    [
+     50.11,
+     22.019,
+     "RZESZÓW"
+    ]
+   ],
+   "measure": [
+    {
+     "a": [
+      50.805,
+      23.892
+     ],
+     "b": [
+      50.747,
+      25.325
+     ],
+     "label": "≈60 MILES"
+    }
+   ],
+   "cam2": {
+    "lat": 50.45,
+    "lon": 23.65,
+    "zoom": 11000
+   }
+  },
+  {
+   "country": "LUBLIN PROVINCE · POLAND",
+   "place": "PRZEWODÓW",
+   "lat": 50.474,
+   "lon": 23.929,
+   "zoom": 20000,
+   "hl": [
+    [
+     "POL",
+     "blue"
+    ]
+   ],
+   "text": "In *2022*, a missile killed *two farmers* in *Przewodów*, fifteen miles south. Poland and NATO said it was most likely *Ukrainian* air defense.",
+   "year": "2022",
+   "measure": [
+    {
+     "a": [
+      50.69,
+      23.88
+     ],
+     "b": [
+      50.474,
+      23.929
+     ],
+     "label": "≈15 MILES"
+    }
+   ],
+   "cam2": {
+    "lat": 50.56,
+    "lon": 23.9,
+    "zoom": 22000
+   }
+  },
+  {
+   "country": "POLAND",
+   "place": "WYRYKI",
+   "lat": 51.43,
+   "lon": 23.47,
+   "zoom": 6500,
+   "hl": [
+    [
+     "POL",
+     "blue"
+    ],
+    [
+     "BLR",
+     "red"
+    ]
+   ],
+   "text": "In *2025*, about *nineteen* Russian drones crossed in one night. NATO jets shot some down over Poland, a *first* in this war.",
+   "year": "2025",
+   "cam2": {
+    "lat": 51.2,
+    "lon": 23.4,
+    "zoom": 10000
+   }
+  },
+  {
+   "country": "POLAND · UKRAINE",
+   "place": "CRASH SITE",
+   "lat": 50.69,
+   "lon": 23.88,
+   "zoom": 9000,
+   "hl": [
+    [
+     "POL",
+     "blue"
+    ]
+   ],
+   "text": "But here's the strangest part. Poland's own military says *Ukrainian jamming* most likely knocked Saturday's drone off course, and into Poland.",
+   "card": "Polish Operational Command: entered 'as a result of electronic warfare measures' by Ukrainian air defenses",
+   "sources": "AP · Kyiv Independent",
+   "cam2": {
+    "lat": 50.69,
+    "lon": 23.88,
+    "zoom": 15000
+   }
+  },
+  {
+   "country": "WARSAW · MOSCOW",
+   "place": "WARSAW",
+   "lat": 52.23,
+   "lon": 21.01,
+   "zoom": 3200,
+   "hl": [
+    [
+     "POL",
+     "blue"
+    ],
+    [
+     "RUS",
+     "red"
+    ],
+    [
+     "BLR",
+     "red"
+    ]
+   ],
+   "text": "Foreign Minister *Sikorski* says this will *not go unanswered*. Warsaw has floated shooting Russian missiles down *over Ukraine*. The Kremlin threatens *symmetrical actions*.",
+   "card": "Kremlin spokesman Peskov, Dec 3: shooting them down over Ukraine would 'force Russia to take symmetrical actions'",
+   "sources": "TVP World · Kyiv Independent"
+  }
+ ],
+ "close": {
+  "text": "So, should Poland shoot them down *over Ukraine*, or wait until they *cross*?"
+ }
+}
