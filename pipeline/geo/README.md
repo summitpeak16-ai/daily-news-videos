@@ -20,6 +20,12 @@ tell the user and propose a change of visual style or voice (their own recorded 
    The camera returns to the opening shot so the Short loops. The question and comment prompt go in the description.
 6. **Subscribe prompt = the on-screen chip only** (`subscribe_beat`: 1-based index of the twist beat in `stories`). Do not say it aloud.
 
+**Voice (user request 2026-12-29): use Chatterbox from now on, not Kokoro.** `pip install --break-system-packages chatterbox-tts`
+(weights download from Hugging Face on first use), then build with `--voice chatterbox --speed 0.92` (the default Chatterbox voice is male;
+`--voice chatterbox:/path/ref.wav` clones a reference voice; `CB_EXAG`/`CB_CFG` env vars tune emotion and pacing). On CPU it runs about
+6× slower than real time, so the narration takes ~6 min before the ~6 min render. Speed is applied with ffmpeg atempo; pick it so the Short lands at 60–75 s.
+Kokoro (`--voice kokoro:...:am_michael --speed 1.15`) is the fallback only if Chatterbox cannot be installed.
+
 **Topics.** The strongest hooks are broad and nearly evergreen, with a news peg from the last 7 days: nuclear sites, hidden or strange bases, submarines and gaps,
 "why can't X…", "could X…", US vs Russia. Plain news recaps and stories needing background usually flop, for us and for Great Circle
 (19 of its last 40 passed 10k; 11 of 40 stayed under 3k, so misses are normal). Add an angle nobody else has: a document, a number, an odd fact.

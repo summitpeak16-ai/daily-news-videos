@@ -129,7 +129,22 @@ def project(lat, lon, lat0, lon0, R):
 _voice = None
 def tts(text, voice, speed):
     global _voice
-    if voice.startswith("kokoro:"):                  # kokoro:<model_dir>:<voice_name>  (free, natural voice)
+    if voice == "chatterbox" or voice.startswith("chatterbox:"):   # chatterbox[:<ref.wav>]  (free, Resemble AI, MIT)
+        from chatterbox.tts import ChatterboxTTS
+        ref = voice.split(":", 1)[1] if ":" in voice else None
+        if _voice is None: _voice = ChatterboxTTS.from_pretrained(device="cpu")
+        kw = {"exaggeration": float(os.environ.get("CB_EXAG", "0.5")), "cfg_weight": float(os.environ.get("CB_CFG", "0.5"))}
+        if ref: kw["audio_prompt_path"] = ref
+        wav = _voice.generate(text, **kw).squeeze().cpu().numpy().astype(np.float32)
+        sr = _voice.sr
+        if abs(speed - 1.0) > 1e-3:                  # tempo change without pitch shift
+            p = subprocess.run(["ffmpeg", "-loglevel", "error", "-f", "f32le", "-ar", str(sr), "-ac", "1", "-i", "pipe:0",
+                                "-filter:a", f"atempo={speed}", "-f", "f32le", "-ar", str(sr), "-ac", "1", "pipe:1"],
+                               input=wav.tobytes(), capture_output=True, check=True)
+            wav = np.frombuffer(p.stdout, np.float32)
+        x = np.linspace(0, len(wav) - 1, int(len(wav) * SR / sr))
+        return np.interp(x, np.arange(len(wav)), wav).astype(np.float32)
+    if voice.startswith("kokoro:"):                 # kokoro:<model_dir>:<voice_name>  (free, natural voice)
         from kokoro_onnx import Kokoro
         _, d, name = voice.split(":", 2)
         if _voice is None: _voice = Kokoro(os.path.join(d, "kokoro-v1.0.onnx"), os.path.join(d, "voices-v1.0.bin"))
