@@ -1,0 +1,174 @@
+{
+ "date": "2026-12-30",
+ "slug": "2026-12-30-geo",
+ "format": "v4",
+ "brand": [
+  "DONBRER",
+  "GEOPOLITICS"
+ ],
+ "handle": "@DonBrerStudios",
+ "arcs": false,
+ "subscribe_beat": 4,
+ "hook": [
+  "CAN AMERICA'S BOMB",
+  "REACH THIS HILL?"
+ ],
+ "title": "Why America's Biggest Bomb May Not Reach This Iranian Mountain 🇺🇸🇮🇷",
+ "question": "Can America really destroy Pickaxe Mountain, or only seal it shut?",
+ "open": {
+  "country": "IRAN",
+  "place": "PICKAXE MOUNTAIN",
+  "lat": 33.708,
+  "lon": 51.728,
+  "zoom": 5200,
+  "hl": [
+   [
+    "IRN",
+    "red"
+   ]
+  ],
+  "text": "America has bombed Iran's nuclear site at *Natanz*. About a mile south is a mountain its biggest bomb may *not reach*."
+ },
+ "stories": [
+  {
+   "country": "IRAN",
+   "place": "PICKAXE MOUNTAIN",
+   "lat": 33.708,
+   "lon": 51.728,
+   "zoom": 5600,
+   "hl": [
+    [
+     "IRN",
+     "red"
+    ]
+   ],
+   "text": "On Monday, at Mar-a-Lago, President Trump said America is *looking at* striking it. He gave no order. Its name is *Pickaxe Mountain*.",
+   "card": "Trump, Dec 28: 'another site that we're looking at doing… that's Pickaxe Mountain'",
+   "sources": "Jerusalem Post · Dawn",
+   "pins": [
+    [
+     35.6892,
+     51.389,
+     "TEHRAN"
+    ]
+   ],
+   "cam2": {
+    "lat": 33.708,
+    "lon": 51.728,
+    "zoom": 7000
+   }
+  },
+  {
+   "country": "IRAN",
+   "place": "NATANZ",
+   "lat": 33.7245,
+   "lon": 51.727,
+   "zoom": 6500,
+   "hl": [
+    [
+     "IRN",
+     "red"
+    ]
+   ],
+   "text": "In *2002*, Iranian exiles revealed Natanz, a secret uranium plant built *underground*.",
+   "year": "2002",
+   "cam2": {
+    "lat": 33.7245,
+    "lon": 51.727,
+    "zoom": 8000
+   }
+  },
+  {
+   "country": "IRAN",
+   "place": "PICKAXE MOUNTAIN",
+   "lat": 33.708,
+   "lon": 51.728,
+   "zoom": 8000,
+   "hl": [
+    [
+     "IRN",
+     "red"
+    ]
+   ],
+   "text": "In *2020*, an explosion wrecked its centrifuge workshop. Iran blamed sabotage, and said it would rebuild *inside the mountain* next door.",
+   "year": "2020",
+   "cam2": {
+    "lat": 33.708,
+    "lon": 51.728,
+    "zoom": 5500
+   }
+  },
+  {
+   "country": "IRAN",
+   "place": "PICKAXE MOUNTAIN",
+   "lat": 33.708,
+   "lon": 51.728,
+   "zoom": 5500,
+   "hl": [
+    [
+     "IRN",
+     "red"
+    ]
+   ],
+   "text": "But here's the strangest part. Analysts think its tunnels sit *260 to 330 feet* down. America's biggest bunker buster reaches about *200*.",
+   "card": "Tunnels est. 80–100 m deep · GBU-57 penetrates about 60 m of earth",
+   "sources": "AP · Arab News (CSIS)",
+   "cam2": {
+    "lat": 33.708,
+    "lon": 51.728,
+    "zoom": 8000
+   }
+  },
+  {
+   "country": "IRAN",
+   "place": "FORDOW",
+   "lat": 34.885,
+   "lon": 50.995,
+   "zoom": 5000,
+   "hl": [
+    [
+     "IRN",
+     "red"
+    ]
+   ],
+   "text": "In *June 2025*, fourteen of those bombs hit *Fordow* and *Natanz*. Pickaxe Mountain was never touched, and inspectors have *never* been inside.",
+   "year": "2025",
+   "pins": [
+    [
+     33.7245,
+     51.727,
+     "NATANZ"
+    ]
+   ],
+   "cam2": {
+    "lat": 34.3,
+    "lon": 51.35,
+    "zoom": 4200
+   }
+  },
+  {
+   "country": "IRAN",
+   "place": "PICKAXE MOUNTAIN",
+   "lat": 33.708,
+   "lon": 51.728,
+   "zoom": 6000,
+   "hl": [
+    [
+     "IRN",
+     "red"
+    ]
+   ],
+   "text": "Analysts say digging there hit a *record pace* this year. Iran calls Trump's threat *psychological warfare*. Some experts say bombing the entrances could still *bury* it.",
+   "card": "Iran's foreign ministry: 'cognitive and psychological warfare' · Program is peaceful, Tehran says",
+   "sources": "Reuters · Arab News",
+   "cam2": {
+    "lat": 31.5,
+    "lon": 53.0,
+    "zoom": 3000
+   }
+  }
+ ],
+ "close": {
+  "text": "So, can America really *destroy* this mountain, or only *seal it shut*?"
+ }
+}
