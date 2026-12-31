@@ -1,0 +1,207 @@
+{
+ "date": "2026-12-31",
+ "slug": "2026-12-31-geo",
+ "format": "v4",
+ "brand": [
+  "DONBRER",
+  "GEOPOLITICS"
+ ],
+ "handle": "@DonBrerStudios",
+ "arcs": false,
+ "subscribe_beat": 3,
+ "hook": [
+  "NUCLEAR SUBS IN",
+  "A SHALLOW SEA?"
+ ],
+ "title": "Why China Wants Nuclear Subs in This Shallow Sea 🇨🇳🇺🇸",
+ "question": "Is this shallow sea China's safe harbor, or a trap for its subs?",
+ "open": {
+  "country": "YELLOW SEA",
+  "place": "YELLOW SEA",
+  "lat": 35.5,
+  "lon": 123.5,
+  "zoom": 3400,
+  "hl": [
+   [
+    "CHN",
+    "red"
+   ],
+   [
+    "KOR",
+    "blue"
+   ]
+  ],
+  "text": "China wants to hide its *nuclear missile submarines* in a sea that averages only about *150 feet* deep."
+ },
+ "stories": [
+  {
+   "country": "CHINA · YELLOW SEA",
+   "place": "YELLOW SEA",
+   "lat": 35.5,
+   "lon": 123.5,
+   "zoom": 4200,
+   "hl": [
+    [
+     "CHN",
+     "red"
+    ],
+    [
+     "KOR",
+     "blue"
+    ]
+   ],
+   "text": "On Tuesday, the Pentagon reported China is making progress on a *second base* for those subs, in the north, on the *Yellow Sea*.",
+   "pins": [
+    [
+     39.9,
+     116.4,
+     "BEIJING"
+    ],
+    [
+     37.57,
+     126.98,
+     "SEOUL"
+    ]
+   ],
+   "cam2": {
+    "lat": 36.5,
+    "lon": 121.0,
+    "zoom": 3000
+   },
+   "card": "Pentagon report, Dec. 29: China 'making progress toward establishing a second permanent base' for nuclear missile subs",
+   "sources": "US Dept. of War · Taipei Times"
+  },
+  {
+   "country": "CHINA",
+   "place": "HAINAN",
+   "lat": 18.23,
+   "lon": 109.5,
+   "zoom": 5000,
+   "hl": [
+    [
+     "CHN",
+     "red"
+    ]
+   ],
+   "text": "Today they sail from *Hainan Island*, deep in the *South China Sea*, where a new submarine *tunnel* was being dug.",
+   "cam2": {
+    "lat": 18.23,
+    "lon": 109.5,
+    "zoom": 9500
+   },
+   "card": "Pentagon: a new submarine tunnel was under construction at China's Hainan sub base as of late 2025",
+   "sources": "US Dept. of War · Seoul Economic Daily"
+  },
+  {
+   "country": "CHINA",
+   "place": "YELLOW SEA",
+   "lat": 36.0,
+   "lon": 123.5,
+   "zoom": 2300,
+   "hl": [
+    [
+     "CHN",
+     "red"
+    ]
+   ],
+   "text": "But here's the strangest part. Move them about *fifteen hundred miles* north, and the Pentagon says that means *more targets* in the *US homeland*.",
+   "measure": [
+    {
+     "a": [
+      36.0,
+      123.5
+     ],
+     "b": [
+      18.23,
+      109.5
+     ],
+     "label": "≈1,500 MILES"
+    }
+   ],
+   "cam2": {
+    "lat": 27.5,
+    "lon": 116.5,
+    "zoom": 1500
+   }
+  },
+  {
+   "country": "PACIFIC OCEAN",
+   "place": "SEATTLE",
+   "lat": 47.6,
+   "lon": -122.3,
+   "zoom": 700,
+   "hl": [
+    [
+     "CHN",
+     "red"
+    ],
+    [
+     "USA",
+     "blue"
+    ]
+   ],
+   "text": "From Hainan, *Seattle* is about *sixty-nine hundred* miles away. From the Yellow Sea, about *fifty-four hundred*. The Pentagon lists China's *JL-3* missile at over *sixty-two hundred*.",
+   "measure": [
+    {
+     "a": [
+      47.6,
+      -122.3
+     ],
+     "b": [
+      36.0,
+      123.5
+     ],
+     "label": "≈5,400 MILES"
+    }
+   ],
+   "cam2": {
+    "lat": 50.0,
+    "lon": -178.0,
+    "zoom": 560
+   }
+  },
+  {
+   "country": "SOUTH KOREA",
+   "place": "INCHON",
+   "lat": 37.47,
+   "lon": 126.62,
+   "zoom": 6000,
+   "hl": [
+    [
+     "KOR",
+     "blue"
+    ],
+    [
+     "CHN",
+     "red"
+    ]
+   ],
+   "text": "In *1950*, about *seventy thousand* US-led troops stormed ashore at *Inchon*, on this same sea.",
+   "year": "1950",
+   "cam2": {
+    "lat": 37.3,
+    "lon": 125.0,
+    "zoom": 4200
+   }
+  },
+  {
+   "country": "CHINA",
+   "place": "BEIJING",
+   "lat": 39.9,
+   "lon": 116.4,
+   "zoom": 4200,
+   "hl": [
+    [
+     "CHN",
+     "red"
+    ]
+   ],
+   "text": "Beijing says it keeps its nuclear force at the *minimum* it needs, and pledges *never to strike first*. The Pentagon counts *more than six hundred* warheads.",
+   "card": "Pentagon: China's warhead stockpile 'remained in the 600s' through 2025. Beijing: 'no first use' policy",
+   "sources": "US Dept. of War · AP · China defense white paper"
+  }
+ ],
+ "close": {
+  "text": "So, is this shallow sea China's *safe harbor*, or a *trap* for its subs?"
+ }
+}
