@@ -1,0 +1,198 @@
+{
+ "date": "2027-01-01",
+ "slug": "2027-01-01-geo",
+ "format": "v4",
+ "brand": [
+  "DONBRER",
+  "GEOPOLITICS"
+ ],
+ "handle": "@DonBrerStudios",
+ "arcs": false,
+ "subscribe_beat": 4,
+ "hook": [
+  "A BOMBER RUNWAY",
+  "NEXT TO VIETNAM?"
+ ],
+ "title": "Why Is China Building a Bomber Runway Next to Vietnam? 🇨🇳🇻🇳",
+ "question": "Is this new island for civilians, or is it built for war?",
+ "open": {
+  "country": "SOUTH CHINA SEA",
+  "place": "ANTELOPE REEF",
+  "lat": 16.46,
+  "lon": 111.6,
+  "zoom": 4200,
+  "hl": [
+   [
+    "CHN",
+    "red"
+   ],
+   [
+    "VNM",
+    "blue"
+   ]
+  ],
+  "text": "China says this brand new island is for *civilian* life. Its runway is long enough for *bombers*."
+ },
+ "stories": [
+  {
+   "country": "CHINA · VIETNAM",
+   "place": "ANTELOPE REEF",
+   "lat": 16.46,
+   "lon": 111.6,
+   "zoom": 4600,
+   "hl": [
+    [
+     "CHN",
+     "red"
+    ],
+    [
+     "VNM",
+     "blue"
+    ]
+   ],
+   "text": "This week, satellite images showed the nearly *two mile* runway on *Antelope Reef* is on track for *2027*, about *225 miles* from Da Nang.",
+   "measure": [
+    {
+     "a": [
+      16.46,
+      111.6
+     ],
+     "b": [
+      16.05,
+      108.22
+     ],
+     "label": "≈225 MI TO DA NANG"
+    }
+   ],
+   "card": "Satellite images: the nearly 2-mile runway is on track for completion in 2027",
+   "sources": "The Guardian · AFP"
+  },
+  {
+   "country": "PARACEL ISLANDS",
+   "place": "ANTELOPE REEF",
+   "lat": 16.46,
+   "lon": 111.6,
+   "zoom": 11000,
+   "hl": [
+    [
+     "CHN",
+     "red"
+    ]
+   ],
+   "text": "A year ago it was a *small reef*. In about *ten months*, China piled up an island as big as its *largest base*.",
+   "pins": [
+    [
+     9.9,
+     115.53,
+     "MISCHIEF REEF"
+    ]
+   ],
+   "cam2": {
+    "lat": 13.2,
+    "lon": 113.6,
+    "zoom": 2600
+   },
+   "card": "CSIS: about 1,490 acres, nearly equal to Mischief Reef's 1,504",
+   "sources": "CSIS AMTI · AFP"
+  },
+  {
+   "country": "PARACEL ISLANDS",
+   "place": "PARACEL ISLANDS",
+   "lat": 16.5,
+   "lon": 111.9,
+   "zoom": 6500,
+   "hl": [
+    [
+     "CHN",
+     "red"
+    ],
+    [
+     "VNM",
+     "blue"
+    ]
+   ],
+   "text": "In *1974*, China seized these islands from *South Vietnam* in a short sea battle. More than *seventy* Vietnamese were killed. China has held them ever since.",
+   "year": "1974",
+   "cam2": {
+    "lat": 16.5,
+    "lon": 111.9,
+    "zoom": 9500
+   }
+  },
+  {
+   "country": "SPRATLY ISLANDS",
+   "place": "SPRATLY ISLANDS",
+   "lat": 9.5,
+   "lon": 114.0,
+   "zoom": 4200,
+   "hl": [
+    [
+     "VNM",
+     "blue"
+    ],
+    [
+     "CHN",
+     "red"
+    ]
+   ],
+   "text": "But here's the strangest part. *Vietnam* is building islands too, on a scale *rivaling China's*, say the US analysts who track them.",
+   "card": "CSIS's Gregory Poling: Vietnam's land reclamation rivals China's",
+   "sources": "The Guardian · CSIS AMTI"
+  },
+  {
+   "country": "CHINA · VIETNAM",
+   "place": "ANTELOPE REEF",
+   "lat": 16.46,
+   "lon": 111.6,
+   "zoom": 7000,
+   "hl": [
+    [
+     "CHN",
+     "red"
+    ],
+    [
+     "VNM",
+     "blue"
+    ]
+   ],
+   "text": "Beijing calls the work *necessary construction* for island life. Vietnam calls it *completely illegal*. A US analyst says its real job is to *coerce Vietnam*.",
+   "card": "China: 'necessary construction' · Vietnam: 'completely illegal'",
+   "sources": "AFP · The Guardian"
+  },
+  {
+   "country": "PARACEL ISLANDS",
+   "place": "WOODY ISLAND",
+   "lat": 16.834,
+   "lon": 112.336,
+   "zoom": 8000,
+   "hl": [
+    [
+     "CHN",
+     "red"
+    ]
+   ],
+   "text": "It's China's *second* runway here, *55 miles* from *Woody Island*. One analyst says the goal is keeping *US warships* out in a crisis.",
+   "measure": [
+    {
+     "a": [
+      16.834,
+      112.336
+     ],
+     "b": [
+      16.46,
+      111.6
+     ],
+     "label": "≈55 MILES"
+    }
+   ],
+   "cam2": {
+    "lat": 17.5,
+    "lon": 113.5,
+    "zoom": 3200
+   }
+  }
+ ],
+ "close": {
+  "text": "So is this new island for *civilians*, or is it built for *war*?"
+ }
+}
