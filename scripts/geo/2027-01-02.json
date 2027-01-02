@@ -1,0 +1,216 @@
+{
+ "date": "2027-01-02",
+ "slug": "2027-01-02-geo",
+ "format": "v4",
+ "brand": [
+  "DONBRER",
+  "GEOPOLITICS"
+ ],
+ "handle": "@DonBrerStudios",
+ "arcs": false,
+ "subscribe_beat": 4,
+ "hook": [
+  "21 COUNTRIES",
+  "FOR CHINA'S NAVY?"
+ ],
+ "title": "Why China Eyed Military Bases in 21 Countries 🇨🇳🌍",
+ "question": "Is China building a global navy, or just guarding its oil?",
+ "open": {
+  "country": "INDIAN OCEAN",
+  "place": "INDIAN OCEAN",
+  "lat": 17.0,
+  "lon": 86.0,
+  "zoom": 2200,
+  "hl": [
+   [
+    "CHN",
+    "red"
+   ]
+  ],
+  "text": "China has the world's *largest navy*, yet only *one* acknowledged base overseas. The Pentagon says it has eyed *twenty-one countries*."
+ },
+ "stories": [
+  {
+   "country": "SOUTH ASIA",
+   "place": "SRI LANKA",
+   "lat": 7.9,
+   "lon": 80.7,
+   "zoom": 2600,
+   "hl": [
+    [
+     "CHN",
+     "red"
+    ]
+   ],
+   "text": "This week's Pentagon report to Congress named them, including four around India: *Pakistan*, *Sri Lanka*, *Bangladesh* and *Myanmar*.",
+   "pins": [
+    [
+     29.5,
+     67.5,
+     "PAKISTAN"
+    ],
+    [
+     23.7,
+     90.35,
+     "BANGLADESH"
+    ],
+    [
+     21.0,
+     96.0,
+     "MYANMAR"
+    ]
+   ],
+   "card": "Pentagon, Dec 29: China 'likely considered' bases in 21 countries",
+   "sources": "US Dept. of War report · IANS · Outlook India"
+  },
+  {
+   "country": "DJIBOUTI",
+   "place": "CHINESE BASE",
+   "lat": 11.59,
+   "lon": 43.06,
+   "zoom": 2600,
+   "hl": [
+    [
+     "DJI",
+     "blue"
+    ]
+   ],
+   "text": "Its one base abroad opened in *2017*, in *Djibouti*, about *seven miles* from *America's* main base in Africa.",
+   "year": "2017",
+   "cam2": {
+    "lat": 11.58,
+    "lon": 43.1,
+    "zoom": 16000
+   },
+   "measure": [
+    {
+     "a": [
+      11.59,
+      43.06
+     ],
+     "b": [
+      11.547,
+      43.155
+     ],
+     "label": "≈7 MI TO US BASE"
+    }
+   ]
+  },
+  {
+   "country": "MALAYSIA · INDONESIA",
+   "place": "STRAIT OF MALACCA",
+   "lat": 3.2,
+   "lon": 100.6,
+   "zoom": 5000,
+   "hl": [
+    [
+     "CHN",
+     "red"
+    ]
+   ],
+   "text": "Why bases? Follow the oil. In *2003*, leader *Hu Jintao* warned that foreign powers wanted to control the *Strait of Malacca*.",
+   "year": "2003",
+   "cam2": {
+    "lat": 2.4,
+    "lon": 102.0,
+    "zoom": 6500
+   },
+   "pins": [
+    [
+     1.29,
+     103.85,
+     "SINGAPORE"
+    ]
+   ],
+   "card": "CSIS: near Singapore the strait narrows to a channel about 2 miles wide",
+   "sources": "CSIS · Jamestown Foundation"
+  },
+  {
+   "country": "CHINA · TAIWAN",
+   "place": "TAIWAN STRAIT",
+   "lat": 24.3,
+   "lon": 119.6,
+   "zoom": 5000,
+   "hl": [
+    [
+     "CHN",
+     "red"
+    ],
+    [
+     "TWN",
+     "blue"
+    ]
+   ],
+   "text": "But here's the strangest part. US analysts at *CSIS* found more of China's imports pass the *Taiwan Strait*, about a *third*, than *Malacca*, about a *fifth*.",
+   "card": "CSIS, 2024 trade data: 33% of China's imports via Taiwan Strait, 21% via Malacca",
+   "sources": "CSIS China Power Project"
+  },
+  {
+   "country": "HORMUZ · MALACCA",
+   "place": "STRAIT OF HORMUZ",
+   "lat": 26.57,
+   "lon": 56.25,
+   "zoom": 4200,
+   "hl": [
+    [
+     "CHN",
+     "red"
+    ]
+   ],
+   "text": "The Pentagon says China most wants to secure sea lanes through *Malacca* and *Hormuz*. Beijing says its base abroad fights *piracy* and delivers *aid*.",
+   "cam2": {
+    "lat": 14.0,
+    "lon": 80.0,
+    "zoom": 2200
+   },
+   "measure": [
+    {
+     "a": [
+      26.57,
+      56.25
+     ],
+     "b": [
+      1.25,
+      103.8
+     ],
+     "label": "≈3,600 MILES"
+    }
+   ],
+   "card": "Pentagon: sea lanes via Malacca, Hormuz · China: Djibouti base for escorts, aid",
+   "sources": "US Dept. of War report · Reuters · Xinhua"
+  },
+  {
+   "country": "INDIAN OCEAN",
+   "place": "DIEGO GARCIA",
+   "lat": -7.32,
+   "lon": 72.42,
+   "zoom": 2000,
+   "hl": [
+    [
+     "USA",
+     "blue"
+    ],
+    [
+     "CHN",
+     "red"
+    ]
+   ],
+   "text": "America already guards this route, with its *Fifth Fleet* based in *Bahrain* and a major base on *Diego Garcia*, right in the middle of the ocean.",
+   "pins": [
+    [
+     26.2,
+     50.6,
+     "BAHRAIN"
+    ]
+   ],
+   "cam2": {
+    "lat": 13.0,
+    "lon": 61.0,
+    "zoom": 1700
+   }
+  }
+ ],
+ "close": {
+  "text": "So is China building a *global navy*, or just guarding its *oil*?"
+ }
+}
