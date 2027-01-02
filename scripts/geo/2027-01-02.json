@@ -10,207 +10,210 @@
  "arcs": false,
  "subscribe_beat": 4,
  "hook": [
-  "21 COUNTRIES",
-  "FOR CHINA'S NAVY?"
+  "WHY STRIKE IRAN",
+  "NEAR AFGHANISTAN?"
  ],
- "title": "Why China Eyed Military Bases in 21 Countries 🇨🇳🌍",
- "question": "Is China building a global navy, or just guarding its oil?",
+ "title": "Why Did the Strikes on Iran Reach All the Way to Mashhad? 🇺🇸🇮🇷",
+ "question": "Did these strikes end Iran's threat, or start a wider war?",
  "open": {
-  "country": "INDIAN OCEAN",
-  "place": "INDIAN OCEAN",
-  "lat": 17.0,
-  "lon": 86.0,
-  "zoom": 2200,
+  "country": "IRAN",
+  "place": "MASHHAD",
+  "lat": 36.297,
+  "lon": 59.606,
+  "zoom": 3200,
   "hl": [
    [
-    "CHN",
+    "IRN",
     "red"
+   ],
+   [
+    "AFG",
+    "blue"
    ]
   ],
-  "text": "China has the world's *largest navy*, yet only *one* acknowledged base overseas. The Pentagon says it has eyed *twenty-one countries*."
+  "text": "Overnight, bombs reportedly hit a bunker sheltering *Iran's* supreme leader, in a city closer to *Afghanistan* than to *Tehran*."
  },
  "stories": [
   {
-   "country": "SOUTH ASIA",
-   "place": "SRI LANKA",
-   "lat": 7.9,
-   "lon": 80.7,
+   "country": "IRAN",
+   "place": "TEHRAN",
+   "lat": 35.689,
+   "lon": 51.389,
    "zoom": 2600,
    "hl": [
     [
-     "CHN",
+     "IRN",
      "red"
     ]
    ],
-   "text": "This week's Pentagon report to Congress named them, including four around India: *Pakistan*, *Sri Lanka*, *Bangladesh* and *Myanmar*.",
+   "text": "The *US* and *Israel* restarted the war with strikes on *Tehran*, *Qom*, the *Fordow* nuclear site and cities across Iran.",
    "pins": [
     [
-     29.5,
-     67.5,
-     "PAKISTAN"
+     34.64,
+     50.88,
+     "QOM"
     ],
     [
-     23.7,
-     90.35,
-     "BANGLADESH"
+     34.88,
+     50.99,
+     "FORDOW"
     ],
     [
-     21.0,
-     96.0,
-     "MYANMAR"
+     36.297,
+     59.606,
+     "MASHHAD"
     ]
    ],
-   "card": "Pentagon, Dec 29: China 'likely considered' bases in 21 countries",
-   "sources": "US Dept. of War report · IANS · Outlook India"
-  },
-  {
-   "country": "DJIBOUTI",
-   "place": "CHINESE BASE",
-   "lat": 11.59,
-   "lon": 43.06,
-   "zoom": 2600,
-   "hl": [
-    [
-     "DJI",
-     "blue"
-    ]
-   ],
-   "text": "Its one base abroad opened in *2017*, in *Djibouti*, about *seven miles* from *America's* main base in Africa.",
-   "year": "2017",
    "cam2": {
-    "lat": 11.58,
-    "lon": 43.1,
-    "zoom": 16000
-   },
-   "measure": [
-    {
-     "a": [
-      11.59,
-      43.06
-     ],
-     "b": [
-      11.547,
-      43.155
-     ],
-     "label": "≈7 MI TO US BASE"
-    }
-   ]
-  },
-  {
-   "country": "MALAYSIA · INDONESIA",
-   "place": "STRAIT OF MALACCA",
-   "lat": 3.2,
-   "lon": 100.6,
-   "zoom": 5000,
-   "hl": [
-    [
-     "CHN",
-     "red"
-    ]
-   ],
-   "text": "Why bases? Follow the oil. In *2003*, leader *Hu Jintao* warned that foreign powers wanted to control the *Strait of Malacca*.",
-   "year": "2003",
-   "cam2": {
-    "lat": 2.4,
-    "lon": 102.0,
-    "zoom": 6500
-   },
-   "pins": [
-    [
-     1.29,
-     103.85,
-     "SINGAPORE"
-    ]
-   ],
-   "card": "CSIS: near Singapore the strait narrows to a channel about 2 miles wide",
-   "sources": "CSIS · Jamestown Foundation"
-  },
-  {
-   "country": "CHINA · TAIWAN",
-   "place": "TAIWAN STRAIT",
-   "lat": 24.3,
-   "lon": 119.6,
-   "zoom": 5000,
-   "hl": [
-    [
-     "CHN",
-     "red"
-    ],
-    [
-     "TWN",
-     "blue"
-    ]
-   ],
-   "text": "But here's the strangest part. US analysts at *CSIS* found more of China's imports pass the *Taiwan Strait*, about a *third*, than *Malacca*, about a *fifth*.",
-   "card": "CSIS, 2024 trade data: 33% of China's imports via Taiwan Strait, 21% via Malacca",
-   "sources": "CSIS China Power Project"
-  },
-  {
-   "country": "HORMUZ · MALACCA",
-   "place": "STRAIT OF HORMUZ",
-   "lat": 26.57,
-   "lon": 56.25,
-   "zoom": 4200,
-   "hl": [
-    [
-     "CHN",
-     "red"
-    ]
-   ],
-   "text": "The Pentagon says China most wants to secure sea lanes through *Malacca* and *Hormuz*. Beijing says its base abroad fights *piracy* and delivers *aid*.",
-   "cam2": {
-    "lat": 14.0,
-    "lon": 80.0,
+    "lat": 35.6,
+    "lon": 54.5,
     "zoom": 2200
    },
+   "card": "US-Israel strikes hit cities across Iran overnight Jan 1–2; Iran says Fordow was hit",
+   "sources": "AP · Al Jazeera · Times of Israel"
+  },
+  {
+   "country": "IRAN",
+   "place": "MASHHAD",
+   "lat": 36.297,
+   "lon": 59.606,
+   "zoom": 5200,
+   "hl": [
+    [
+     "IRN",
+     "red"
+    ],
+    [
+     "AFG",
+     "blue"
+    ]
+   ],
+   "text": "Mashhad sits about *460 miles* from Tehran, but only about *140 miles* from Afghanistan. It's the hometown of *Mojtaba Khamenei*.",
    "measure": [
     {
      "a": [
-      26.57,
-      56.25
+      36.297,
+      59.606
      ],
      "b": [
-      1.25,
-      103.8
+      34.66,
+      61.06
      ],
-     "label": "≈3,600 MILES"
+     "label": "≈140 MI TO AFGHANISTAN"
     }
    ],
-   "card": "Pentagon: sea lanes via Malacca, Hormuz · China: Djibouti base for escorts, aid",
-   "sources": "US Dept. of War report · Reuters · Xinhua"
+   "card": "NYT, via Times of Israel: Khamenei was reportedly in a Mashhad bunker when it was struck",
+   "sources": "Times of Israel · Al Jazeera"
   },
   {
-   "country": "INDIAN OCEAN",
-   "place": "DIEGO GARCIA",
-   "lat": -7.32,
-   "lon": 72.42,
-   "zoom": 2000,
+   "country": "IRAN",
+   "place": "TEHRAN",
+   "lat": 35.689,
+   "lon": 51.389,
+   "zoom": 6000,
    "hl": [
     [
-     "USA",
-     "blue"
-    ],
-    [
-     "CHN",
+     "IRN",
      "red"
     ]
    ],
-   "text": "America already guards this route, with its *Fifth Fleet* based in *Bahrain* and a major base on *Diego Garcia*, right in the middle of the ocean.",
-   "pins": [
+   "text": "He took power in *2026*, after US and Israeli strikes killed his father, *Ali Khamenei*. Trump now says he believes the son was *killed* too. Iran hasn't confirmed it.",
+   "year": "2026",
+   "card": "Trump to NYT: believes Mojtaba Khamenei was killed · fate unconfirmed",
+   "sources": "Al Jazeera · Times of Israel"
+  },
+  {
+   "country": "ISRAEL",
+   "place": "TEL AVIV",
+   "lat": 32.085,
+   "lon": 34.781,
+   "zoom": 2400,
+   "hl": [
     [
-     26.2,
-     50.6,
-     "BAHRAIN"
+     "IRN",
+     "red"
+    ],
+    [
+     "ISR",
+     "blue"
     ]
    ],
+   "text": "But here's the strangest part. Iran fired *dozens* of ballistic missiles at *Israel*, sirens sent *Tel Aviv* underground, and no one was reported hurt by an impact.",
+   "measure": [
+    {
+     "a": [
+      35.689,
+      51.389
+     ],
+     "b": [
+      32.085,
+      34.781
+     ],
+     "label": "TEHRAN–TEL AVIV ≈980 MI"
+    }
+   ],
    "cam2": {
-    "lat": 13.0,
-    "lon": 61.0,
-    "zoom": 1700
-   }
+    "lat": 32.085,
+    "lon": 34.781,
+    "zoom": 9000
+   },
+   "card": "Medics: no injuries from impacts; 17 hurt rushing to shelters · IDF intercepted most",
+   "sources": "AFP · AP · Al Jazeera"
+  },
+  {
+   "country": "SAUDI ARABIA",
+   "place": "PRINCE SULTAN AIR BASE",
+   "lat": 24.06,
+   "lon": 47.58,
+   "zoom": 3200,
+   "hl": [
+    [
+     "SAU",
+     "blue"
+    ],
+    [
+     "IRN",
+     "red"
+    ]
+   ],
+   "text": "Iran fired at the Gulf too. Saudi Arabia says *five* missiles flew toward *Al Kharj*, home to a base used by *US forces*, and Qatar reported drone damage.",
+   "pins": [
+    [
+     25.2,
+     51.3,
+     "QATAR"
+    ]
+   ],
+   "card": "Saudi Arabia: 5 ballistic missiles toward Al Kharj · Qatar: drone damage, no injuries",
+   "sources": "AP · Al Jazeera"
+  },
+  {
+   "country": "ISRAEL · IRAN",
+   "place": "TEL AVIV",
+   "lat": 32.085,
+   "lon": 34.781,
+   "zoom": 2200,
+   "hl": [
+    [
+     "ISR",
+     "blue"
+    ],
+    [
+     "IRN",
+     "red"
+    ]
+   ],
+   "text": "Israel's prime minister says it's time for a *new reality* in the Middle East. Iran's president promises a *crushing* response.",
+   "cam2": {
+    "lat": 33.5,
+    "lon": 46.0,
+    "zoom": 1900
+   },
+   "card": "Eisenkot: 'a new reality in the Middle East' · Pezeshkian: a 'crushing' response",
+   "sources": "AFP · Al Jazeera · AP"
   }
  ],
  "close": {
-  "text": "So is China building a *global navy*, or just guarding its *oil*?"
+  "text": "So did these strikes end *Iran's threat*, or start a *wider war*?"
  }
 }
